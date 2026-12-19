@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e81768">
+  <meta name="description" content="기업과 정책, 미래 산업을 다루는 인터랙티브 발표자료 10종을 검색하고 미리 볼 수 있습니다.">
+  <title>INTERACTIVE BRIEFING PORTAL · 인터랙티브 발표자료 아카이브 허브</title>
+  <link rel="icon" href="data:,">
+  <style>
+    @font-face {
+      font-family: "NanumSquare";
+      src: url("assets/NanumSquareR.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "NanumSquare";
+      src: url("assets/NanumSquareB.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "NanumSquare";
+      src: url("assets/NanumSquareEB.woff2") format("woff2");
+      font-weight: 800;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f8f7fa;
+      --paper: #ffffff;
+      --paper-2: #f2eff5;
+      --ink: #19181d;
+      --ink-soft: #43404b;
+      --muted: #767181;
+      --line: #e2dde8;
+      --pink: #e81768;
+      --wine: #920951;
+      --pink-soft: #fdf1f6;
+      --navy: #0e2747;
+      --blue: #1d5fbf;
+      --teal: #0a8f88;
+      --blue-soft: #eef4fc;
+      --shadow-sm: 0 8px 24px rgba(25, 24, 29, 0.05);
+      --shadow-lg: 0 22px 50px rgba(25, 24, 29, 0.11);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "NanumSquare", "Pretendard", "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(232, 23, 104, 0.07), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(29, 95, 191, 0.08), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      word-break: keep-all;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--wine));
+      box-shadow: 0 0 0 4px rgba(232, 23, 104, 0.15);
+    }
+
+    .brand span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 10px;
+      border-left: 1px solid var(--line);
+      letter-spacing: 0.06em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .key-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--paper-2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .key-hint kbd {
+      font-family: inherit;
+      font-weight: 800;
+      color: var(--wine);
+      background: #fff;
+      padding: 1px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--line);
+      margin: 0 2px;
+    }
+
+    .gh-link {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .gh-link:hover {
+      border-color: var(--pink);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 44px 28px 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 36px 38px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-copy::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--pink) 0%, var(--wine) 52%, var(--navy) 52%, var(--teal) 100%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--wine);
+      text-transform: uppercase;
+    }
+
+    .eyebrow i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+      display: inline-block;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(28px, 3.3vw, 44px);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      margin-top: 12px;
+    }
+
+    .hero-copy h1 em {
+      font-style: normal;
+      color: var(--pink);
+    }
+
+    .hero-copy h1 strong {
+      color: var(--blue);
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin-top: 14px;
+      max-width: 66ch;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .hero-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      color: var(--ink-soft);
+    }
+
+    .hero-pill.aker {
+      background: var(--pink-soft);
+      color: var(--wine);
+      border: 1px solid rgba(232, 23, 104, 0.24);
+    }
+
+    .hero-pill.policy {
+      background: var(--blue-soft);
+      color: var(--navy);
+      border: 1px solid rgba(29, 95, 191, 0.24);
+    }
+
+    /* Hero Stats & Dual System Panel */
+    .hero-stats {
+      background: linear-gradient(150deg, #191820 0%, #24172b 52%, #0e2747 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .stats-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .stats-head span.live-badge {
+      background: rgba(10, 143, 136, 0.28);
+      color: #6ff3ea;
+      border: 1px solid rgba(111, 243, 234, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .stat-tile small {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .stat-tile strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-tile strong em {
+      font-style: normal;
+      font-size: 15px;
+      color: #ff6ca5;
+      margin-left: 4px;
+    }
+
+    .stat-tile strong b {
+      font-size: 15px;
+      color: #7cc0ff;
+      margin-left: 4px;
+    }
+
+    .style-compare {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.86);
+      display: grid;
+      gap: 8px;
+    }
+
+    .style-compare div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tag-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tag-dot.pink { background: #ff478e; }
+    .tag-dot.blue { background: #4ea3ff; }
+
+    /* Filter & Search Bar */
+    .controls-wrap {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 28px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-btn span.count {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--paper-2);
+      color: var(--muted);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .filter-btn.active[data-filter="aker"] {
+      background: var(--pink);
+    }
+
+    .filter-btn.active[data-filter="policy"] {
+      background: var(--navy);
+    }
+
+    .filter-btn.active span.count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 290px;
+      flex: 0 1 360px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 11px 40px 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--pink);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: var(--paper-2);
+      color: var(--muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Deck Cards Grid */
+    .catalog {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 28px 64px;
+      flex: 1;
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+      gap: 24px;
+    }
+
+    .deck-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      position: relative;
+    }
+
+    .deck-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--pink);
+    }
+
+    .deck-card[data-category="policy"]:hover {
+      border-color: var(--blue);
+    }
+
+    .card-thumb {
+      position: relative;
+      height: 215px;
+      background: #f3f0f6;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .deck-card:hover .card-thumb img {
+      transform: scale(1.04);
+    }
+
+    /* Policy SVG Thumbnail Preview */
+    .policy-thumb {
+      width: 100%;
+      height: 100%;
+      padding: 22px 24px;
+      background: linear-gradient(135deg, #0e2747 0%, #163b68 58%, #0a6e75 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .policy-thumb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .policy-thumb-chapters {
+      display: flex;
+      gap: 6px;
+    }
+
+    .policy-thumb-chapters span {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    .policy-thumb-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .policy-kpi-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 3px solid #3ce0d6;
+      padding: 10px 12px;
+      border-radius: 6px;
+    }
+
+    .policy-kpi-box small {
+      display: block;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .policy-kpi-box strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: #fff;
+    }
+
+    .policy-thumb-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 10px;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .style-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .style-badge.aker {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .style-badge.policy {
+      background: #fff;
+      color: var(--navy);
+    }
+
+    .slide-count-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(25, 24, 29, 0.82);
+      color: #fff;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 24px 26px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .card-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--wine);
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .deck-card[data-category="policy"] .card-kicker {
+      color: var(--blue);
+    }
+
+    .shortcut-pill {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--paper-2);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .feature-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--paper-2);
+      color: var(--ink-soft);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .btn-launch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      background: var(--ink);
+      color: #fff;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .deck-card[data-category="aker"] .btn-launch:hover {
+      background: var(--pink);
+    }
+
+    .deck-card[data-category="policy"] .btn-launch:hover {
+      background: var(--navy);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-soft);
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--paper-2);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--paper);
+      border: 1px dashed var(--line);
+      border-radius: 20px;
+      color: var(--muted);
+    }
+
+    /* Live Preview Dialog */
+    dialog.preview-modal {
+      width: min(1480px, 95vw);
+      height: min(890px, 92vh);
+      margin: auto;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 0;
+      background: #141318;
+      color: #fff;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    dialog.preview-modal::backdrop {
+      background: rgba(15, 14, 20, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .preview-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-bar {
+      padding: 12px 20px;
+      background: #1d1c23;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preview-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .preview-title-group strong {
+      font-size: 15px;
+    }
+
+    .preview-title-group span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .preview-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .preview-btn.primary {
+      background: var(--pink);
+      border-color: var(--pink);
+    }
+
+    .preview-frame {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #fff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 90;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .portal-footer {
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      padding: 22px 28px;
+    }
+
+    .portal-footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .deck-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  [hidden] { display: none !important; }
+    .cover-shot img { object-fit: contain; background: white; padding: 30px 0 0; }
+    .deck-card[data-category="paper"] { --pink: #002fa7; }
+    .filter-tabs { border-radius: 24px; }
+    </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <i class="brand-dot" aria-hidden="true"></i>
+        INTERACTIVE BRIEFING HUB
+        <span>AKER MOTION · POLICY REPORT · PAPERLOGY</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="gh-link" href="index.html#hub">전체 발표자료 70개 ↗</a>
+        <span class="key-hint">단축키 <kbd>1</kbd>~<kbd>9</kbd> · <kbd>0</kbd> 즉시 실행 · <kbd>/</kbd> 검색</span>
+        <a class="gh-link" href="https://github.com/takeused/interactive-motion-briefing-presentation" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <div>
+        <span class="eyebrow"><i></i> INTERACTIVE PRESENTATIONS</span>
+        <h1>
+          기업·기술 <em>모션 브리핑</em>부터<br>
+          국가·공공 <strong>정책 보고 덱</strong>까지 한곳에서
+        </h1>
+        <p class="hero-lead">에이커 모션 브리핑 4종, 정책 리포트 5종, 페이퍼로지 발표자료 1종을 주제별로 검색하고 미리 볼 수 있습니다.</p>
+      </div>
+      <div class="hero-pills">
+        <span class="hero-pill aker">에이커 모션 브리핑 · 가로/세로 레버 &amp; 15초 MP4 필름</span>
+        <span class="hero-pill policy">정책 브리핑 리포트 · Ⅰ~Ⅳ 장 체계 &amp; 인라인 SVG 차트</span>
+        <span class="hero-pill">페이퍼로지 · 기업 사례 비교와 비용 계산</span>
+      </div>
+    </div>
+
+    <aside class="hero-stats" aria-label="아카이브 요약 지표">
+      <div class="stats-head">
+        <span>ARCHIVE OVERVIEW · VERCEL CDN LIVE</span>
+        <span class="live-badge">● 10 DECKS READY</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <small>전체 인터랙티브 슬라이드</small>
+          <strong>149<em>장</em></strong>
+        </div>
+        <div class="stat-tile">
+          <small>에이커 모션 브리핑 덱</small>
+          <strong>4<em>종</em></strong>
+        </div>
+        <div class="stat-tile">
+          <small>정책·전략 리포트</small>
+          <strong>5<b>종</b></strong>
+        </div>
+        <div class="stat-tile">
+          <small>페이퍼로지 발표자료</small>
+          <strong>1<em>종</em></strong>
+        </div>
+      </div>
+      <div class="style-compare">
+        <div><i class="tag-dot pink"></i><span><strong>에이커 모션</strong>　영상과 레버로 살펴보는 기업과 기술</span></div>
+        <div><i class="tag-dot blue"></i><span><strong>정책 리포트</strong>　정책 배경부터 이행 계획까지</span></div>
+        <div><i class="tag-dot blue"></i><span><strong>페이퍼로지</strong>　현장 사진, 출처와 시뮬레이터</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="controls-wrap" aria-label="브리핑 필터 및 검색">
+    <div class="filter-tabs" role="tablist" aria-label="스타일별 필터">
+      <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" type="button">
+        전체 브리핑 <span class="count">10</span>
+      </button>
+      <button class="filter-btn" data-filter="aker" role="tab" aria-selected="false" type="button">
+        에이커 모션 브리핑 <span class="count">4</span>
+      </button>
+      <button class="filter-btn" data-filter="policy" role="tab" aria-selected="false" type="button">
+        정책·전략 리포트 <span class="count">5</span>
+      </button>
+      <button class="filter-btn" data-filter="paper" role="tab" aria-selected="false" type="button">페이퍼로지 <span class="count">1</span>
+      </button>
+    </div>
+
+    <div class="search-box">
+      <input id="deckSearch" type="search" placeholder="주제·키워드 검색 (예: R&D, 연구직, 테슬라, 엔비디아)" aria-label="발표자료 검색">
+      <button id="searchClear" class="search-clear" type="button" hidden aria-label="검색어 지우기">×</button>
+    </div>
+  </section>
+
+  <main class="catalog">
+    <div class="deck-grid" id="deckGrid">
+      <!-- CARD 1: NATIONAL R&D POLICY REPORT -->
+      <article class="deck-card" data-category="policy" data-keywords="국가 r&d 연구개발 ai 정책 브리핑 리포트 예타 호라이즌 스캐닝 자율실험실">
+        <div class="card-thumb">
+          <div class="policy-thumb">
+            <div class="policy-thumb-top">
+              <span>POLICY BRIEFING REPORT · 1920×1080</span>
+              <div class="policy-thumb-chapters"><span>Ⅰ 현황·진단</span><span>Ⅱ 비전·전주기</span><span>Ⅲ 추진과제</span><span>Ⅳ 거버넌스</span></div>
+            </div>
+            <div class="policy-thumb-kpis">
+              <div class="policy-kpi-box"><small>2026 정부 R&amp;D</small><strong>29.60조</strong></div>
+              <div class="policy-kpi-box"><small>기획 기간 단축</small><strong>180→38일</strong></div>
+              <div class="policy-kpi-box"><small>유사·중복 검증</small><strong>94.2%</strong></div>
+            </div>
+            <div class="policy-thumb-foot">
+              <span>네이비·블루·틸 정책 팔레트 · 인라인 SVG 폭포/막대 차트</span>
+              <strong>Ⅰ~Ⅳ 장 체계</strong>
+            </div>
+          </div>
+          <div class="card-badges">
+            <span class="style-badge policy">정책 브리핑 리포트</span>
+            <span class="slide-count-badge">15 SLIDES</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker">
+              <span>GOVERNMENT R&amp;D POLICY REPORT</span>
+              <span class="shortcut-pill">단축키 1</span>
+            </div>
+            <h2 class="card-title">국가 R&amp;D × AI 정책 브리핑 리포트 (정책보고서 표준형)</h2>
+            <p class="card-desc">
+              추진배경·병목 진단(As-Is→To-Be)부터 비전 체계도, 전주기 4단계 순환, 4계층 플랫폼, 예산 재배분 브릿지, AI/인간 역할 분담 거버넌스까지 한 화면에 근거를 완결성 있게 제시하는 정책 브리핑 덱입니다.
+            </p>
+            <div class="feature-chips">
+              <span class="feature-chip">Ⅰ~Ⅳ 장 탭 내비게이션</span>
+              <span class="feature-chip">As-Is / To-Be 진단 행렬</span>
+              <span class="feature-chip">인라인 SVG 폭포·계단 차트</span>
+              <span class="feature-chip">PDF 인쇄 &amp; 글자 편집</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="national_rnd_ai_policy_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="national_rnd_ai_policy_briefing.html" data-title="국가 R&D × AI 정책 브리핑 리포트 (15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="national_rnd_ai_policy_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2: RESEARCH OFFICIAL POLICY REPORT -->
+      <article class="deck-card" data-category="policy" data-keywords="연구직 공무원 업무변화 핵심역량 정책 브리핑 리포트 스마트랩 직렬별 인사혁신처">
+        <div class="card-thumb">
+          <div class="policy-thumb" style="background: linear-gradient(135deg, #102a4c 0%, #1d4e89 55%, #0a8f88 100%);">
+            <div class="policy-thumb-top">
+              <span>PUBLIC RESEARCHER POLICY REPORT · 1920×1080</span>
+              <div class="policy-thumb-chapters"><span>Ⅰ 직무진단</span><span>Ⅱ 역량체계</span><span>Ⅲ 실무엔진</span><span>Ⅳ 인사·제도</span></div>
+            </div>
+            <div class="policy-thumb-kpis">
+              <div class="policy-kpi-box"><small>주간 핵심연구 몰입</small><strong>24.8시간</strong></div>
+              <div class="policy-kpi-box"><small>반복 행정시간 감축</small><strong>−61.9%</strong></div>
+              <div class="policy-kpi-box"><small>위기대응 리드타임</small><strong>72→19h</strong></div>
+            </div>
+            <div class="policy-thumb-foot">
+              <span>연구직 공무원 직무재설계 · 4대 핵심역량(C1~C4)</span>
+              <strong>Ⅰ~Ⅳ 장 체계</strong>
+            </div>
+          </div>
+          <div class="card-badges">
+            <span class="style-badge policy">정책 브리핑 리포트</span>
+            <span class="slide-count-badge">15 SLIDES</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker">
+              <span>PUBLIC RESEARCHER COMPETENCY REPORT</span>
+              <span class="shortcut-pill">단축키 2</span>
+            </div>
+            <h2 class="card-title">연구직 공무원 AI 시대 업무변화와 핵심역량 (정책보고서 표준형)</h2>
+            <p class="card-desc">
+              보건·환경·농업·공업·기상·학예 연구직 공무원의 주 40시간 직무 구조 전환과 4대 핵심역량(도메인AI·데이터·정책번역·윤리보안), 직렬별 특화 AI 및 인사·교육 제도 과제를 정책 보고 문법으로 구조화했습니다.
+            </p>
+            <div class="feature-chips">
+              <span class="feature-chip">주 40시간 재배분 브릿지</span>
+              <span class="feature-chip">4대 핵심역량(C1~C4) 체계도</span>
+              <span class="feature-chip">직렬별 특화 AI 매트릭스</span>
+              <span class="feature-chip">PDF 인쇄 &amp; 글자 편집</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="research_official_ai_policy_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="research_official_ai_policy_briefing.html" data-title="연구직 공무원 AI 역량 정책 브리핑 리포트 (15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="research_official_ai_policy_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3: TESLA AKER BRIEFING -->
+      <article class="deck-card" data-category="aker" data-keywords="테슬라 사업 현황 신형 로드스터 roadster 에이커 브리핑 오리지널 11장">
+        <div class="card-thumb">
+          <img src="assets/ecosystem.png" alt="테슬라 사업 현황과 Roadster 브리핑 썸네일">
+          <div class="card-badges">
+            <span class="style-badge aker">에이커 모션 브리핑</span>
+            <span class="slide-count-badge">11 SLIDES</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker">
+              <span>TESLA BUSINESS &amp; ROADSTER · ORIGINAL REFERENCE</span>
+              <span class="shortcut-pill">단축키 3</span>
+            </div>
+            <h2 class="card-title">TESLA · 사업 현황과 성장 계획, 신형 Roadster 브리핑</h2>
+            <p class="card-desc">
+              유튜브 에이커(byShnblO4Oc) 레퍼런스를 완벽 구현한 오리지널 11장 덱입니다. 15초 오프닝·브랜드 필름, 재무 가로 레버, Roadster 트림 세로 레버, 3종 다이얼로그(드로어·시트·모달)가 포함되어 있습니다.
+            </p>
+            <div class="feature-chips">
+              <span class="feature-chip">오리지널 11장 레퍼런스</span>
+              <span class="feature-chip">15초 모션 필름 2편</span>
+              <span class="feature-chip">가로·세로 레버 차트</span>
+              <span class="feature-chip">글자 편집 &amp; HTML 저장</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="tesla_business_roadster_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="tesla_business_roadster_briefing.html" data-title="TESLA · 사업 현황과 신형 Roadster (11장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="tesla_business_roadster_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4: NVIDIA AKER BRIEFING -->
+      <article class="deck-card" data-category="aker" data-keywords="엔비디아 nvidia ai 팩토리 차세대 rubin 루빈 블랙웰 에이커 브리핑 15장">
+        <div class="card-thumb">
+          <img src="assets/nvidia-ecosystem.png" alt="엔비디아 AI 팩토리와 Rubin 플랫폼 브리핑 썸네일">
+          <div class="card-badges">
+            <span class="style-badge aker">에이커 모션 브리핑</span>
+            <span class="slide-count-badge">15 SLIDES</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker">
+              <span>NVIDIA AI FACTORY &amp; RUBIN ARCHITECTURE</span>
+              <span class="shortcut-pill">단축키 4</span>
+            </div>
+            <h2 class="card-title">NVIDIA · AI 팩토리 전환과 차세대 Rubin 플랫폼 브리핑</h2>
+            <p class="card-desc">
+              에이커 스타일을 15장으로 확장한 플래그십 테크 브리핑입니다. 데이터센터 매출 레버, 4계층 풀스택 플랫폼, Vera Rubin 세로 스펙 레버, 추론 경제학(50x), 소버린 AI 및 피지컬 AI 파이프라인을 다룹니다.
+            </p>
+            <div class="feature-chips">
+              <span class="feature-chip">15장 확장판 아키텍처</span>
+              <span class="feature-chip">Rubin 3단 세로 레버</span>
+              <span class="feature-chip">4계층 플랫폼·추론 경제학</span>
+              <span class="feature-chip">15초 모션 필름 2편</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="nvidia_ai_factory_rubin_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="nvidia_ai_factory_rubin_briefing.html" data-title="NVIDIA · AI 팩토리와 차세대 Rubin 플랫폼 (15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="nvidia_ai_factory_rubin_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5: NATIONAL R&D AKER BRIEFING -->
+      <article class="deck-card" data-category="aker" data-keywords="국가연구개발 정책 r&d 기획 에이커 모션 브리핑 15장 자율실험실 호라이즌">
+        <div class="card-thumb">
+          <img src="assets/rnd-ecosystem.png" alt="AI 기반 국가연구개발 정책 및 기획 모션 브리핑 썸네일">
+          <div class="card-badges">
+            <span class="style-badge aker">에이커 모션 브리핑</span>
+            <span class="slide-count-badge">15 SLIDES</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker">
+              <span>NATIONAL R&amp;D POLICY · AKER MOTION EDITION</span>
+              <span class="shortcut-pill">단축키 5</span>
+            </div>
+            <h2 class="card-title">KOREA R&amp;D · AI를 활용한 국가연구개발 정책 및 R&amp;D 기획 (에이커 에디션)</h2>
+            <p class="card-desc">
+              국가 R&amp;D 29.6조 원 투자 구조와 지능형 기획·예타·평가 혁신을 에이커 스타일 인터랙션(15초 모션그래픽 영상 2편, 가로·세로 레버, 3단계 엔진 모달, 카운트업 리플레이)으로 역동적이게 구현한 15장 버전입니다.
+            </p>
+            <div class="feature-chips">
+              <span class="feature-chip">15초 R&amp;D 모션필름 2편</span>
+              <span class="feature-chip">예산·기획 3단 레버</span>
+              <span class="feature-chip">GraphRAG·다중 에이전트 모달</span>
+              <span class="feature-chip">Chart.js 리플레이</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="national_rnd_policy_ai_planning_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="national_rnd_policy_ai_planning_briefing.html" data-title="AI를 활용한 국가연구개발 정책 및 R&D 기획 (에이커 15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="national_rnd_policy_ai_planning_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6: RESEARCH OFFICIAL AKER BRIEFING -->
+      <article class="deck-card" data-category="aker" data-keywords="연구직 공무원 업무변화 핵심역량 에이커 모션 브리핑 15장 코파일럿 스마트랩">
+        <div class="card-thumb">
+          <img src="assets/official-ecosystem.png" alt="AI 시대 연구직 공무원 업무변화와 핵심역량 모션 브리핑 썸네일">
+          <div class="card-badges">
+            <span class="style-badge aker">에이커 모션 브리핑</span>
+            <span class="slide-count-badge">15 SLIDES</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker">
+              <span>PUBLIC RESEARCHER AI · AKER MOTION EDITION</span>
+              <span class="shortcut-pill">단축키 6</span>
+            </div>
+            <h2 class="card-title">PUBLIC R&amp;D · AI 시대의 연구직 공무원의 업무변화와 핵심역량 (에이커 에디션)</h2>
+            <p class="card-desc">
+              연구직 공무원의 주 40시간 포트폴리오 전환과 4대 핵심역량을 에이커 스타일 모션 브리핑(15초 오프닝·비전 영상, 업무시간 가로 레버, 협업 성숙도 세로 레버, 슬라이드업 시트)으로 구현한 15장 버전입니다.
+            </p>
+            <div class="feature-chips">
+              <span class="feature-chip">15초 연구직 모션필름 2편</span>
+              <span class="feature-chip">주 40시간 전환 레버</span>
+              <span class="feature-chip">협업 성숙도 세로 레버</span>
+              <span class="feature-chip">직렬별 특화 인터랙션</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="research_official_ai_competency_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="research_official_ai_competency_briefing.html" data-title="AI 시대의 연구직 공무원의 업무변화와 핵심역량 (에이커 15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="research_official_ai_competency_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="deck-card" data-category="policy" data-keywords="스마트글래스 스마트안경 웨어러블">
+        <div class="card-thumb cover-shot">
+          <img loading="lazy" src="assets/smart_glasses_policy-cover.jpg" alt="AI 스마트 안경 산업 육성과 공공 확산 표지">
+          <div class="card-badges"><span class="style-badge policy">정책 리포트</span><span class="slide-count-badge">18 SLIDES</span></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker"><span>SMART GLASSES</span><span class="shortcut-pill">단축키 7</span></div>
+            <h2 class="card-title">AI 스마트 안경 산업 육성과 공공 확산</h2>
+            <p class="card-desc">온디바이스 AI와 디스플레이 공급망을 살펴보고, 공공 현장 도입에 필요한 개인정보 보호 대책과 산업 육성 방안을 정리합니다.</p>
+            <div class="feature-chips"><span class="feature-chip">공공 실증</span><span class="feature-chip">개인정보 보호</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="smart_glasses_policy_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="smart_glasses_policy_briefing.html" data-title="AI 스마트 안경 산업 육성과 공공 확산 (18장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="smart_glasses_policy_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="deck-card" data-category="policy" data-keywords="재난안전 선제대응">
+        <div class="card-thumb cover-shot">
+          <img loading="lazy" src="assets/national_disaster_ai_rnd_strategy-cover.jpg" alt="복합·신흥재난 대응을 위한 AI 연구개발 전략 표지">
+          <div class="card-badges"><span class="style-badge policy">정책 리포트</span><span class="slide-count-badge">15 SLIDES</span></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker"><span>DISASTER R&D</span><span class="shortcut-pill">단축키 8</span></div>
+            <h2 class="card-title">복합·신흥재난 대응을 위한 AI 연구개발 전략</h2>
+            <p class="card-desc">복합재난을 조기에 감지하고 대응하기 위한 기술 수준을 진단하고, 차세대 국가 재난안전 R&D 과제와 성과지표를 제안합니다.</p>
+            <div class="feature-chips"><span class="feature-chip">기술 수준 진단</span><span class="feature-chip">전략기획</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="national_disaster_ai_rnd_strategy_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="national_disaster_ai_rnd_strategy_briefing.html" data-title="복합·신흥재난 대응을 위한 AI 연구개발 전략 (15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="national_disaster_ai_rnd_strategy_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="deck-card" data-category="policy" data-keywords="판단 모델 인과추론 의사 결정">
+        <div class="card-thumb cover-shot">
+          <img loading="lazy" src="assets/ai_decision_model-cover.jpg" alt="인공지능 판단모델과 의사결정 전략 표지">
+          <div class="card-badges"><span class="style-badge policy">정책 리포트</span><span class="slide-count-badge">15 SLIDES</span></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker"><span>AI DECISION MODELS</span><span class="shortcut-pill">단축키 9</span></div>
+            <h2 class="card-title">인공지능 판단모델과 의사결정 전략</h2>
+            <p class="card-desc">추론 모델과 인과관계 분석이 의사결정을 어떻게 돕는지 살펴보고, 판단 결과를 검증하고 관리하는 방법을 다룹니다.</p>
+            <div class="feature-chips"><span class="feature-chip">추론 모델</span><span class="feature-chip">의사결정</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="ai_decision_model_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="ai_decision_model_briefing.html" data-title="인공지능 판단모델과 의사결정 전략 (15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="ai_decision_model_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="deck-card" data-category="paper" data-keywords="전기차 현대차 현대자동차 기아 BYD BMW 웨이모 Waymo SDV 자율주행 배터리 페이퍼로지">
+        <div class="card-thumb cover-shot">
+          <img loading="lazy" src="assets/future_auto-cover.jpg" alt="미래 자동차 산업 동향과 국내외 기업 사례 표지">
+          <div class="card-badges"><span class="style-badge policy">페이퍼로지</span><span class="slide-count-badge">15 SLIDES</span></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker"><span>FUTURE MOBILITY</span><span class="shortcut-pill">단축키 0</span></div>
+            <h2 class="card-title">미래 자동차 산업 동향과 국내외 기업 사례</h2>
+            <p class="card-desc">지역별 전기차 시장과 국내외 5개사의 전략을 비교합니다. 연간 주행거리와 충전 단가를 바꿔 에너지 비용 차이를 계산해 보세요.</p>
+            <div class="feature-chips"><span class="feature-chip">기업 사례</span><span class="feature-chip">비용 계산기</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="future_auto_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="future_auto_briefing.html" data-title="미래 자동차 산업 동향과 국내외 기업 사례 (15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="future_auto_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <h3>조건에 맞는 발표자료가 없습니다.</h3>
+      <p>검색어를 지우거나 다른 스타일 탭을 선택해 주세요.</p>
+    </div>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="portal-footer-inner">
+      <span><strong>INTERACTIVE BRIEFING PORTAL</strong> · Aker Motion / Policy Report / Paperlogy</span>
+      <span>GitHub Auto-Deploy Connected to Vercel Production</span>
+    </div>
+  </footer>
+
+  <!-- Live Preview Modal -->
+  <dialog class="preview-modal" id="previewModal" aria-label="발표자료 실시간 미리보기">
+    <div class="preview-shell">
+      <header class="preview-bar">
+        <div class="preview-title-group">
+          <strong id="previewTitle">발표자료 미리보기</strong>
+          <span>안에서 슬라이드 이동·레버·탭 조작이 모두 가능합니다 (ESC로 닫기)</span>
+        </div>
+        <div class="preview-actions">
+          <a id="previewOpenFull" class="preview-btn primary" href="#">전체 창으로 열기 ↗</a>
+          <button id="previewClose" class="preview-btn" type="button">닫기 ×</button>
+        </div>
+      </header>
+      <iframe id="previewFrame" class="preview-frame" title="발표자료 미리보기 프레임"></iframe>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">링크가 클립보드에 복사되었습니다.</div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+      const filterBtns = $$('.filter-btn');
+      const cards = $$('.deck-card');
+      const searchInput = $('#deckSearch');
+      const searchClear = $('#searchClear');
+      const emptyState = $('#emptyState');
+      const previewModal = $('#previewModal');
+      const previewFrame = $('#previewFrame');
+      const previewTitle = $('#previewTitle');
+      const previewOpenFull = $('#previewOpenFull');
+      const previewClose = $('#previewClose');
+      const toast = $('#toast');
+
+      let currentFilter = 'all';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function applyFilter() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.hidden = !q;
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const catMatch = currentFilter === 'all' || card.dataset.category === currentFilter;
+          const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+          const qMatch = !q || text.includes(q);
+          const show = catMatch && qMatch;
+          card.hidden = !show;
+          if (show) visibleCount++;
+        });
+
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilter();
+        searchInput.focus();
+      });
+
+      // Live Preview Modal
+      $$('[data-preview]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.dataset.preview;
+          previewTitle.textContent = btn.dataset.title || '발표자료 미리보기';
+          previewOpenFull.href = url;
+          previewFrame.src = url;
+          previewModal.showModal();
+        });
+      });
+
+      function closePreview() {
+        if (!previewModal.open) return;
+        previewModal.close();
+        previewFrame.src = 'about:blank';
+      }
+
+      previewClose.addEventListener('click', closePreview);
+      previewModal.addEventListener('close', () => {
+        previewFrame.src = 'about:blank';
+      });
+      previewModal.addEventListener('click', (e) => {
+        if (e.target === previewModal) closePreview();
+      });
+
+      // Copy Link
+      $$('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const url = new URL(btn.dataset.copy, window.location.href).href;
+          try {
+            await navigator.clipboard.writeText(url);
+            showToast('발표자료 링크가 복사되었습니다: ' + btn.dataset.copy);
+          } catch {
+            showToast(url);
+          }
+        });
+      });
+
+      // Keys 1–9 and 0 follow the catalog order.
+      const deckUrls = cards.map(card => card.querySelector('.btn-launch').href);
+
+      document.addEventListener('keydown', (e) => {
+        if (previewModal.open) return;
+        if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
+          if (e.key === 'Escape') document.activeElement.blur();
+          return;
+        }
+        if (e.key === '/') {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (/^[0-9]$/.test(e.key) && !e.ctrlKey && !e.altKey && !e.metaKey) {
+          const idx = (Number(e.key) + 9) % 10;
+          if (deckUrls[idx]) window.location.href = deckUrls[idx];
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
