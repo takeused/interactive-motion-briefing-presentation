@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#e81768">
-  <meta name="description" content="에이커(테슬라 브리핑) 스타일 모션 프레젠테이션 4종과 정부·정책 리포트 브리핑 2종을 한눈에 탐색하고 실행하는 통합 브리핑 포털.">
+  <meta name="description" content="기업과 정책, 미래 산업을 다루는 인터랙티브 발표자료 10종을 검색하고 미리 볼 수 있습니다.">
   <title>INTERACTIVE BRIEFING PORTAL · 인터랙티브 발표자료 아카이브 허브</title>
   <link rel="icon" href="data:,">
   <style>
@@ -907,7 +907,11 @@
         grid-template-columns: 1fr;
       }
     }
-  </style>
+  [hidden] { display: none !important; }
+    .cover-shot img { object-fit: contain; background: white; padding: 30px 0 0; }
+    .deck-card[data-category="paper"] { --pink: #002fa7; }
+    .filter-tabs { border-radius: 24px; }
+    </style>
 </head>
 <body>
   <header class="topbar">
@@ -915,10 +919,10 @@
       <a class="brand" href="#top">
         <i class="brand-dot" aria-hidden="true"></i>
         INTERACTIVE BRIEFING HUB
-        <span>AKER MOTION &amp; POLICY REPORT ARCHIVE</span>
+        <span>AKER MOTION · POLICY REPORT · PAPERLOGY</span>
       </a>
       <div class="topbar-actions">
-        <span class="key-hint">단축키 <kbd>1</kbd>~<kbd>6</kbd> 즉시 실행 · <kbd>/</kbd> 검색</span>
+        <span class="key-hint">단축키 <kbd>1</kbd>~<kbd>9</kbd> · <kbd>0</kbd> 즉시 실행 · <kbd>/</kbd> 검색</span>
         <a class="gh-link" href="https://github.com/takeused/interactive-motion-briefing-presentation" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
       </div>
     </div>
@@ -927,49 +931,47 @@
   <section class="hero" id="top">
     <div class="hero-copy">
       <div>
-        <span class="eyebrow"><i></i> DUAL PRESENTATION DESIGN SYSTEM</span>
+        <span class="eyebrow"><i></i> INTERACTIVE PRESENTATIONS</span>
         <h1>
           기업·기술 <em>모션 브리핑</em>부터<br>
           국가·공공 <strong>정책 보고 덱</strong>까지 한곳에서
         </h1>
-        <p class="hero-lead">
-          15초 모션그래픽 영상과 가로·세로 레버 차트가 결합된 <strong>에이커(테슬라 브리핑) 스타일 4종</strong>과,
-          내용 유형별 아키타입(현황·진단·체계도·전주기·거버넌스)을 맞춘 <strong>정책 브리핑 리포트 2종</strong>을 바로 열람하거나 미리보기할 수 있습니다.
-        </p>
+        <p class="hero-lead">에이커 모션 브리핑 4종, 정책 리포트 5종, 페이퍼로지 발표자료 1종을 주제별로 검색하고 미리 볼 수 있습니다.</p>
       </div>
       <div class="hero-pills">
         <span class="hero-pill aker">에이커 모션 브리핑 · 가로/세로 레버 &amp; 15초 MP4 필름</span>
         <span class="hero-pill policy">정책 브리핑 리포트 · Ⅰ~Ⅳ 장 체계 &amp; 인라인 SVG 차트</span>
-        <span class="hero-pill">브라우저 내 실시간 글자 편집 &amp; 단일 HTML 다운로드 지원</span>
+        <span class="hero-pill">페이퍼로지 · 기업 사례 비교와 비용 계산</span>
       </div>
     </div>
 
     <aside class="hero-stats" aria-label="아카이브 요약 지표">
       <div class="stats-head">
         <span>ARCHIVE OVERVIEW · VERCEL CDN LIVE</span>
-        <span class="live-badge">● 6 DECKS READY</span>
+        <span class="live-badge">● 10 DECKS READY</span>
       </div>
       <div class="stats-grid">
         <div class="stat-tile">
           <small>전체 인터랙티브 슬라이드</small>
-          <strong>86<em>장</em></strong>
+          <strong>149<em>장</em></strong>
         </div>
         <div class="stat-tile">
           <small>에이커 모션 브리핑 덱</small>
           <strong>4<em>종</em></strong>
         </div>
         <div class="stat-tile">
-          <small>정부·정책 리포트 덱</small>
-          <strong>2<b>종</b></strong>
+          <small>정책·전략 리포트</small>
+          <strong>5<b>종</b></strong>
         </div>
         <div class="stat-tile">
-          <small>내장 15초 모션 필름</small>
-          <strong>8<em>편 (MP4)</em></strong>
+          <small>페이퍼로지 발표자료</small>
+          <strong>1<em>종</em></strong>
         </div>
       </div>
       <div class="style-compare">
-        <div><i class="tag-dot pink"></i><span><strong>에이커 모션 브리핑</strong>: 화이트 에디토리얼 + 핑크/와인(`#e81768`) + 레버/모달/시트</span></div>
-        <div><i class="tag-dot blue"></i><span><strong>정책 리포트 브리핑</strong>: 1920×1080 스테이지 + 네이비/틸(`#0e2747`) + 한 화면 완결 근거</span></div>
+        <div><i class="tag-dot pink"></i><span><strong>에이커 모션</strong>　영상과 레버로 살펴보는 기업과 기술</span></div>
+        <div><i class="tag-dot blue"></i><span><strong>정책 리포트</strong>　정책 배경부터 이행 계획까지</span></div>
+        <div><i class="tag-dot blue"></i><span><strong>페이퍼로지</strong>　현장 사진, 출처와 시뮬레이터</span></div>
       </div>
     </aside>
   </section>
@@ -977,13 +979,15 @@
   <section class="controls-wrap" aria-label="브리핑 필터 및 검색">
     <div class="filter-tabs" role="tablist" aria-label="스타일별 필터">
       <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true" type="button">
-        전체 브리핑 <span class="count">6</span>
+        전체 브리핑 <span class="count">10</span>
       </button>
       <button class="filter-btn" data-filter="aker" role="tab" aria-selected="false" type="button">
         에이커 모션 브리핑 <span class="count">4</span>
       </button>
       <button class="filter-btn" data-filter="policy" role="tab" aria-selected="false" type="button">
-        정부·정책 리포트 브리핑 <span class="count">2</span>
+        정책·전략 리포트 <span class="count">5</span>
+      </button>
+      <button class="filter-btn" data-filter="paper" role="tab" aria-selected="false" type="button">페이퍼로지 <span class="count">1</span>
       </button>
     </div>
 
@@ -1226,6 +1230,86 @@
           </div>
         </div>
       </article>
+
+      <article class="deck-card" data-category="policy" data-keywords="스마트글래스 스마트안경 웨어러블">
+        <div class="card-thumb cover-shot">
+          <img loading="lazy" src="assets/smart_glasses_policy-cover.jpg" alt="AI 스마트 안경 산업 육성과 공공 확산 표지">
+          <div class="card-badges"><span class="style-badge policy">정책 리포트</span><span class="slide-count-badge">18 SLIDES</span></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker"><span>SMART GLASSES</span><span class="shortcut-pill">단축키 7</span></div>
+            <h2 class="card-title">AI 스마트 안경 산업 육성과 공공 확산</h2>
+            <p class="card-desc">온디바이스 AI와 디스플레이 공급망을 살펴보고, 공공 현장 도입에 필요한 개인정보 보호 대책과 산업 육성 방안을 정리합니다.</p>
+            <div class="feature-chips"><span class="feature-chip">공공 실증</span><span class="feature-chip">개인정보 보호</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="smart_glasses_policy_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="smart_glasses_policy_briefing.html" data-title="AI 스마트 안경 산업 육성과 공공 확산 (18장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="smart_glasses_policy_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="deck-card" data-category="policy" data-keywords="재난안전 선제대응">
+        <div class="card-thumb cover-shot">
+          <img loading="lazy" src="assets/national_disaster_ai_rnd_strategy-cover.jpg" alt="복합·신흥재난 대응을 위한 AI 연구개발 전략 표지">
+          <div class="card-badges"><span class="style-badge policy">정책 리포트</span><span class="slide-count-badge">15 SLIDES</span></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker"><span>DISASTER R&D</span><span class="shortcut-pill">단축키 8</span></div>
+            <h2 class="card-title">복합·신흥재난 대응을 위한 AI 연구개발 전략</h2>
+            <p class="card-desc">복합재난을 조기에 감지하고 대응하기 위한 기술 수준을 진단하고, 차세대 국가 재난안전 R&D 과제와 성과지표를 제안합니다.</p>
+            <div class="feature-chips"><span class="feature-chip">기술 수준 진단</span><span class="feature-chip">전략기획</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="national_disaster_ai_rnd_strategy_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="national_disaster_ai_rnd_strategy_briefing.html" data-title="복합·신흥재난 대응을 위한 AI 연구개발 전략 (15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="national_disaster_ai_rnd_strategy_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="deck-card" data-category="policy" data-keywords="판단 모델 인과추론 의사 결정">
+        <div class="card-thumb cover-shot">
+          <img loading="lazy" src="assets/ai_decision_model-cover.jpg" alt="인공지능 판단모델과 의사결정 전략 표지">
+          <div class="card-badges"><span class="style-badge policy">정책 리포트</span><span class="slide-count-badge">15 SLIDES</span></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker"><span>AI DECISION MODELS</span><span class="shortcut-pill">단축키 9</span></div>
+            <h2 class="card-title">인공지능 판단모델과 의사결정 전략</h2>
+            <p class="card-desc">추론 모델과 인과관계 분석이 의사결정을 어떻게 돕는지 살펴보고, 판단 결과를 검증하고 관리하는 방법을 다룹니다.</p>
+            <div class="feature-chips"><span class="feature-chip">추론 모델</span><span class="feature-chip">의사결정</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="ai_decision_model_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="ai_decision_model_briefing.html" data-title="인공지능 판단모델과 의사결정 전략 (15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="ai_decision_model_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="deck-card" data-category="paper" data-keywords="전기차 현대차 현대자동차 기아 BYD BMW 웨이모 Waymo SDV 자율주행 배터리 페이퍼로지">
+        <div class="card-thumb cover-shot">
+          <img loading="lazy" src="assets/future_auto-cover.jpg" alt="미래 자동차 산업 동향과 국내외 기업 사례 표지">
+          <div class="card-badges"><span class="style-badge policy">페이퍼로지</span><span class="slide-count-badge">15 SLIDES</span></div>
+        </div>
+        <div class="card-body">
+          <div>
+            <div class="card-kicker"><span>FUTURE MOBILITY</span><span class="shortcut-pill">단축키 0</span></div>
+            <h2 class="card-title">미래 자동차 산업 동향과 국내외 기업 사례</h2>
+            <p class="card-desc">지역별 전기차 시장과 국내외 5개사의 전략을 비교합니다. 연간 주행거리와 충전 단가를 바꿔 에너지 비용 차이를 계산해 보세요.</p>
+            <div class="feature-chips"><span class="feature-chip">기업 사례</span><span class="feature-chip">비용 계산기</span></div>
+          </div>
+          <div class="card-actions">
+            <a class="btn-launch" href="future_auto_briefing.html">발표자료 열기 <span>↗</span></a>
+            <button class="btn-secondary" data-preview="future_auto_briefing.html" data-title="미래 자동차 산업 동향과 국내외 기업 사례 (15장)" type="button">미리보기</button>
+            <button class="btn-secondary" data-copy="future_auto_briefing.html" type="button">링크 복사</button>
+          </div>
+        </div>
+      </article>
     </div>
 
     <div id="emptyState" class="empty-state" hidden>
@@ -1236,7 +1320,7 @@
 
   <footer class="portal-footer">
     <div class="portal-footer-inner">
-      <span><strong>INTERACTIVE BRIEFING PORTAL</strong> · Powered by `interactive-motion-briefing-presentation` &amp; `policy-briefing-presentation` Skills</span>
+      <span><strong>INTERACTIVE BRIEFING PORTAL</strong> · Aker Motion / Policy Report / Paperlogy</span>
       <span>GitHub Auto-Deploy Connected to Vercel Production</span>
     </div>
   </footer>
@@ -1362,15 +1446,8 @@
         });
       });
 
-      // Keyboard Shortcuts (1~6 to launch, / to search)
-      const deckUrls = [
-        'national_rnd_ai_policy_briefing.html',
-        'research_official_ai_policy_briefing.html',
-        'tesla_business_roadster_briefing.html',
-        'nvidia_ai_factory_rubin_briefing.html',
-        'national_rnd_policy_ai_planning_briefing.html',
-        'research_official_ai_competency_briefing.html',
-      ];
+      // Keys 1–9 and 0 follow the catalog order.
+      const deckUrls = cards.map(card => card.querySelector('.btn-launch').href);
 
       document.addEventListener('keydown', (e) => {
         if (previewModal.open) return;
@@ -1381,8 +1458,8 @@
         if (e.key === '/') {
           e.preventDefault();
           searchInput.focus();
-        } else if (e.key >= '1' && e.key <= '6' && !e.ctrlKey && !e.altKey && !e.metaKey) {
-          const idx = Number(e.key) - 1;
+        } else if (/^[0-9]$/.test(e.key) && !e.ctrlKey && !e.altKey && !e.metaKey) {
+          const idx = (Number(e.key) + 9) % 10;
           if (deckUrls[idx]) window.location.href = deckUrls[idx];
         }
       });
