@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentation Box</title>
+  <meta name="description" content="AI, R&D 기획, 정책, 라이프 발표자료를 고르고 바로 발표하는 아카이브">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='16' rx='2' fill='%231b1f27'/%3E%3Crect x='14' y='23' width='4' height='4' fill='%231b1f27'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --wall: #e9ebee;
+      --sheet: #ffffff;
+      --ink: #1b1f27;
+      --ink-2: #4a5160;
+      --muted: #7a8190;
+      --line: #dfe2e7;
+      --select: #f1f3f6;
+      --screen: #161a21;
+
+      --cat-ai: #5b4fd6;
+      --cat-plan: #d0702a;
+      --cat-policy: #1f7fb8;
+      --cat-life: #2e9a7e;
+
+      --f: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+      --list-w: 520px;
+      --bar-h: 52px;
+      color-scheme: light;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--f);
+      background: var(--wall);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.5;
+      font-feature-settings: "tnum";
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* ===== Hub layout ===== */
+    #hub {
+      display: grid;
+      grid-template-columns: var(--list-w) 1fr;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Left: index */
+    .index {
+      background: var(--sheet);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .index-head {
+      padding: 22px 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand .count { color: var(--muted); font-size: 13px; }
+
+    .search {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 12px;
+      background: var(--select);
+      border-radius: 8px;
+    }
+    .search svg { width: 16px; height: 16px; flex: none; stroke: var(--muted); fill: none; stroke-width: 2; }
+    .search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      outline: none;
+      font-size: 15px;
+    }
+    .search input::placeholder { color: var(--muted); }
+    .search input::-webkit-search-cancel-button { display: none; }
+    .search kbd {
+      font: inherit;
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--sheet);
+      border-radius: 4px;
+      padding: 0 6px;
+    }
+    .search .clear { display: none; color: var(--muted); font-size: 13px; padding: 4px; }
+    .search.has-q .clear { display: block; }
+    .search.has-q kbd { display: none; }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      position: relative;
+      padding: 10px 10px 12px;
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+    .tab[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      left: 10px; right: 10px; bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+    }
+    .style-select {
+      flex: none;
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      color: var(--ink-2);
+      padding: 6px 2px;
+      margin-bottom: 4px;
+      cursor: pointer;
+    }
+
+    .list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0 32px;
+      overscroll-behavior: contain;
+    }
+    .group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 24px 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .group-title i { width: 8px; height: 8px; border-radius: 2px; }
+    .group-title span { color: var(--muted); font-weight: 400; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 88px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 8px 24px;
+      text-align: left;
+      border-left: 3px solid transparent;
+    }
+    .row:hover { background: var(--select); }
+    .row.is-selected { background: var(--select); border-left-color: var(--ink); }
+    .row-thumb {
+      width: 88px;
+      aspect-ratio: 16 / 9;
+      border-radius: 4px;
+      background: #cfd4db center / cover no-repeat;
+    }
+    .row-title {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .row-len { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    mark { background: #fde68a; color: inherit; border-radius: 2px; }
+
+    .empty {
+      display: none;
+      padding: 48px 24px;
+      color: var(--ink-2);
+    }
+    .empty.show { display: block; }
+    .empty button {
+      margin-top: 12px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--sheet);
+      font-size: 14px;
+    }
+
+    /* Right: projector */
+    .stage {
+      min-width: 0;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px clamp(24px, 5vw, 80px);
+    }
+    .stage-inner { width: 100%; max-width: 1040px; }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--screen) center / cover no-repeat;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 24px 48px -24px rgba(27,31,39,.45);
+      cursor: pointer;
+    }
+    .screen iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 1920px;
+      height: 1080px;
+      border: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .35s ease;
+      background: var(--screen);
+    }
+    .screen iframe.ready { opacity: 1; }
+    .screen-hint {
+      position: absolute;
+      left: 16px; bottom: 14px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: rgba(22,26,33,.72);
+      color: #fff;
+      font-size: 12.5px;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .screen:hover .screen-hint, .screen:focus-visible .screen-hint { opacity: 1; }
+
+    .info { margin-top: 28px; max-width: 720px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
+    .tags .cat { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 600; }
+    .tags .cat i { width: 8px; height: 8px; border-radius: 2px; }
+    .info h2 {
+      margin-top: 10px;
+      font-size: clamp(22px, 2.1vw, 30px);
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+    .info .hook { margin-top: 10px; font-size: 16px; color: var(--ink-2); }
+    .info .desc {
+      margin-top: 14px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+    .actions { display: flex; gap: 8px; margin-top: 24px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn svg { width: 14px; height: 14px; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #000; }
+    .btn-ghost { color: var(--ink-2); border: 1px solid var(--line); background: var(--sheet); }
+    .btn-ghost:hover { color: var(--ink); border-color: #c4c9d1; }
+
+    /* ===== Viewer ===== */
+    #viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      background: #000;
+      visibility: hidden;
+    }
+    body.viewing #viewer { visibility: visible; }
+    body.viewing #hub { visibility: hidden; }
+
+    .vbar {
+      height: var(--bar-h);
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 12px;
+      background: var(--sheet);
+      border-bottom: 1px solid var(--line);
+    }
+    .vbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--ink-2);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .vbtn:hover { background: var(--select); color: var(--ink); }
+    .vbtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .vtitle {
+      flex: 1;
+      min-width: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vpos { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .vstage { flex: 1; position: relative; }
+    .vstage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 960px) {
+      #hub { grid-template-columns: minmax(0, 1fr); height: auto; }
+      .index { border-right: 0; min-height: 100vh; min-width: 0; }
+      .row.is-selected { background: none; border-left-color: transparent; }
+      .index-head { position: sticky; top: 0; z-index: 5; background: var(--sheet); padding: 16px 16px 0; }
+      .list { overflow: visible; }
+      .group-title { padding: 18px 16px 6px; }
+      .row { padding: 8px 16px; grid-template-columns: 96px 1fr; }
+      .row-thumb { width: 96px; }
+      .row-len { display: none; }
+      .stage { display: none; }
+      .search kbd { display: none; }
+      .vbtn span { display: none; }
+      .vpos { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="hub">
+    <section class="index" aria-label="발표자료 목록">
+      <div class="index-head">
+        <div class="brand">
+          <h1>Presentation Box</h1>
+          <span class="count" id="count"></span>
+        </div>
+
+        <a href="../index.html" style="color:var(--muted);font-size:13px">← 브리핑 포털로 돌아가기</a>
+        <label class="search" id="searchBox">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="제목이나 키워드로 찾기" autocomplete="off" aria-label="발표자료 검색">
+          <button class="clear" id="qClear" type="button" aria-label="검색어 지우기">지우기</button>
+          <kbd>/</kbd>
+        </label>
+
+        <div class="filters">
+          <div class="tabs" id="tabs" role="group" aria-label="주제"></div>
+          <select class="style-select" id="styleSel" aria-label="스타일">
+            <option value="all">모든 스타일</option>
+            <option value="CINEMATIC">시네마틱</option>
+            <option value="MOTION GRAPHICS">모션그래픽</option>
+            <option value="BRIEFING">브리핑</option>
+            <option value="PAPERLOGY">페이퍼로지</option>
+            <option value="INTERACTIVE">인터랙티브</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="list" id="list"></div>
+      <div class="empty" id="empty">
+        <p>찾는 발표자료가 없습니다. 다른 단어로 찾거나 필터를 해제하세요.</p>
+        <button type="button" id="resetBtn">필터 해제</button>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="미리보기">
+      <div class="stage-inner">
+        <div class="screen" id="screen" role="button" tabindex="0" aria-label="선택한 발표 시작">
+          <span class="screen-hint">눌러서 발표 시작</span>
+        </div>
+        <div class="info">
+          <div class="tags" id="pTags"></div>
+          <h2 id="pTitle"></h2>
+          <p class="hook" id="pHook"></p>
+          <p class="desc" id="pDesc"></p>
+          <div class="actions">
+            <button class="btn btn-primary" id="pOpen" type="button">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l9.5 5.5L4 13.5z"/></svg>
+              발표 시작
+            </button>
+            <a class="btn btn-ghost" id="pNewTab" href="#" target="_blank" rel="noopener">새 탭에서 열기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="viewer" aria-label="발표 화면">
+    <div class="vbar">
+      <button class="vbtn" id="vBack" type="button" title="목록으로 (Esc)">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>목록</span>
+      </button>
+      <div class="vtitle" id="vTitle"></div>
+      <span class="vpos" id="vPos"></span>
+      <button class="vbtn" id="vPrev" type="button" aria-label="이전 발표자료" title="이전 발표자료">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="vbtn" id="vNext" type="button" aria-label="다음 발표자료" title="다음 발표자료">
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <a class="vbtn" id="vNewTab" href="#" target="_blank" rel="noopener" title="새 탭에서 열기">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 14L20 4M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg><span>새 탭</span>
+      </a>
+      <button class="vbtn" id="vFull" type="button" title="전체화면">
+        <svg viewBox="0 0 24 24"><path d="M8 3H4v4M20 7V3h-4M16 21h4v-4M4 17v4h4"/></svg><span>전체화면</span>
+      </button>
+    </div>
+    <div class="vstage" id="vStage"></div>
+  </section>
+
+  <script>
+    const CATS = ['AI', '기획', '정책', '라이프'];
+    const CAT_COLORS = { 'AI': 'var(--cat-ai)', '기획': 'var(--cat-plan)', '정책': 'var(--cat-policy)', '라이프': 'var(--cat-life)' };
+    const CAT_LABELS = { 'AI': '인공지능', '기획': 'R&D 기획', '정책': '정책', '라이프': '라이프' };
+    const STYLE_LABELS = { 'PAPERLOGY': '페이퍼로지', 'CINEMATIC': '시네마틱', 'MOTION GRAPHICS': '모션그래픽', 'BRIEFING': '브리핑', 'MCKINSEY': '브리핑', 'INTERACTIVE': '인터랙티브' };
+
+    // 발표 목록 (위에 있을수록 최근 등록). 새 발표는 배열 맨 앞에 한 항목을 추가한다.
+    const DECKS = [
+      {
+        "id": "paper-ai-korea",
+        "src": "paperlogy/ai-korea.html",
+        "cat": "AI",
+        "title": "최신 AI 동향과 국내 기업 활용 사례",
+        "hook": "2026년 12월 AI 동향",
+        "desc": "ChatGPT, Claude, Gemini의 기능과 국내 기업의 실제 업무 적용 사례를 살펴봅니다.",
+        "slides": "15장",
+        "style": "PAPERLOGY",
+        "thumb": "paperlogy/ai-korea.jpg"
+      },
+      {
+        "id": "paper-ai-visual",
+        "src": "paperlogy/ai-visual.html",
+        "cat": "AI",
+        "title": "최신 AI 동향과 활용 사례 · 사진판",
+        "hook": "2026년 12월 AI 동향",
+        "desc": "제품 화면과 사진으로 컴퓨터 조작, 음성 대화 등 AI의 활용 방식을 비교합니다.",
+        "slides": "15장",
+        "style": "PAPERLOGY",
+        "thumb": "paperlogy/ai-visual.jpg"
+      },
+      {
+        "id": "paper-ai-data",
+        "src": "paperlogy/ai-data.html",
+        "cat": "AI",
+        "title": "최신 AI 동향과 활용 사례 · 통계판",
+        "hook": "2026년 12월 AI 동향",
+        "desc": "기업의 AI 에이전트 사용과 업무 생산성에 관한 설문 결과를 차트로 살펴봅니다.",
+        "slides": "15장",
+        "style": "PAPERLOGY",
+        "thumb": "paperlogy/ai-data.jpg"
+      },
+      {
+        "id": "paper-reading",
+        "src": "paperlogy/reading.html",
+        "cat": "라이프",
+        "title": "하루 20분 독서 습관 만들기",
+        "hook": "레버 시뮬레이터",
+        "desc": "읽는 시간과 주간 횟수, 계획 기간에 따라 총 독서 시간과 메모 수를 계산합니다.",
+        "slides": "3장",
+        "style": "PAPERLOGY",
+        "thumb": "paperlogy/reading.jpg"
+      },
+      {
+        "id": "paper-baseball-training",
+        "src": "paperlogy/baseball-training.html",
+        "cat": "라이프",
+        "title": "야구 동호회 6주 훈련 계획",
+        "hook": "레버 시뮬레이터",
+        "desc": "캐치볼과 타격, 수비에 시간을 배분하고 훈련 횟수에 따른 총시간을 계산합니다.",
+        "slides": "3장",
+        "style": "PAPERLOGY",
+        "thumb": "paperlogy/baseball-training.jpg"
+      },
+      {
+        "id": "paper-baseball-budget",
+        "src": "paperlogy/baseball-budget.html",
+        "cat": "라이프",
+        "title": "야구장에 가려면 얼마가 들까?",
+        "hook": "레버 시뮬레이터",
+        "desc": "입장권과 식비, 교통비를 나눠 보고 관람 인원과 경기 수에 맞춰 예산을 계산합니다.",
+        "slides": "3장",
+        "style": "PAPERLOGY",
+        "thumb": "paperlogy/baseball-budget.jpg"
+      },
+      {
+        "id": "paper-baseball-calls",
+        "src": "paperlogy/baseball-calls.html",
+        "cat": "라이프",
+        "title": "야구 첫 수업 · 한 타석의 네 가지 판정",
+        "hook": "야구 판정 영상",
+        "desc": "45초 영상을 여덟 장면으로 나눠 공과 발의 움직임을 보고 판정을 내립니다.",
+        "slides": "8장면",
+        "style": "PAPERLOGY",
+        "thumb": "paperlogy/baseball-calls.jpg"
+      },
+      {
+        "id": "paper-baseball-blender",
+        "src": "paperlogy/baseball-blender.html",
+        "cat": "라이프",
+        "title": "야구 첫 수업 · 네 가지 판정 [Blender판]",
+        "hook": "야구 판정 영상",
+        "desc": "블렌더로 제작한 야구 영상에서 판정 순간을 멈춰 보고 심판의 신호와 규칙을 확인합니다.",
+        "slides": "8장면",
+        "style": "PAPERLOGY",
+        "thumb": "paperlogy/baseball-blender.jpg"
+      },
+      {
+        "id": "ai-glasses-clean-motion",
+        "src": "ai_glasses_clean_motion_presentation.html",
+        "cat": "AI",
+        "title": "눈이 곧 인터페이스가 된다 — AI 안경의 모든 것",
+        "desc": "AI 안경을 통한 시각 정보 처리와 일상 활용 사례를 심플 모션으로 살펴봅니다.",
+        "hook": "눈이 곧 인터페이스가 된다 — AI 안경의 모든 것",
+        "slides": "15장",
+        "style": "MOTION GRAPHICS",
+        "isCinematic": true,
+        "thumb": "assets/clean-glasses-cover.jpg"
+      },
+      {
+        "id": "future-auto",
+        "src": "../future_auto_briefing.html",
+        "cat": "기획",
+        "title": "미래 자동차 산업 동향과 국내외 기업 사례",
+        "desc": "현대차, 기아, BYD, BMW, 웨이모의 전기차와 자율주행 전략을 비교하고 에너지 비용을 계산합니다.",
+        "hook": "미래 자동차 산업 동향과 국내외 기업 사례",
+        "slides": "15장",
+        "style": "PAPERLOGY",
+        "isCinematic": false,
+        "thumb": "../assets/future_auto-cover.jpg"
+      },
+      {
+        "id": "smart-glasses-policy",
+        "src": "../smart_glasses_policy_briefing.html",
+        "cat": "정책",
+        "title": "국가 AI 스마트 안경 산업 육성과 공공 확산",
+        "desc": "스마트글래스 산업의 공급망과 공공 실증, 개인정보 보호 정책을 정리합니다.",
+        "hook": "국가 AI 스마트 안경 산업 육성과 공공 확산",
+        "slides": "18장",
+        "style": "BRIEFING",
+        "isCinematic": false,
+        "thumb": "../assets/smart_glasses_policy-cover.jpg"
+      },
+      {
+        "id": "tesla-roadster",
+        "src": "../tesla_business_roadster_briefing.html",
+        "cat": "기획",
+        "title": "테슬라 사업 현황과 신형 로드스터",
+        "desc": "Tesla의 사업별 실적과 성장 전략, Roadster의 성능과 핵심 기술을 살펴봅니다.",
+        "hook": "테슬라 사업 현황과 신형 로드스터",
+        "slides": "11장",
+        "style": "INTERACTIVE",
+        "isCinematic": false,
+        "thumb": "../assets/ecosystem.png"
+      },
+      // 기존 브리핑은 상위 폴더의 동일한 파일을 공유합니다.
+      {
+        id: 'briefing-national-disaster-ai-rnd',
+        src: '../national_disaster_ai_rnd_strategy_briefing.html',
+        cat: '기획',
+        title: '국가 복합·신흥재난 AI 선제대응 기술수준 진단 및 차세대 R&D 전략기획',
+        hook: '행정안전부 고유임무 전략사업 발굴 · 기술수준 진단 · 차세대 R&D 로드맵',
+        desc: '복합·신흥재난에 대한 AI 선제대응 기술수준을 진단하고 행정안전부 고유임무 전략사업과 차세대 R&D 추진전략을 Ⅰ~Ⅳ장 정책 보고서 구조로 정리한 15쪽 정책 브리핑.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'BRIEFING',
+        thumb: 'photo-1591552265137-99c59d9f4927'
+      },
+      {
+        id: 'briefing-ai-decision-model',
+        src: '../ai_decision_model_briefing.html',
+        cat: 'AI',
+        title: '인공지능 판단모델 (AI Decision & Reasoning Models) 전략 브리핑',
+        hook: '그럴듯한 생성을 넘어 — 근거 기반으로 판단하는 AI',
+        desc: '생성형 AI를 넘어 판단·추론 모델로 가는 흐름과 도입 전략을 Ⅰ~Ⅳ장 정책 보고서 구조로 정리한 15쪽 브리핑.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'BRIEFING',
+        thumb: 'photo-1674027444485-cec3da58eef4'
+      },
+      {
+        id: 'briefing-research-official-ai-policy',
+        src: '../research_official_ai_policy_briefing.html',
+        cat: '정책',
+        title: '연구직 공무원 AI 역량 정책 브리핑 (정책 보고서형)',
+        hook: '4대 병목 진단 · 4대 핵심역량 · 주 40시간 재배분 · 3단계 인증 트랙',
+        desc: '3개년 업무 변화, 4대 병목 진단, 4대 핵심역량 체계도, 직무 진화 4단계, 주 40시간 재배분 브릿지, 직렬별 특화 역량과 3단계 인증 트랙을 Ⅰ 추진배경 → Ⅳ 이행관리로 재구성한 15쪽 정책 브리핑.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'BRIEFING',
+        thumb: '../assets/official-poster.jpg'
+      },
+      {
+        id: 'briefing-national-rnd-ai-policy',
+        src: '../national_rnd_ai_policy_briefing.html',
+        cat: '기획',
+        title: '국가 R&D · AI 정책 브리핑 (정책 보고서형)',
+        hook: '병목 진단 행렬 · 비전 체계도 · 성숙도 계단 · 재원 브릿지',
+        desc: '한 장 요약, As-Is → To-Be 병목 진단 행렬, 비전·목표·전략 체계도, 전주기 순환도, 4계층 아키텍처, 성숙도 계단, 재원 폭포 차트, SDL 순환 루프를 담은 15쪽 정책 브리핑.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'BRIEFING',
+        thumb: '../assets/rnd-poster.jpg'
+      },
+      {
+        id: 'briefing-research-official-ai-competency',
+        src: '../research_official_ai_competency_briefing.html',
+        cat: '정책',
+        title: '연구직 공무원 · AI 시대의 업무변화와 핵심역량 (인터랙티브)',
+        hook: '15초 모션그래픽 · 바텀 시트 · 단계별 모달 인터랙션',
+        desc: '연구직 공무원의 AI 시대 업무 변화와 핵심역량을 모션그래픽 영상, 레버 연동 차트, 바텀 시트·모달로 풀어낸 15장 인터랙티브 모션 브리핑 원본.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: '../assets/official-brand-poster.jpg'
+      },
+      {
+        id: 'briefing-national-rnd-ai-planning',
+        src: '../national_rnd_policy_ai_planning_briefing.html',
+        cat: '기획',
+        title: '국가 R&D · AI 기반 연구개발 정책 및 기획 (인터랙티브)',
+        hook: '15초 모션그래픽 · 레버 연동 차트 · 3단계 성숙도 모달',
+        desc: '국가 R&D 정책과 AI 기반 연구개발 기획을 모션그래픽 영상, 레버 연동 차트, 바텀 시트·모달로 풀어낸 15장 인터랙티브 모션 브리핑 원본.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: '../assets/rnd-brand-poster.jpg'
+      },
+      {
+        id: 'briefing-nvidia-ai-factory-rubin',
+        src: '../nvidia_ai_factory_rubin_briefing.html',
+        cat: 'AI',
+        title: 'NVIDIA · AI 팩토리와 차세대 Rubin & 피지컬 AI',
+        hook: 'FY24→FY26 매출 $130.5B · Blackwell → Vera Rubin · 피지컬 AI 3-컴퓨터',
+        desc: '3개년 실적 점프 대시보드, 풀스택 4계층 생태계 해자, Blackwell → Blackwell Ultra → Vera Rubin 랙 스케일 레버, 추론 경제학, 소버린 AI, 피지컬 AI 파이프라인을 담은 15장 인터랙티브 모션 브리핑.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: '../assets/nvidia-poster.jpg'
+      },
+      {
+        id: 'uam-evtol-air-mobility-motion',
+        src: 'uam_evtol_air_mobility_motion_presentation.html',
+        cat: '정책',
+        title: '[모션그래픽] 하늘 위의 3차원 고속도로 — eVTOL 도심항공교통(UAM)과 AI 항공관제',
+        hook: '45dBA 분산전기추진 · 틸트로터 천이비행 · 조비 S4 vs 아처 · AI 4D UATM 관제망',
+        desc: '지상 80분 정체를 20분 비행으로 압축하는 고도 300~600m 도심 하늘길 — 기존 헬기 대비 소음 에너지를 1/100로 낮춘 45dBA 분산전기추진(DEP)과 3단계 천이비행 메커니즘, 벡트러드 스러스트·리프트 앤 크루즈·멀티콥터 비교(조비 S4 vs 아처 Midnight), 310Wh/kg 항공 배터리, 복합 환승 버티포트와 AI 4D 궤적 기반 관제(UATM), 그리고 K-UAM 그랜드챌린지 상용화 전략을 60fps 볼류메트릭 모션 캔버스와 셀프 드로잉 HUD SVG 차트로 구현한 15장 시네마틱 모션 그래픽 발표자료.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'MOTION GRAPHICS',
+        thumb: 'photo-1519501025264-65ba15a82390'
+      },
+      {
+        id: 'ai-era-study-competitiveness-motion',
+        src: 'ai_era_study_competitiveness_motion_presentation.html',
+        cat: 'AI',
+        title: '[모션그래픽] AI 시대, 무엇을 어떻게 공부할 것인가 — 대체 불가능한 인간의 경쟁력 설계',
+        hook: '소크라테스식 역튜터링 · 인지적 스캐폴딩 vs 외주화 · 문제를 정의하는 π(파이)형 인재 전략',
+        desc: '정답 암기와 평균적 요약의 가치가 0에 수렴하는 AI 시대 — 지식 유효 반감기 붕괴와 역량 양극화 데이터부터 제1원리 해체·파인만 역튜터링·마이크로 빌딩의 3단계 소크라테스 학습 루프, 뇌를 확장하는 인지적 스캐폴딩, AI가 대체할 수 없는 4대 인간 고유 역량(문제 정의·안목·암묵지·책임 결단)과 데일리 딥워크 루틴을 60fps 볼류메트릭 모션 캔버스와 선택적 타이틀 모션으로 구현한 15장 시네마틱 모션 그래픽 발표자료.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'MOTION GRAPHICS',
+        thumb: 'photo-1516321318423-f06f85e504b3'
+      },
+      {
+        id: 'bci-commercialization-race-motion',
+        src: 'bci_commercialization_race_motion_presentation.html',
+        cat: '기획',
+        title: '[모션그래픽·심플배경] 생각이 명령이 되는 순간 — BCI 상용화 레이스 2026',
+        hook: '심플 플랫 배경 · 3D 뉴런 점구·ECG 스윕·이중 나선 등 6종 주변부 모션 · 뉴럴링크 21명 · 애플 BCI HID',
+        desc: '뇌-컴퓨터 인터페이스(BCI) 상용화 레이스를 R&D 기획 관점으로 정리한 12장 샘플. 뉴럴링크 임상 21명·시리즈 E 6.5억$, 프리시전 Layer 7의 차세대 BCI 최초 FDA 510(k), 애플 BCI HID 프로토콜과 싱크론 첫 연동, 패러드로믹스 Connexus IDE 승인, 중국 7개 부처 BCI 로드맵(2027 임상 적용·2030 글로벌 챔피언 2~3곳)까지 — 사진 배경과 비네팅을 걷어낸 심플 플랫 배경 위에 중앙 세이프존을 비우고 가장자리에만 두는 6종 60fps 모션 캔버스(3D 뉴런 점구, ECG 스윕 파형, 유선 흐름, 이중 나선 전극, 자이로 링, 등고선)와 셀프 드로잉 SVG 차트로 구성한 시네마틱 모션 그래픽 발표자료.',
+        slides: '12장',
+        isCinematic: true,
+        style: 'MOTION GRAPHICS',
+        thumb: 'photo-1559757148-5c350d0d3c56'
+      },
+      {
+        id: 'quantum-computing-race-motion',
+        src: 'quantum_computing_race_motion_presentation.html',
+        cat: '기획',
+        title: '[모션그래픽] 양자 고지전 — 누가 먼저 쓸만한 양자컴퓨터를 만드나 (양자컴퓨터 상용화 레이스 2026)',
+        hook: '구글 Willow 임계값 돌파 · DARPA 2033 벤치마크 11개 팀 · 2025 투자 126억$ · 한국 3조 원 전략',
+        desc: 'R&D 기획·정책 담당자를 위한 양자컴퓨터 상용화 레이스 브리핑. 2025년 스타트업 투자 126억 달러(6.3배)와 2035년 시장 970억 달러 전망, 초전도·이온트랩·중성원자·광자·실리콘 스핀 5대 방식의 승부수, Willow→Majorana 1→Helios→DARPA QBI Stage B로 이어진 12개월의 전환, IBM·구글·Quantinuum·IonQ 2029~2033 로드맵과 오류정정 오버헤드(1,000:1→6:1), 국가별 공적 투자와 미·중 전략 대조, 한국 3조 원·플래그십 6,454억 원·2026년 50큐비트 좌표, Q-Day·하이프·공급망·인재 4대 리스크와 DARPA식 단계 투자 등 4가지 정책 과제까지 — 60fps 8종 볼류메트릭 모션 캔버스와 셀프 드로잉 HUD SVG 차트로 정리한 12장 시네마틱 모션 그래픽 발표자료.',
+        slides: '12장',
+        isCinematic: true,
+        style: 'MOTION GRAPHICS',
+        thumb: 'photo-1639322537228-f710d846310a'
+      },
+      {
+        id: 'fusion-commercialization-race-motion',
+        src: 'fusion_commercialization_race_motion_presentation.html',
+        cat: '기획',
+        title: '[모션그래픽] 지상에 태양을 만드는 경주 — 핵융합 상용화 레이스 2026',
+        hook: '3D 토카막 플라스마·D-T 융합 반응·레이저 내파 모션 · NIF 8.6MJ vs ITER 2039',
+        desc: 'NIF 점화(이득 4.13)·KSTAR 1억℃ 48초·WEST 22분 운전 기록부터 ITER 조립 현황, CFS·Helion·TAE·중국 BEST의 상용 발전 로드맵, 민간 투자 142억 달러 급증세와 삼중수소·중성자 소재 등 4대 난제까지 — 3D 토카막 플라스마·D-T 융합 반응·NIF 레이저 내파 등 60fps 11종 모션 캔버스와 셀프 드로잉 HUD SVG 차트로 정리한 15장 시네마틱 모션 그래픽 발표자료.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'MOTION GRAPHICS',
+        thumb: 'photo-1645235142939-096560a17aab'
+      },
+      {
+        id: 'ai-smart-glasses-motion',
+        src: 'ai_smart_glasses_motion_presentation.html',
+        cat: 'AI',
+        title: '[모션그래픽] 시선이 곧 인터페이스가 되는 시대 — AI 글라스와 스마트 글라스의 모든 것',
+        hook: '60fps 웨이브가이드·신경망 캔버스 · 레이밴 메타 vs 오라이언 · Android XR 빅테크 대전',
+        desc: '레이밴 메타 200만 대 돌파로 열린 오디오 AI 글라스 대중화부터 메타 오라이언(SiC 70° 웨이브가이드·sEMG 신경 밴드), 구글·삼성 Android XR 연합, 애플 비전 생태계까지 — 광학·마이크로 LED 아키텍처, 4대 하드웨어 난제, B2C/B2B 킬러 앱, 프라이버시 윤리를 60fps 8종 광학·신경망 모션 캔버스와 셀프 드로잉 HUD SVG 차트로 집대성한 15장 시네마틱 모션 그래픽 발표자료.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'MOTION GRAPHICS',
+        thumb: 'photo-1535223289827-42f1e9919769'
+      },
+      {
+        id: 'hyrox-crossfit-hybrid-fitness-motion',
+        src: 'hyrox_crossfit_hybrid_fitness_motion_presentation.html',
+        cat: '라이프',
+        title: '[모션그래픽] 심장을 뛰게 하는 전장 — 하이록스(HYROX)와 크로스핏의 모든 것',
+        hook: '8×1km 스타디움 궤도 · 실시간 심박(ECG) 파형 · 하이록스 8대 스테이션 vs 크로스핏 WOD',
+        desc: '전 세계 55만 명이 열광하는 하이록스(HYROX · 1km 러닝×8회 + 8대 스테이션)와 크로스핏(CrossFit · 10대 신체 역량과 WOD 시스템)을 60fps 8종 바이오-키네틱 모션 캔버스(스타디움 트랙 비콘, 3D 대사 그리드, 에르고 플라이휠 터빈, 라이브 심박 ECG 파형, WOD 타이머 링)와 셀프 드로잉 HUD SVG 차트로 완벽 해부한 15장 시네마틱 모션 그래픽 발표자료.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'MOTION GRAPHICS',
+        thumb: 'photo-1517838277536-f5f99be501cd'
+      },
+      {
+        id: 'reflect-orbital-space-mirror-motion',
+        src: 'reflect_orbital_space_mirror_motion_presentation.html',
+        cat: '기획',
+        title: '[모션그래픽] 밤하늘에 거울을 띄워 햇빛을 판다 — 리플렉트 오비탈과 우주 거울의 진실',
+        hook: '60fps 실시간 625km 궤도 광선 추적 캔버스 · 셀프 드로잉 SVG · 오도미터 카운터 탑재',
+        desc: '60fps 실시간 HTML5 궤도 물리학 캔버스(고도 625km Eärendil-1 18×18m 반사경, 태양광 입사·반사 볼류메트릭 광선 원뿔, 지상 5km 타깃 스팟 펄스, 릴레이 군집 및 0.5° 빛 확산 시뮬레이션)와 셀프 드로잉 광자 궤적 SVG, 스프링 물리 타이포그래피, 실시간 숫자 오도미터 카운트업을 결합한 20장 하이엔드 모션그래픽 발표자료.',
+        slides: '20장',
+        isCinematic: true,
+        style: 'MOTION GRAPHICS',
+        thumb: 'photo-1462331940025-496dfbfc7564'
+      },
+      {
+        id: 'reflect-orbital-space-mirror-cinematic',
+        src: 'reflect_orbital_space_mirror_cinematic_presentation.html',
+        cat: '기획',
+        title: '밤하늘에 거울을 띄워 햇빛을 판다 — 리플렉트 오비탈과 우주 거울의 진실',
+        hook: '미국 Reflect Orbital Eärendil-1 · 18×18m 초박막 거울 · 러시아 즈나먀 · 빛 공해 논쟁',
+        desc: '미국 우주 스타트업 리플렉트 오비탈(Reflect Orbital)의 야간 태양광 발전 연장 및 재난 구조 조명 비즈니스 모델과 에아렌딜-1(18×18m 마일라 거울) 기술 스펙, 러시아 즈나먀 2호·중국 청두 인공 달·영국 Solspace 등 글로벌 사례, 그리고 2026년 FCC 발사 승인 이후 천문학계·생태계의 빛 공해 반발과 물리적 한계를 심층 분석한 20장 시네마틱 발표자료.',
+        slides: '20장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1446776877081-d282a0f896e2'
+      },
+      {
+        id: 'starlink-disaster-safety-cinematic',
+        src: 'starlink_disaster_safety_cinematic_presentation.html',
+        cat: '정책',
+        title: '재난안전의 판을 바꾸는 스타링크 — 제주 어선 비상폰부터 D2C 구명망까지',
+        hook: '제주 원해 어선 위성 비상폰 · 550km 초저지연 LEO · Direct to Cell · 해경 PS-LTE 백홀',
+        desc: '제주 원거리 조업 어선의 스타링크 비상 스마트폰 비치 및 수협 FIS 실시간 영상·위치 연동 사례부터, 안테나 없이 일반 휴대폰과 위성이 직결되는 Direct to Cell(2025 LA 산불·허리케인 구명 실증), 해양경찰 경비함정 및 국가재난안전통신망(PS-LTE) 위성 백홀 고도화까지 총망라한 20장 시네마틱 발표자료.',
+        slides: '20장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1517976487492-5750f3195933'
+      },
+      {
+        id: 'modern-health-triad-cinematic',
+        src: 'modern_health_triad_cinematic_presentation.html',
+        cat: '라이프',
+        title: '무너진 일상을 깨우는 생명력 리부트 — 운동 · 수면 · 스트레스 과학',
+        hook: 'VO2 Max & 존2 유산소 · 뇌 세척 글림프 숙면 · 생리적 한숨과 24시 루틴',
+        desc: '현대인의 만성 피로와 번아웃을 해결하는 건강 3대 기둥(운동·수면·스트레스 회복) 완벽 가이드. 존2 유산소와 마이오카인 근력 운동, 90분 수면 주기와 3-2-1 딥슬립 법칙, 자율신경계 리셋 및 24시간 루틴 시네마틱 20장.',
+        slides: '20장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1544367567-0f2fcb009e0b'
+      },
+      {
+        id: 'sleep-science-cinematic',
+        src: 'sleep_science_cinematic_presentation.html',
+        cat: '라이프',
+        title: '잠의 과학 — 당신이 잠든 사이 뇌는 야근 중 (15장)',
+        hook: '자는 동안 뇌는 청소하고 기억을 저장한다 · 카페인 반감기 · 서머타임의 경고 · 잘 자는 기술',
+        desc: '하룻밤 수면 주기(90분), 깊은 잠의 기억 저장과 뇌 청소(+60%), 수면 부족과 감기(최대 4.5배)·음주 수준 판단력, 카페인과 서머타임, 흔한 오해 4가지, 빛·루틴·불면 대처까지 연구 근거로 정리한 15장 시네마틱 덱',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1488866022504-f2584929ca5f'
+      },
+      {
+        id: 'random-forest-fine-tuning-cinematic',
+        src: 'random_forest_fine_tuning_cinematic_presentation.html',
+        cat: 'AI',
+        title: 'Random Forest와 Fine-tuning — 데이터에 맞는 두 가지 학습 전략 (15장)',
+        hook: '숲으로 판단하고 미세조정으로 다듬는다 · 부트스트랩·√p · LoRA·QLoRA · 하이브리드',
+        desc: '표 데이터의 강자 랜덤 포레스트(부트스트랩 63.2%, √p 특성 선택)와 사전학습 모델 미세조정(LoRA 1.2TB→350GB, QLoRA 65B를 GPU 1장)을 비교하고, 언제 무엇을 쓸지와 임베딩+RF 하이브리드 파이프라인까지 정리한 15장 시네마틱 덱',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1511884642898-4c92249e20b6'
+      },
+      {
+        id: 'global-consulting-firms-cinematic',
+        src: 'global_consulting_firms_cinematic_presentation.html',
+        cat: '기획',
+        title: '세계를 움직이는 두뇌 집단 — 맥킨지 · BCG · 가트너 완벽 해부',
+        hook: 'MBB 전략 3강(맥킨지·BCG·베인) · 가트너 하이프·매직쿼드런트 · Big 4',
+        desc: '전략 컨설팅 3강 MBB(맥킨지·BCG·베인)와 IT 리서치 절대 강자 가트너(Gartner·IDC·포레스터), 종합 회계·구축 거인 Big 4(딜로이트·PwC·EY·KPMG) 및 액센츄어의 차이와 대표 프레임워크, 실무 인용·활용법 시네마틱 20장.',
+        slides: '20장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1488972685288-c3fd157d7c7a'
+      },
+      {
+        id: 'rnd-disaster-classification-cinematic',
+        src: 'rnd_disaster_classification_cinematic_presentation.html',
+        cat: '기획',
+        title: '연구개발과제 재난유형 AI 분류 방법론 검토 (30장 완본)',
+        hook: '1만 건 폐쇄망 분류 · 임베딩+RF vs KorSciDeBERTa · 2단계 계층분류',
+        desc: '1만 건 국가R&D 과제의 재난안전법 시행령(자연·사회·범재난·재난무관) 분류를 위한 4대 방법론(임베딩+RF 기준선, KorSciDeBERTa, KorSciBERT, SciBERT) 심층 비교 및 LLM 라벨링·Macro-F1·100건 능동검토 5단계 로드맵 30장.',
+        slides: '30장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1586165368502-1bad197a6461'
+      },
+      {
+        id: 'random-forest-cinematic',
+        src: 'random_forest_cinematic_presentation.html',
+        cat: 'AI',
+        title: '나무가 모여 지혜의 숲이 되다 — 랜덤 포레스트 완벽 입문',
+        hook: '스무고개 결정 트리 · 배깅(63% 복원추출) · 변수 무작위 & OOB 검증',
+        desc: '머신러닝 입문자를 위한 랜덤 포레스트 바이블. 스무고개 결정 트리와 과적합 문제, 배깅(Bagging)과 특성 무작위 선택의 2중 시너지, OOB 자동 채점과 변수 중요도, 부스팅(XGBoost) 비교 및 실습 로드맵 시네마틱 20장.',
+        slides: '20장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1448375240586-882707db888b'
+      },
+      {
+        id: 'ai-trends-2026-cinematic',
+        src: 'ai_trends_2026_cinematic_presentation.html',
+        cat: 'AI',
+        title: '최근 3개월을 뒤흔든 초격차 AI 트렌드 (Reasoning · Agent · MCP)',
+        hook: '17시간 자율 에이전트 · MCP 천하통일 · Computer Use 85% 해금',
+        desc: '추론 시간 스케일링(RLVR)과 17시간 자율 에이전트, MCP 산업 표준화 및 Computer Use(레거시 SW 85% 제어), 스펙 기반 자율 엔지니어링과 피지컬 AI·월드모델까지 최근 3개월 핵심 트렌드 15장.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1644088379091-d574269d422f'
+      },
+      {
+        id: 'ai-scarcity-vision-cinematic',
+        src: 'ai_scarcity_vision_cinematic_presentation.html',
+        cat: 'AI',
+        title: 'AI 시대의 희소성의 가치 — 비전과 꿈이 지배하는 시대',
+        hook: '추론 단가 -99.7% · 비전 레버리지 6.4x · 1인 유니콘과 Taste',
+        desc: '추론 단가 99.7% 폭락으로 지능의 희소성이 사라진 시대, AI가 복제할 수 없는 인간 고유의 비전·꿈·안목(Taste)·서사가 초격차 자본으로 치환되는 메커니즘과 비저너리 실행 전략 15장.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1528819622765-d6bcf132f793'
+      },
+      {
+        id: 'running-4050-cinematic',
+        src: 'running_4050_cinematic_presentation.html',
+        cat: '라이프',
+        title: '40·50대를 위한 스마트 러닝 바이블 (Longevity Running)',
+        hook: '심혈관 사망률 -45% · 무릎 관절염 3.5% · 존2 & 180 케이던스',
+        desc: '심혈관 사망률 45% 감소·무릎 관절염 3.5%의 임상 근거부터 180 케이던스 저충격 주법, 존2(Zone 2) & 80:20 유산소 훈련, 4대 부상 예방 및 12주 10km 완주 로드맵까지 시네마틱 15장.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1476480862126-209bfaa8edc8'
+      },
+      {
+        id: 'ai-compute-energy-war',
+        src: 'ai_compute_energy_war_cinematic_presentation.html',
+        cat: 'AI',
+        title: '기가와트(GW) AI와 에너지 패권 전쟁',
+        hook: '1,050TWh 전력 쇼크 · 빅테크 원전·SMR 10.5GW 동맹 · CPO 광반도체',
+        desc: '1,050TWh 데이터센터 전력 쇼크, 빅테크 4강 원전·SMR 동맹(10.5GW+), 액침 냉각(PUE 1.05)·실리콘 포토닉스 광반도체(CPO) 및 소버린 AI·전력망 전략 12장.',
+        slides: '12장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1558494949-ef010cbdcc31'
+      },
+      {
+        id: 'ai4science-self-driving-labs',
+        src: 'ai4science_self_driving_labs_cinematic_presentation.html',
+        cat: 'AI',
+        title: 'AI4Science & 자율형 연구실(Self-Driving Labs) 혁명',
+        hook: 'AlphaFold 3 · GNoME 220만 신소재 · 24/7 로봇 무인 합성 실험실',
+        desc: 'AlphaFold 3·AlphaGenome·GNoME 신소재 역설계 등 과학 파운데이션 모델과 24/7 로봇 무인 합성 실험실(A-Lab·SDL), Science-as-Code 패러다임 및 국가 R&D 전략 15장.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1531591022136-eb8b0da1e6d0'
+      },
+      {
+        id: 'ai-agent-bot-cinematic',
+        src: 'ai_agent_bot_cinematic_presentation.html',
+        cat: 'AI',
+        title: '차세대 AI Agent Bot 혁명 (Claude Duet & Grok Bot)',
+        hook: 'Anthropic Claude Duet vs xAI Grok Bot · Groq LPU 초고속 추론',
+        desc: 'Anthropic Claude Duet(선제적 브리핑·클라우드 VM), xAI Grok Bot(시연 학습·멀티봇 협업·Cursor 통합), Groq LPU 초고속 추론, OpenAI Dots·Meta Muse 비교 및 보안 거버넌스 시네마틱 20장.',
+        slides: '20장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1694903110330-cc64b7e1d21d'
+      },
+      {
+        id: 'ai-preparation-2026',
+        src: 'ai_preparation_2026_briefing_presentation.html',
+        cat: 'AI',
+        title: 'AI 시대, 우리는 무엇을 준비해야 할까?',
+        hook: '국민 44% 경험 · 기업 88% 도입 · AI 활용 4단계와 6대 실전 프레임워크',
+        desc: '조코딩 AI 특강 4강 레퍼런스 스타일. 국민 44% AI 경험·기업 88% 도입, AI 활용 4단계(153s 4분할 레벨 카드), 할루시네이션 리스크와 에어캐나다 소송, 전폭 6단계 프레임워크 14장.',
+        slides: '14장',
+        isCinematic: false,
+        style: 'BRIEFING',
+        thumb: 'photo-1620712943543-bcc4688e7485'
+      },
+      {
+        id: 'ai-rnd-planning-cinematic',
+        src: 'ai_rnd_planning_cinematic_presentation.html',
+        cat: '기획',
+        title: '최신 AI 활용 - R&D 기획을 중심으로 (Cinematic)',
+        hook: 'Reasoning LLM · 딥리서치 에이전트 · 특허·RFP 전 주기 R&D 기획 혁신',
+        desc: '추론 모델(Reasoning LLM), 딥리서치 에이전트, 기술 지식그래프를 활용한 차세대 R&D 기획 전 주기(특허·문헌 마이닝, RFP 설계, 중복성 검증, 신뢰 거버넌스) 혁신 전략 15장.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1667984550708-a6beba23cb4c'
+      },
+      {
+        id: 'mckinsey-materials-perspective',
+        src: 'mckinsey_materials_perspective_presentation.html',
+        cat: '기획',
+        title: 'Global Materials Perspective 2026',
+        hook: '$4.2조 CapEx 전환 광물 지각변동 · AI 데이터센터 구리 병목 분석',
+        desc: '글로벌 원자재 산업 전략 분석: $4.2조 CapEx 소요, 전통 소재 vs 전환 광물 지각변동, AI 데이터센터 구리 병목 및 경영진 4대 액션 아젠다 (타이틀 헤더 비디오 루프 탑재) 10장.',
+        slides: '10장',
+        isCinematic: false,
+        style: 'MCKINSEY',
+        thumb: 'photo-1504917595217-d4dc5ebe6122'
+      },
+      {
+        id: 'rea-cinematic',
+        src: 'rea_cinematic_presentation.html',
+        cat: 'AI',
+        title: 'Reverse Engineer Anything (REA)',
+        hook: 'AI 코딩 에이전트 × Ghidra 역공학 · 클린룸 아키텍처 재구현',
+        desc: 'AI 코딩 에이전트와 전문 역공학 도구(Ghidra·디컴파일러)를 잇는 REA 아키텍처. MCP 연동, 바이너리·일렉트론·모바일 다층 분석 및 저작권 리스크 없는 클린룸 재구현 가이드 18장.',
+        slides: '18장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1526374965328-7f61d4dc18c5'
+      },
+      {
+        id: 'jev-cinematic',
+        src: 'jev_cinematic_presentation.html',
+        cat: 'AI',
+        title: '초고속 AI 판정 엔진 JEV (Cinematic)',
+        hook: '70ms 초저지연 판정 · Choice·Score·Noul 3대 프리미티브',
+        desc: '생성형 LLM의 비용과 지연 한계를 극복하는 70ms 판정 모델 JEV. 3대 프리미티브(Choice·Score·Noul), TypeSafe 로직, 한국어 3대 오분류 실전 사례 및 로컬 LAYA/JevK5 온프렘 구축 전략 13장.',
+        slides: '13장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1639322537228-f710d846310a'
+      },
+      {
+        id: 'ai-decision-model',
+        src: 'ai_decision_model_cinematic_presentation.html',
+        cat: 'AI',
+        title: '인공지능 판단모델 (AI Decision)',
+        hook: '환각 없는 결정적 의사결정 · 3단계 가드레일과 인간-AI 협업',
+        desc: '생성형 AI의 환각을 넘어 결정적 의사결정을 검증하고 주도하는 차세대 판단모델 아키텍처, 3단계 가드레일, 인간-AI 협업 체계 15장.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1674027444485-cec3da58eef4'
+      },
+      {
+        id: 'ai-intelligence-2026-glass',
+        src: 'ai_intelligence_2026_presentation.html',
+        cat: 'AI',
+        title: '2026년, AI 지능은 어디까지 발전했나? (다크 글래스)',
+        hook: '코딩 결승 1위 · 인류의 마지막 시험 55% · 추론 비용 97% 폭락',
+        desc: '코딩 결승 1위, 인류의 마지막 시험 55%, ARC-AGI-3 반년 만의 돌파, 에르되시 문제, 97% 가격 하락. 다크 글래스모피즘·네온 글로우 스타일 15장.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1635070041078-e363dbe005cb'
+      },
+      {
+        id: 'ai-work-change-2026',
+        src: 'ai_work_change_2026_briefing_presentation.html',
+        cat: 'AI',
+        title: 'AI는 일하는 방식을 어떻게 바꾸고 있나 (Part 2)',
+        hook: '4분에서 17시간으로 늘어난 AI 자율 작업 · 구글 신규 코드 75%',
+        desc: '2026 AI 브리핑 후속편. 4분에서 17시간이 된 AI 작업 길이, 구글 신규 코드 75%, 청년 고용 격차 19%, 개인보다 조직이 가르는 AI 성과까지 브리핑 12장.',
+        slides: '12장',
+        isCinematic: false,
+        style: 'BRIEFING',
+        thumb: 'photo-1522071820081-009f0129c71c'
+      },
+      {
+        id: 'ai-intelligence-2026',
+        src: 'ai_intelligence_2026_briefing_presentation.html',
+        cat: 'AI',
+        title: '2026년, AI 지능은 어디까지 발전했나?',
+        hook: 'ARC-AGI-3 반년 만의 돌파 · 에르되시 수학 난제 해결 · 데이터 브리핑',
+        desc: '코딩 대회 결승 1위, 인류의 마지막 시험 55%, ARC-AGI-3 반년 만의 돌파, 97% 가격 하락까지. 흰 배경 브리핑 강의형 15장.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'BRIEFING',
+        thumb: 'photo-1509228468518-180dd4864904'
+      },
+      {
+        id: 'focus-briefing',
+        src: 'focus_briefing_presentation.html',
+        cat: '라이프',
+        title: '산만한 시대, 집중을 다시 설계하다',
+        hook: '화면 집중 47초 · 몰입 복귀 23분 · 하루 딥워크 환경 설계',
+        desc: '화면 집중 47초, 복귀 23분의 데이터부터 하루 딥워크 설계까지. 흰 배경 강의형 브리핑 스타일(큰 수치 카드·표·막대그래프·하단 챕터 바) 12장.',
+        slides: '12장',
+        isCinematic: false,
+        style: 'BRIEFING',
+        thumb: 'photo-1499750310107-5fef28a66643'
+      },
+      {
+        id: 'physical-ai-humanoid',
+        src: 'physical_ai_humanoid_cinematic_presentation.html',
+        cat: 'AI',
+        title: '피지컬 AI와 휴머노이드 혁명',
+        hook: 'VLA 공간 지능 모델 · 디지털 트윈 가상 학습 · 스마트 팩토리 투입',
+        desc: '화면을 뚫고 현실로 나온 공간 지능. VLA 모델, 모터 액추에이터, 디지털 트윈 가상 학습, 스마트 팩토리와 일상 공존까지 시네마틱 15장.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1737644467636-6b0053476bb2'
+      },
+      {
+        id: 'daily-life-ai',
+        src: 'daily_life_ai_cinematic_presentation.html',
+        cat: 'AI',
+        title: '일상생활 속 AI 200% 활용법',
+        hook: '모닝 루틴 · 스마트홈 · 삶의 질을 10배 높이는 10초 프롬프트 공식',
+        desc: '모닝 루틴, 스마트홈, 10초 프롬프트 공식부터 안전 수칙까지. 일상의 삶의 질을 10배 높이는 현실적인 AI 비서 활용 가이드 시네마틱 12장.',
+        slides: '12장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1677442135703-1787eea5ce01'
+      },
+      {
+        id: 'rnd-planning-policy',
+        src: 'rnd_planning_policy_cinematic_presentation.html',
+        cat: '기획',
+        title: 'R&D 기획과 정책 (선도형 혁신)',
+        hook: '임무지향형 R&D 기획 3단계 · 12대 국가전략기술 · 예타 개편',
+        desc: '글로벌 기술패권 경쟁 속 대한민국 국가 R&D 대전환. 임무지향형 R&D 기획 3단계, 12대 국가전략기술, 예타 개편 및 거버넌스 혁신 15장.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1451187580459-43490279c0fa'
+      },
+      {
+        id: 'disaster-rnd-ai',
+        src: 'disaster_rnd_ai_cinematic_presentation.html',
+        cat: '정책',
+        title: '재난안전 R&D와 AI',
+        hook: '국가 R&D 재난안전 과제 2단계 AI 자동 판별·분류 아키텍처',
+        desc: '국가 R&D 과제 속 재난안전 과제를 AI로 2단계 판별·분류하는 방법, 재난안전 연구 속 AI 기술, 단계별 도입 로드맵까지 시네마틱 10장.',
+        slides: '10장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1591552265137-99c59d9f4927'
+      },
+      {
+        id: 'disaster-satellite-cinematic',
+        src: 'disaster_satellite_cinematic_presentation.html',
+        cat: '정책',
+        title: '위성이 먼저 보는 재난 (원격탐사 변화탐지)',
+        hook: '광학·SAR 위성 전후 영상 변화탐지 · 접근 불능 지역 신속 피해 판독',
+        desc: '재난 직후 현장 접근이 막힌 상황에서 광학·SAR 위성영상 변화탐지(Change Detection)를 통해 피해 범위를 신속하게 판독하고 지자체 대응과 연계하는 전략 8장.',
+        slides: '8장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1446776811953-b23d57bd21aa'
+      },
+      {
+        id: 'langgraph-cinematic',
+        src: 'langgraph_cinematic_presentation.html',
+        cat: 'AI',
+        title: 'LangGraph (지능형 에이전트 오케스트레이션)',
+        hook: '순환 상태 머신 · 멀티 에이전트 · Human-in-the-loop 체크포인트',
+        desc: '선형 파이프라인(DAG)을 넘어 순환 상태 머신과 멀티 에이전트로 구현하는 차세대 LLM 시스템. Human-in-the-loop, 영속성 체크포인트 10장.',
+        slides: '10장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1618005182384-a83a8bd57fbe'
+      },
+      {
+        id: 'aitalent',
+        src: 'ai_learning_talent_cinematic_presentation.html',
+        cat: 'AI',
+        title: 'AI 시대 학습과 인재상',
+        hook: '대체불가 핵심 경쟁력 · 도메인 × AI 오케스트레이션 π형 인재',
+        desc: 'AI 시대의 학습방법, 대체불가 핵심 경쟁력, 새로운 π형 인재상 총정리. 실사 배경·상단 챕터 바 시네마틱 스타일 15장.',
+        slides: '15장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1694903089438-bf28d4697d9a'
+      },
+      {
+        id: 'deepwork',
+        src: 'deep_work_cinematic_presentation.html',
+        cat: '라이프',
+        title: '딥워크 (Deep Work)',
+        hook: '알림과 멀티태스킹을 차단하고 초집중 몰입 회로를 복원하는 기술',
+        desc: '산만한 시대에 집중을 되찾는 법. 알림과 탭 사이에서 잃어버린 몰입을 환경 설계로 되찾는 시네마틱 10장.',
+        slides: '10장',
+        isCinematic: true,
+        style: 'CINEMATIC',
+        thumb: 'photo-1779444480590-9bf6f021d5d4'
+      },
+      {
+        id: 'alwayson',
+        src: 'ai_agent_dots_muse_presentation.html',
+        cat: 'AI',
+        title: 'Always-On AI 에이전트',
+        hook: 'OpenAI Dots · Meta Muse · xAI Grok Bot 24시간 상시 가동 비교',
+        desc: 'OpenAI Dots, Meta Muse, xAI Grok Bot 심층 해부: 자율 에이전트 개념, 장단점 비교, 실무 활용 15장 가이드.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1550751827-4bd374c3f58b'
+      },
+      {
+        id: 'jev',
+        src: 'jev_ai_presentation.html',
+        cat: 'AI',
+        title: 'JEV & 로컬 판정모델',
+        hook: 'LAYA · JevK5 온프레미스 로컬 판정모델 구축 & 재난안전 2단계 분류',
+        desc: 'JEV, 로컬 판정모델 LAYA, JevK5 개념부터 재난안전R&D 2단계 분류 비교 및 온프렘 구축까지 17장 총정리.',
+        slides: '17장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1518770660439-4636190af475'
+      },
+      {
+        id: 'investing',
+        src: 'ai_agent_investing_presentation.html',
+        cat: 'AI',
+        title: '주식 투자 AI 에이전트',
+        hook: '실시간 공시·퀀트·감성 분석 멀티 에이전트 투자 의사결정 파이프라인',
+        desc: '투자 의사결정에 AI 에이전트를 어떻게 활용할 수 있는지 워크플로우와 전략을 살펴봅니다.',
+        slides: '14장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1611974789855-9c2a0a7236a3'
+      },
+      {
+        id: 'speed',
+        src: 'ai_speed_presentation.html',
+        cat: 'AI',
+        title: 'AI 개발 속도 조절',
+        hook: '초고속 바이브 코딩 시대의 기술 부채 방지와 품질 게이트 거버넌스',
+        desc: 'AI로 급격히 빨라진 개발 사이클을 안정적으로 조절하고 품질을 담보하는 관리 전략.',
+        slides: '12장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1504384308090-c894fdcc538d'
+      },
+      {
+        id: 'langgraph',
+        src: 'langgraph_presentation.html',
+        cat: 'AI',
+        title: 'LangGraph 에이전트 마스터클래스',
+        hook: 'StateGraph 기초부터 엔터프라이즈 멀티 에이전트 아키텍처까지',
+        desc: '기초 상태 그래프부터 엔터프라이즈 다중 에이전트 고도화까지 이어지는 LangGraph 완벽 가이드.',
+        slides: '16장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1544197150-b99a580bb7a8'
+      },
+      {
+        id: 'nemotron',
+        src: 'nemotron_personas_korea_presentation.html',
+        cat: 'AI',
+        title: 'Nemotron 가상설문',
+        hook: 'NVIDIA Nemotron 한국형 합성 페르소나 기반 가상 여론·설문 시뮬레이션',
+        desc: 'Nemotron Personas Korea 기반 합성 페르소나 가상 설문조사의 활용법과 신뢰성 한계.',
+        slides: '13장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1551288049-bebda4e38f71'
+      },
+      {
+        id: 'rnd',
+        src: 'ax_rnd_presentation_3.html',
+        cat: '기획',
+        title: 'AX R&D 기획 혁신',
+        hook: '인공지능 대전환(AX) 기반 국가 연구개발 기획·평가 프로세스 고도화',
+        desc: '인공지능 대전환(AX) 흐름에 맞춰 국가 연구개발 기획과 프로세스를 혁신하는 방법론.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1581091226825-a6a2a5aee158'
+      },
+      {
+        id: '5poles',
+        src: 'five_poles_three_specialties_presentation.html',
+        cat: '정책',
+        title: '5극 3특 체제',
+        hook: '대한민국 국토 균형발전의 패러다임 전환 · 5극 3특 초광역 메가시티',
+        desc: '대한민국 국토 균형발전의 대전환, 5극 3특 초광역 메가시티 전략을 완벽하게 이해하기.',
+        slides: '14장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1477959858617-67f85cf4f1df'
+      },
+      {
+        id: 'nepsa',
+        src: 'nepsa_presentation.html',
+        cat: '정책',
+        title: 'NEPSA 과제 우선순위 평가',
+        hook: '기대성과 6대 지표 × 위험 6대 지표 기반 국가 R&D 정량 우선순위 모델',
+        desc: '기대성과 6개와 위험 6개, 12개 복합 지표로 국가 R&D 과제의 우선순위를 매기는 정량 평가 체계.',
+        slides: '15장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1454165804606-c3d57bc86b40'
+      },
+      {
+        id: 'safety',
+        src: 'life_safety_act_presentation.html',
+        cat: '정책',
+        title: '생명안전기본법',
+        hook: '시민의 안전권 보장과 국가 책무 명문화 · 새로운 사회계약의 핵심 쟁점',
+        desc: '모든 시민의 생명과 존엄을 지키기 위한 새로운 사회계약, 생명안전기본법의 핵심 쟁점과 의의.',
+        slides: '14장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1509099836639-18ba1795216d'
+      },
+      {
+        id: 'life',
+        src: 'balanced_life_presentation.html',
+        cat: '라이프',
+        title: '균형 잡힌 삶 (Work & Life)',
+        hook: '40대 후반, 속도보다 방향을 성찰하며 다시 세우는 일과 삶의 균형',
+        desc: '40대 후반, 속도보다 방향을 돌아보며 일과 삶의 균형을 새롭게 정립하는 에세이형 발표.',
+        slides: '12장',
+        isCinematic: false,
+        style: 'INTERACTIVE',
+        thumb: 'photo-1506744038136-46273834b3fb'
+      }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fine = matchMedia('(hover: hover) and (min-width: 961px)');
+
+    let cat = 'all';
+    let style = 'all';
+    let selectedId = null;
+    let currentId = null;
+    let shown = [];
+
+    function thumbUrl(t, w = 480) {
+      if (!t) return '';
+      if (t.includes('/')) return t;
+      return `https://images.unsplash.com/${t}?auto=format&fit=crop&w=${w}&q=75`;
+    }
+    // 목록에는 짧은 제목: [모션그래픽] 같은 접두어와 ' — ' 뒤 부제를 뗀다.
+    const shortTitle = t => t.replace(/^\[[^\]]+\]\s*/, '').split(' — ')[0];
+    const fullTitle = t => t.replace(/^\[[^\]]+\]\s*/, '');
+    const styleOf = d => STYLE_LABELS[d.style] || '인터랙티브';
+
+    function mark(text, q) {
+      const safe = esc(text);
+      if (!q) return safe;
+      const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+      return safe.replace(re, '<mark>$1</mark>');
+    }
+
+    function filtered() {
+      const q = $('q').value.trim().toLowerCase();
+      return DECKS.filter(d => {
+        if (cat !== 'all' && d.cat !== cat) return false;
+        if (style !== 'all' && styleOf(d) !== STYLE_LABELS[style]) return false;
+        if (!q) return true;
+        return (d.title + ' ' + (d.hook || '') + ' ' + d.desc + ' ' + d.cat + ' ' + styleOf(d)).toLowerCase().includes(q);
+      });
+    }
+
+    function renderTabs() {
+      const items = [['all', '전체', DECKS.length], ...CATS.map(c => [c, CAT_LABELS[c], DECKS.filter(d => d.cat === c).length])];
+      $('tabs').innerHTML = items.map(([key, label]) =>
+        `<button class="tab" type="button" data-cat="${key}" aria-pressed="${cat === key}">${label}</button>`).join('');
+    }
+
+    function renderList() {
+      const q = $('q').value.trim();
+      shown = filtered();
+      const groups = CATS.map(c => [c, shown.filter(d => d.cat === c)]).filter(([, ds]) => ds.length);
+
+      $('list').innerHTML = groups.map(([c, ds]) => `
+        <div class="group-title"><i style="background:${CAT_COLORS[c]}"></i>${CAT_LABELS[c]}<span>${ds.length}</span></div>
+        ${ds.map(d => `
+          <button class="row" type="button" data-id="${d.id}">
+            <span class="row-thumb" style="background-image:url('${thumbUrl(d.thumb, 240)}')"></span>
+            <span class="row-title">${mark(shortTitle(d.title), q)}</span>
+            <span class="row-len">${esc(d.slides)}</span>
+          </button>`).join('')}
+      `).join('');
+
+      // 화면 순서(그룹 순)대로 다시 정렬해 키보드 이동과 맞춘다.
+      shown = groups.flatMap(([, ds]) => ds);
+      $('empty').classList.toggle('show', shown.length === 0);
+      $('count').textContent = shown.length === DECKS.length ? `${DECKS.length}개` : `${shown.length} / ${DECKS.length}개`;
+
+      if (!shown.some(d => d.id === selectedId)) selectedId = shown[0] ? shown[0].id : null;
+      select(selectedId, { scroll: false });
+    }
+
+    // ---- 미리보기 (프로젝터) ----
+    let liveTimer = null;
+    function select(id, { scroll = true, live = true } = {}) {
+      selectedId = id;
+      document.querySelectorAll('.row').forEach(r => r.classList.toggle('is-selected', r.dataset.id === id));
+      const d = DECKS.find(x => x.id === id);
+      if (!d) return;
+
+      if (scroll) {
+        const row = document.querySelector(`.row[data-id="${id}"]`);
+        if (row) row.scrollIntoView({ block: 'nearest' });
+      }
+
+      $('pTags').innerHTML = `
+        <span class="cat"><i style="background:${CAT_COLORS[d.cat]}"></i>${CAT_LABELS[d.cat]}</span>
+        <span>${styleOf(d)}</span>
+        <span>${esc(d.slides)}</span>`;
+      $('pTitle').textContent = fullTitle(d.title);
+      $('pHook').textContent = d.hook || '';
+      $('pDesc').textContent = d.desc || '';
+      $('pNewTab').href = d.src;
+
+      const screen = $('screen');
+      screen.style.backgroundImage = `url('${thumbUrl(d.thumb, 1280)}')`;
+      const old = screen.querySelector('iframe');
+      if (old) old.remove();
+
+      clearTimeout(liveTimer);
+      if (live && fine.matches) liveTimer = setTimeout(() => loadLive(d), 450);
+    }
+
+    // 잠시 머물면 실제 덱 첫 장을 축소해 띄운다 (포인터·포커스는 받지 않음).
+    function loadLive(d) {
+      if (selectedId !== d.id || currentId) return;
+      const screen = $('screen');
+      const f = document.createElement('iframe');
+      f.title = `${shortTitle(d.title)} 미리보기`;
+      f.tabIndex = -1;
+      f.setAttribute('aria-hidden', 'true');
+      f.addEventListener('load', () => {
+        try {
+          f.contentWindow.document.querySelectorAll('video, audio').forEach(m => { m.muted = true; });
+        } catch (e) { }
+        f.classList.add('ready');
+      });
+      f.src = d.src;
+      screen.prepend(f);
+      fitLive();
+    }
+    function fitLive() {
+      const screen = $('screen');
+      const f = screen.querySelector('iframe');
+      if (f) f.style.transform = `scale(${screen.clientWidth / 1920})`;
+    }
+    new ResizeObserver(fitLive).observe($('screen'));
+
+    // ---- 발표 화면 ----
+    function openDeck(id, push = true) {
+      const d = DECKS.find(x => x.id === id);
+      if (!d) return showHub(push);
+      currentId = id;
+      clearTimeout(liveTimer);
+      const live = $('screen').querySelector('iframe');
+      if (live) live.remove();
+
+      document.body.classList.add('viewing');
+      const order = shown.length ? shown : DECKS;
+      const i = order.findIndex(x => x.id === id);
+      $('vTitle').textContent = shortTitle(d.title);
+      $('vPos').textContent = i >= 0 ? `${i + 1} / ${order.length}` : '';
+      $('vNewTab').href = d.src;
+      document.title = `${shortTitle(d.title)} · Presentation Box`;
+
+      const f = document.createElement('iframe');
+      f.title = shortTitle(d.title);
+      f.setAttribute('allow', 'fullscreen; autoplay');
+      f.addEventListener('load', () => {
+        try {
+          f.contentWindow.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && currentId) { e.preventDefault(); showHub(); }
+          });
+        } catch (e) { }
+        try { f.contentWindow.focus(); } catch (e) { }
+      });
+      f.src = d.src;
+      $('vStage').replaceChildren(f);
+
+      if (push) history.replaceState(null, '', `#tab=${id}`);
+    }
+
+    function showHub(push = true) {
+      const last = currentId;
+      currentId = null;
+      document.body.classList.remove('viewing');
+      document.title = 'Presentation Box';
+      $('vStage').replaceChildren();
+      if (last && shown.some(d => d.id === last)) select(last);
+      else if (selectedId) select(selectedId, { scroll: false });
+      if (push) history.replaceState(null, '', '#hub');
+    }
+
+    function stepDeck(dir) {
+      const order = shown.length ? shown : DECKS;
+      const i = order.findIndex(d => d.id === currentId);
+      const next = order[((i < 0 ? 0 : i) + dir + order.length) % order.length];
+      selectedId = next.id;
+      openDeck(next.id);
+    }
+
+    function route() {
+      const m = location.hash.match(/#tab=([^&]+)/);
+      if (m) openDeck(decodeURIComponent(m[1]), false);
+      else if (currentId) showHub(false);
+    }
+
+    // ---- 이벤트 ----
+    $('tabs').addEventListener('click', e => {
+      const b = e.target.closest('.tab');
+      if (!b) return;
+      cat = b.dataset.cat;
+      renderTabs();
+      renderList();
+      $('list').scrollTop = 0;
+    });
+    $('styleSel').addEventListener('change', e => { style = e.target.value; renderList(); });
+
+    $('q').addEventListener('input', () => {
+      $('searchBox').classList.toggle('has-q', !!$('q').value);
+      renderList();
+    });
+    $('qClear').addEventListener('click', e => {
+      e.preventDefault();
+      $('q').value = '';
+      $('searchBox').classList.remove('has-q');
+      renderList();
+      $('q').focus();
+    });
+    $('resetBtn').addEventListener('click', () => {
+      cat = 'all'; style = 'all';
+      $('styleSel').value = 'all';
+      $('q').value = '';
+      $('searchBox').classList.remove('has-q');
+      renderTabs(); renderList();
+    });
+
+    $('list').addEventListener('click', e => {
+      const r = e.target.closest('.row');
+      if (r) openDeck(r.dataset.id);
+    });
+    $('list').addEventListener('mouseover', e => {
+      const r = e.target.closest('.row');
+      if (r && fine.matches && r.dataset.id !== selectedId) select(r.dataset.id, { scroll: false });
+    });
+    $('list').addEventListener('focusin', e => {
+      const r = e.target.closest('.row');
+      if (r && r.dataset.id !== selectedId) select(r.dataset.id, { scroll: false });
+    });
+
+    $('screen').addEventListener('click', () => selectedId && openDeck(selectedId));
+    $('screen').addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && selectedId) { e.preventDefault(); openDeck(selectedId); }
+    });
+    $('pOpen').addEventListener('click', () => selectedId && openDeck(selectedId));
+
+    $('vBack').addEventListener('click', () => showHub());
+    $('vPrev').addEventListener('click', () => stepDeck(-1));
+    $('vNext').addEventListener('click', () => stepDeck(1));
+    $('vFull').addEventListener('click', () => {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+    });
+
+    window.addEventListener('keydown', e => {
+      if (currentId) {
+        if (e.key === 'Escape') { e.preventDefault(); showHub(); }
+        return;
+      }
+      const typing = e.target === $('q');
+      if (!typing && (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'))) {
+        e.preventDefault(); $('q').focus(); return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!shown.length) return;
+        e.preventDefault();
+        const i = shown.findIndex(d => d.id === selectedId);
+        const n = Math.min(shown.length - 1, Math.max(0, i + (e.key === 'ArrowDown' ? 1 : -1)));
+        select(shown[n].id);
+        if (!typing) document.querySelector(`.row[data-id="${shown[n].id}"]`)?.focus({ preventScroll: true });
+      } else if (e.key === 'Enter' && typing && selectedId) {
+        e.preventDefault(); openDeck(selectedId);
+      } else if (e.key === 'Escape' && typing) {
+        $('q').blur();
+      }
+    });
+
+    window.addEventListener('hashchange', route);
+
+    renderTabs();
+    renderList();
+    route();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1634 @@
+<!-- 시네마틱 모션 그래픽 발표자료: 양자 고지전 — 양자컴퓨터 상용화 레이스 2026 (12장) -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>양자 고지전 — 양자컴퓨터 상용화 레이스 2026 · 시네마틱 모션 그래픽 발표자료</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+:root{
+  --navy:10,16,28;
+  --ac:#00d2ff;
+  --ac-rgb:0,210,255;
+  --ink:#ffffff;
+  --mu:rgba(235,242,255,.82);
+  --dim:rgba(180,200,230,.58);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;overflow:hidden;background:#05070c;font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink)}
+
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#05070c}
+
+/* 배경 2중 레이어 (크로스페이드 + 켄번스) */
+.bg{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;will-change:transform,opacity}
+.bg.show{opacity:1;animation:kenburns 18s cubic-bezier(.25,1,.3,1) infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07) translate(-0.8%,-0.5%)}}
+
+/* 다크 비네팅 & 시네마틱 오버레이 (선명한 실사 배경 최적화) */
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 50%,rgba(var(--navy),.35) 0%,rgba(var(--navy),.65) 65%,rgba(var(--navy),.88) 100%),
+    linear-gradient(180deg,rgba(var(--navy),.62) 0%,rgba(var(--navy),.22) 30%,rgba(var(--navy),.26) 70%,rgba(var(--navy),.82) 100%);
+}
+.rays{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:screen;
+  background:repeating-conic-gradient(from 0deg at 50% 118%,rgba(var(--ac-rgb),.05) 0deg 1.2deg,transparent 1.2deg 9deg);
+  -webkit-mask:radial-gradient(ellipse 60% 70% at 50% 100%,#000 10%,transparent 75%);
+          mask:radial-gradient(ellipse 60% 70% at 50% 100%,#000 10%,transparent 75%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hud{position:absolute;width:46px;height:46px;border:2px solid rgba(255,255,255,.22);pointer-events:none}
+.hud.tl{left:56px;top:136px;border-right:0;border-bottom:0}
+.hud.tr{right:56px;top:136px;border-left:0;border-bottom:0}
+.hud.bl{left:56px;bottom:56px;border-right:0;border-top:0}
+.hud.br{right:56px;bottom:56px;border-left:0;border-top:0}
+
+/* --- 상단 인터랙티브 챕터 바 --- */
+#topbar{position:absolute;left:48px;right:48px;top:34px;height:66px;display:flex;align-items:center;gap:8px;padding:8px;
+  background:rgba(var(--navy),.55);border:1px solid rgba(255,255,255,.09);border-radius:16px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;height:100%;padding:0 18px 0 12px;border-radius:10px;
+  background:linear-gradient(135deg,rgba(var(--ac-rgb),.22),rgba(var(--ac-rgb),.05));border:1px solid rgba(var(--ac-rgb),.35);
+  font-size:15px;font-weight:800;letter-spacing:.12em;white-space:nowrap;cursor:pointer;user-select:none;transition:transform .15s,box-shadow .15s}
+.brand:hover{box-shadow:0 0 18px rgba(var(--ac-rgb),.4);transform:translateY(-1px)}
+.brand iconify-icon{font-size:24px;color:var(--ac)}
+.tab{flex:1;position:relative;height:100%;display:flex;align-items:center;gap:12px;padding:0 18px;border-radius:10px;
+  color:var(--dim);font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;transition:color .3s,background .3s,border-color .3s;
+  border:1px solid transparent;cursor:pointer;user-select:none}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+.tab b{font-size:14px;font-weight:700;opacity:.8;font-variant-numeric:tabular-nums}
+.tab.on{color:var(--ink);background:rgba(var(--ac-rgb),.13);border-color:rgba(var(--ac-rgb),.38)}
+.tab.on:hover{background:rgba(var(--ac-rgb),.2);border-color:rgba(var(--ac-rgb),.55)}
+.tab.on b{color:var(--ac);opacity:1}
+.tab.done{color:rgba(235,240,250,.62)}
+.tab .gauge{position:absolute;left:18px;right:18px;bottom:7px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;opacity:0;transition:opacity .4s}
+.tab.on .gauge{opacity:1}
+.tab .gauge i{display:block;height:100%;width:0;background:var(--ac);box-shadow:0 0 10px var(--ac);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+
+/* --- 슬라이드 본문 공통 --- */
+#slide{position:absolute;left:0;right:0;top:100px;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 160px 110px;text-align:center;z-index:2;word-break:keep-all}
+.eyebrow{font-size:23px;font-weight:600;color:var(--ac);letter-spacing:.04em;margin-bottom:18px;text-shadow:0 0 18px rgba(var(--ac-rgb),.6), 0 2px 8px rgba(0,0,0,.9);word-break:keep-all}
+.title{font-size:76px;font-weight:800;line-height:1.18;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,1);word-break:keep-all}
+.title em,.quote em{font-style:normal;color:var(--ac)}
+.sub{font-size:30px;font-weight:500;color:var(--mu);margin-top:26px;line-height:1.5;text-shadow:0 2px 12px rgba(0,0,0,.85);word-break:keep-all}
+.note{position:absolute;left:0;right:0;bottom:74px;font-size:21px;color:var(--dim);font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,.9);word-break:keep-all}
+.credit{position:absolute;left:120px;bottom:22px;font-size:13px;color:rgba(255,255,255,.3);z-index:3;letter-spacing:.02em}
+
+/* --- reveal: data-s 순서대로 페이드업 --- */
+[data-s]{opacity:0;transform:translateY(26px);transition:opacity .75s ease var(--d,0s),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+[data-s].on{opacity:1;transform:none}
+
+/* cover */
+.cover .chip{display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;font-size:20px;font-weight:700;letter-spacing:.14em;color:var(--ac);
+  background:rgba(var(--ac-rgb),.1);border:1px solid rgba(var(--ac-rgb),.4);margin-bottom:34px;word-break:keep-all}
+.cover .title{font-size:112px;line-height:1.12}
+.cover .meta{margin-top:48px;font-size:19px;letter-spacing:.24em;color:var(--dim);font-weight:600}
+
+/* bullets */
+.bullets{margin-top:58px;display:flex;flex-direction:column;gap:26px;text-align:left}
+.bullet{display:flex;align-items:center;gap:26px;font-size:34px;font-weight:500;color:var(--mu);text-shadow:0 2px 14px rgba(0,0,0,.95);word-break:keep-all}
+.ico{flex:none;width:68px;height:68px;border-radius:16px;display:grid;place-items:center;font-size:32px;color:var(--ac);
+  background:rgba(var(--navy),.75);border:1.5px solid rgba(var(--ac-rgb),.5);box-shadow:0 0 24px rgba(var(--ac-rgb),.2)}
+.bullet.em{color:var(--ink);font-weight:800}
+.bullet.em .ico{background:rgba(var(--navy),.85);border-color:var(--ac);box-shadow:0 0 34px rgba(var(--ac-rgb),.45)}
+
+/* stats (1줄 완벽 대칭 최적화) */
+.stats{margin-top:64px;display:flex;align-items:stretch;justify-content:center}
+.stat{padding:0 70px;display:flex;flex-direction:column;align-items:center}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.14)}
+.stat .v{font-size:180px;font-weight:800;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 4px 30px rgba(0,0,0,.95), 0 0 50px rgba(var(--ac-rgb),.35)}
+.stat .v small{font-size:64px;color:var(--ac);margin-left:6px;letter-spacing:0}
+.stat .l{margin-top:22px;font-size:27px;color:var(--mu);font-weight:500;max-width:700px;white-space:nowrap;line-height:1.45;text-shadow:0 2px 14px rgba(0,0,0,.95)}
+
+/* flow: 마름모 배지 + 화살표 (단어 쪼개짐 방지 최적화) */
+.flow{margin-top:70px;display:flex;align-items:flex-start;justify-content:center}
+.step{width:420px;display:flex;flex-direction:column;align-items:center}
+.dia{width:112px;height:112px;display:grid;place-items:center;position:relative;margin:14px 0 40px}
+.dia::before{content:'';position:absolute;inset:0;transform:rotate(45deg) scale(.82);border-radius:14px;
+  background:rgba(var(--navy),.75);border:2px solid rgba(var(--ac-rgb),.75);box-shadow:0 0 30px rgba(var(--ac-rgb),.4),inset 0 0 22px rgba(var(--ac-rgb),.18)}
+.dia span{position:relative;font-size:38px;font-weight:800;color:var(--ac);font-variant-numeric:tabular-nums}
+.step .lb{font-size:38px;font-weight:700;line-height:1.3;white-space:nowrap}
+.step .lb::after{content:'';display:block;width:56px;height:3px;margin:18px auto 0;background:var(--ac);border-radius:2px;opacity:.8}
+.step .ds{margin-top:16px;font-size:23px;color:var(--mu);line-height:1.45;white-space:nowrap;word-break:keep-all;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.arrow{width:100px;height:2px;margin-top:68px;position:relative;transform-origin:left center;
+  background:linear-gradient(90deg,rgba(var(--ac-rgb),.1),var(--ac));box-shadow:0 0 12px rgba(var(--ac-rgb),.6)}
+.arrow::after{content:'';position:absolute;right:-2px;top:-6px;border-left:12px solid var(--ac);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.arrow[data-s]{transform:scaleX(0)}
+.arrow[data-s].on{transform:scaleX(1)}
+
+/* compare: 단어 쪼개짐 방지 및 가독성 최적화 */
+.compare{margin-top:54px;display:flex;gap:40px;text-align:left}
+.panel{width:700px;padding:44px 48px;border-radius:24px;background:rgba(var(--navy),.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.panel.hi{background:rgba(var(--ac-rgb),.1);border-color:rgba(var(--ac-rgb),.5);box-shadow:0 0 50px rgba(var(--ac-rgb),.18)}
+.panel h3{display:flex;align-items:center;gap:16px;font-size:38px;font-weight:800;margin-bottom:28px;word-break:keep-all}
+.panel h3 iconify-icon{font-size:40px;color:var(--dim);flex-shrink:0}
+.panel.hi h3 iconify-icon{color:var(--ac)}
+.panel li{list-style:none;font-size:26px;line-height:1.45;color:var(--mu);padding:14px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:14px;align-items:flex-start;word-break:keep-all}
+.panel li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--dim);flex-shrink:0;margin-top:12px}
+.panel.hi li{color:var(--ink)}
+.panel.hi li::before{background:var(--ac);box-shadow:0 0 10px var(--ac)}
+
+/* svg_cards: 시네마틱 HUD 네온 SVG 차트 그리드 */
+.svg-grid{margin-top:44px;display:flex;gap:36px;text-align:left;align-items:stretch;justify-content:center}
+.svg-card{width:720px;padding:32px 38px 28px;border-radius:24px;background:rgba(var(--navy),.68);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 16px 48px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.svg-card.hi{background:linear-gradient(165deg,rgba(var(--ac-rgb),.13) 0%,rgba(var(--navy),.75) 100%);border-color:rgba(var(--ac-rgb),.52);box-shadow:0 0 48px rgba(var(--ac-rgb),.18),0 16px 48px rgba(0,0,0,.6),inset 0 1px 0 rgba(var(--ac-rgb),.25)}
+.svg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.svg-head h3{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:800;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
+.svg-head h3 iconify-icon{font-size:32px;color:var(--ac);flex-shrink:0;filter:drop-shadow(0 0 10px rgba(var(--ac-rgb),.5))}
+.svg-badge{padding:6px 16px;border-radius:999px;font-size:17px;font-weight:800;letter-spacing:.03em;color:var(--ac);background:rgba(var(--ac-rgb),.14);border:1px solid rgba(var(--ac-rgb),.45);white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 0 16px rgba(var(--ac-rgb),.2)}
+.svg-wrap{width:100%;height:268px;display:flex;align-items:center;justify-content:center;position:relative}
+.svg-wrap svg{width:100%;height:100%;overflow:visible}
+.svg-foot{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09);font-size:20px;font-weight:500;color:var(--mu);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.svg-foot::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac);flex-shrink:0}
+
+/* quote (따옴표 가상요소 제거 & 볼드 타이포) */
+.quote{font-size:74px;font-weight:700;line-height:1.35;letter-spacing:-.025em;text-shadow:0 4px 30px rgba(0,0,0,.95);position:relative}
+.quote::before, .quote::after{content:none !important;display:none !important}
+.by{margin-top:44px;font-size:24px;color:var(--dim);letter-spacing:.08em}
+
+/* timeline (다크 글래스 카드 탑재) */
+.timeline{margin-top:54px;display:flex;position:relative;width:1520px;padding:46px 40px 38px;background:rgba(var(--navy),.75);border:1px solid rgba(255,255,255,.14);border-radius:24px;backdrop-filter:blur(8px);box-shadow:0 16px 48px rgba(0,0,0,.6)}
+.timeline::before{content:'';position:absolute;left:14%;right:14%;top:59px;height:2px;background:linear-gradient(90deg,rgba(var(--ac-rgb),.2),var(--ac),rgba(var(--ac-rgb),.2))}
+.tl-item{flex:1;display:flex;flex-direction:column;align-items:center}
+.tl-item .dot{width:28px;height:28px;border-radius:50%;background:#0a0f1a;border:3px solid var(--ac);box-shadow:0 0 20px rgba(var(--ac-rgb),.7);position:relative}
+.tl-item.em .dot{background:var(--ac)}
+.tl-item .t{margin-top:28px;font-size:24px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums;letter-spacing:.06em;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.tl-item .lb{margin-top:10px;font-size:36px;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.95)}
+.tl-item .ds{margin-top:14px;font-size:22px;color:var(--mu);line-height:1.6;white-space:nowrap;word-break:keep-all;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+
+/* closing */
+.closing .title{font-size:104px}
+.chips{margin-top:56px;display:flex;gap:18px;justify-content:center}
+.chips span{padding:16px 30px;border-radius:999px;font-size:25px;font-weight:600;background:rgba(var(--navy),.55);border:1px solid rgba(var(--ac-rgb),.45);backdrop-filter:blur(6px)}
+
+/* --- 네비 · 점프 --- */
+#nav{position:absolute;right:120px;bottom:20px;display:flex;align-items:center;gap:6px;z-index:6;opacity:.55;transition:opacity .3s}
+#nav:hover{opacity:1}
+#nav button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(var(--navy),.6);color:var(--ink);font-size:16px;cursor:pointer}
+#counter{min-width:84px;text-align:center;font-size:17px;font-weight:600;color:var(--mu);cursor:pointer;font-variant-numeric:tabular-nums}
+#jump-toast{position:absolute;left:50%;top:130px;transform:translateX(-50%);padding:14px 26px;border-radius:14px;font-size:22px;font-weight:700;
+  background:rgba(var(--navy),.85);border:1px solid rgba(var(--ac-rgb),.5);z-index:9;display:none}
+#jump-toast b{color:var(--ac)}
+#jump-modal{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:10}
+#jump-modal.open{display:grid}
+#jump-modal form{padding:40px 48px;border-radius:22px;background:rgba(var(--navy),.92);border:1px solid rgba(var(--ac-rgb),.45);display:flex;flex-direction:column;gap:20px;align-items:center}
+#jump-modal label{font-size:24px;font-weight:700;color:var(--ac)}
+#jump-input{width:160px;height:56px;font-size:32px;font-weight:700;text-align:center;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#05070c;color:var(--ink)}
+#jump-modal button{padding:12px 32px;border-radius:12px;font-size:18px;font-weight:700;background:var(--ac);color:#05070c;border:none;cursor:pointer}
+@media (prefers-reduced-motion:reduce){
+  .bg.show{animation:none}
+  [data-s]{transition:none}
+}
+
+/* === MOTION GRAPHICS PRESENTATION UPGRADE CSS v4 (ZERO WORD-BREAK & WIPE REVEAL) === */
+#motion-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 배경 실사는 은은한 텍스처로 낮추고 모션 캔버스와 텍스트 가독성 극대화 */
+.bg.show {
+  opacity: 0.22 !important;
+  filter: saturate(1.15) contrast(1.1);
+}
+
+/* 텔레메트리 HUD 코너 장식 업그레이드 */
+.hud {
+  border-color: rgba(0, 210, 255, 0.48) !important;
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.22);
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+.hud-telemetry {
+  position: absolute;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #38bdf8;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: 3;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 210, 255, 0.55);
+}
+.hud-telemetry.tl { left: 74px; top: 142px; }
+.hud-telemetry.tr { right: 74px; top: 142px; text-align: right; }
+.hud-telemetry.bl { left: 74px; bottom: 64px; }
+
+/* =========================================================================
+   1. 블록 전체 키네틱 스프링 + 블러 디졸브 등장 ([data-s])
+   - DOM 텍스트를 쪼개지 않고(Flexbox 붕괴 0%) 블록 단위로 탄성 있게 등장!
+   ========================================================================= */
+[data-s] {
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  filter: blur(10px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s);
+}
+[data-s].on {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* 불릿, 비교 리스트 항목, 스텝 설명이 순차적으로 좌→우 홀로그램 와이프로 나타나는 애니메이션 */
+.panel.hi.on ul li {
+  animation: hologramRowReveal 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.panel.hi.on ul li:nth-child(1) { animation-delay: calc(var(--d, 0s) + 0.12s); }
+.panel.hi.on ul li:nth-child(2) { animation-delay: calc(var(--d, 0s) + 0.28s); }
+.panel.hi.on ul li:nth-child(3) { animation-delay: calc(var(--d, 0s) + 0.44s); }
+
+@keyframes hologramRowReveal {
+  0% {
+    opacity: 0;
+    transform: translateX(-22px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+/* 불릿 항목 등장 시 좌에서 우로 광자 스캔라인이 텍스트를 깨우며 지나가는 모션 */
+.bullet.on {
+  position: relative;
+  animation: bulletSlideGlow 0.78s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+}
+@keyframes bulletSlideGlow {
+  0% {
+    opacity: 0;
+    transform: translateX(-34px) scale(0.98);
+    filter: blur(8px) brightness(1.8);
+  }
+  60% {
+    filter: blur(0px) brightness(1.25);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+/* =========================================================================
+   2. 전 슬라이드 1줄(Single-Line) 및 박스 무결성 레이아웃 최적화
+   ========================================================================= */
+#slide {
+  padding: 36px 96px 104px !important;
+}
+.title {
+  font-size: 68px !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.03em !important;
+  word-break: keep-all !important;
+}
+.cover .title {
+  font-size: 104px !important;
+  line-height: 1.14 !important;
+}
+
+/* Bullets: 74자 장문도 1920px 안에서 아이콘 잘림이나 2줄 꺾임 없이 1줄에 완벽히 들어오도록 최적화 */
+.bullets {
+  width: 100%;
+  max-width: 1720px;
+  margin-top: 52px !important;
+  gap: 24px !important;
+}
+.bullet {
+  font-size: 27px !important;
+  gap: 22px !important;
+  white-space: nowrap !important;
+  color: #f8fafc !important;
+}
+.bullet .ico {
+  width: 62px !important;
+  height: 62px !important;
+  font-size: 30px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Compare: 박스 너비를 820px로 넓히고 헤더/항목이 절대 어색하게 끊기지 않도록 최적화 */
+.compare {
+  margin-top: 48px !important;
+  gap: 36px !important;
+  width: 100%;
+  max-width: 1680px;
+  justify-content: center;
+}
+.panel {
+  width: 820px !important;
+  padding: 38px 42px !important;
+}
+.panel h3 {
+  font-size: 32px !important;
+  white-space: nowrap !important;
+  margin-bottom: 24px !important;
+}
+.panel li {
+  font-size: 23px !important;
+  line-height: 1.5 !important;
+  color: #f1f5f9 !important;
+  word-break: keep-all !important;
+}
+
+/* =========================================================================
+   3. 초고대비(Ultra High-Visibility) 네온 강조 타이틀 (.title em, .quote em)
+   ========================================================================= */
+.title em, .quote em {
+  position: relative;
+  display: inline-block;
+  font-style: normal;
+  color: #67e8f9 !important;
+  background: none !important;
+  -webkit-text-fill-color: #67e8f9 !important;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.95),
+    0 6px 22px rgba(0, 0, 0, 0.95),
+    0 0 24px rgba(0, 210, 255, 0.85),
+    0 0 48px rgba(56, 189, 248, 0.45) !important;
+  padding-bottom: 4px;
+  animation: emBreathe 3.6s ease-in-out infinite;
+}
+.title em::after, .quote em::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0,210,255,0.15), #00d2ff 25%, #fde047 50%, #00d2ff 75%, rgba(0,210,255,0.15));
+  background-size: 200% 100%;
+  box-shadow: 0 0 16px #00d2ff, 0 0 28px rgba(253, 224, 71, 0.55);
+  animation: laserLineScan 3.2s linear infinite;
+}
+@keyframes emBreathe {
+  0%, 100% {
+    color: #67e8f9 !important;
+    -webkit-text-fill-color: #67e8f9 !important;
+  }
+  50% {
+    color: #fef08a !important;
+    -webkit-text-fill-color: #fef08a !important;
+    text-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.95),
+      0 6px 22px rgba(0, 0, 0, 0.95),
+      0 0 28px rgba(250, 204, 21, 0.9),
+      0 0 54px rgba(0, 210, 255, 0.6) !important;
+  }
+}
+@keyframes laserLineScan {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* 일반 텍스트 가시성 보강 */
+.eyebrow {
+  color: #38bdf8 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 210, 255, 0.55) !important;
+}
+.sub {
+  color: #f1f5f9 !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95) !important;
+}
+
+/* 아이브로우 칩 레이저 펄스 */
+.cover .chip, .svg-badge {
+  position: relative;
+  overflow: hidden;
+  color: #7dd3fc !important;
+  background: rgba(8, 22, 44, 0.82) !important;
+  border-color: rgba(56, 189, 248, 0.65) !important;
+  animation: badgePulse 3.2s ease-in-out infinite;
+}
+.cover .chip::after, .svg-badge::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -120%; width: 70%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+  transform: skewX(-25deg);
+  animation: lightSweep 4.2s ease-in-out infinite;
+}
+@keyframes lightSweep {
+  0%, 35% { left: -120%; }
+  75%, 100% { left: 160%; }
+}
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(0, 210, 255, 0.28); }
+  50% { box-shadow: 0 0 28px rgba(0, 210, 255, 0.62); }
+}
+
+/* 불릿 아이콘 궤도 회전 글로우 */
+.bullet .ico {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.bullet.em .ico {
+  animation: icoFloat 3s ease-in-out infinite;
+}
+@keyframes icoFloat {
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 28px rgba(0, 210, 255, 0.45); }
+  50% { transform: translateY(-4px); box-shadow: 0 0 42px rgba(253, 224, 71, 0.55); }
+}
+
+/* Stats 빅 넘버 네온 홀로그램 광원 (3열 6~7자리 대형 수치 및 2~3글자 단위 줄바꿈/잘림 원천 차단) */
+.stats {
+  width: 100%;
+  max-width: 1760px;
+  margin-top: 56px !important;
+  justify-content: center;
+}
+.stat {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 38px !important;
+}
+.stat .v {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  white-space: nowrap !important;
+  font-size: 132px !important;
+  color: #ffffff !important;
+  text-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.95),
+    0 0 42px rgba(0, 210, 255, 0.6) !important;
+}
+.stat .v small {
+  font-size: 52px !important;
+  white-space: nowrap !important;
+  color: #67e8f9 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 22px rgba(0, 210, 255, 0.75) !important;
+}
+.stat .l {
+  font-size: 25px !important;
+  color: #f1f5f9 !important;
+}
+
+/* Flow 마름모 궤도 링 + 화살표 광자 패킷 이동 */
+.dia::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 210, 255, 0.28);
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.12);
+}
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+.arrow {
+  overflow: visible !important;
+}
+.arrow::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 18px;
+  height: 8px;
+  border-radius: 99px;
+  background: #fde047;
+  box-shadow: 0 0 16px #fde047, 0 0 28px #00d2ff;
+  animation: photonFlow 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes photonFlow {
+  0% { left: 0%; opacity: 0; transform: scaleX(0.5); }
+  20% { opacity: 1; transform: scaleX(1.2); }
+  85% { opacity: 1; }
+  100% { left: 92%; opacity: 0; transform: scaleX(0.6); }
+}
+
+/* Timeline 소나 파동(Sonar Ripple) & 에너지 스트림 */
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 53px;
+  left: 8%;
+  width: 140px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent, #00d2ff, #fde047, transparent);
+  box-shadow: 0 0 18px #00d2ff;
+  animation: timelineStream 3.6s ease-in-out infinite;
+}
+@keyframes timelineStream {
+  0% { left: 8%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 78%; opacity: 0; }
+}
+.tl-item .dot {
+  position: relative;
+}
+.tl-item .dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 210, 255, 0.65);
+  animation: sonarRipple 2.4s ease-out infinite;
+}
+.tl-item.em .dot::after {
+  border-color: #fde047;
+  animation-duration: 1.8s;
+}
+@keyframes sonarRipple {
+  0% { transform: scale(0.6); opacity: 0.95; }
+  100% { transform: scale(2.3); opacity: 0; }
+}
+
+/* Compare & SVG 카드 홀로그램 보더 스캔 */
+.panel.hi, .svg-card.hi {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(10, 18, 34, 0.88), rgba(6, 11, 22, 0.84)) !important;
+}
+.panel.hi::after, .svg-card.hi::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00d2ff, #fde047, transparent);
+  box-shadow: 0 0 16px #00d2ff;
+  animation: cardBorderScan 5s ease-in-out infinite;
+}
+@keyframes cardBorderScan {
+  0% { left: -60%; }
+  50% { left: 110%; }
+  100% { left: 110%; }
+}
+
+/* === SVG 내부 셀프 드로잉 & 모션그래픽 키프레임 === */
+.mg-draw {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: svgLineDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+.mg-draw-delay {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: svgLineDraw 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+}
+@keyframes svgLineDraw {
+  to { stroke-dashoffset: 0; }
+}
+.mg-area {
+  opacity: 0;
+  animation: svgAreaFade 1.4s ease 0.9s forwards;
+}
+@keyframes svgAreaFade {
+  to { opacity: 1; }
+}
+.mg-bar-h {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: svgBarH 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+}
+.mg-bar-v {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: scaleY(0);
+  animation: svgBarV 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+}
+@keyframes svgBarH {
+  to { transform: scaleX(1); }
+}
+@keyframes svgBarV {
+  to { transform: scaleY(1); }
+}
+.mg-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svgNodePulse 2.2s ease-in-out infinite;
+}
+@keyframes svgNodePulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.28); opacity: 0.55; }
+}
+.mg-ring-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbitSpin 18s linear infinite;
+}
+
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bgA"></div><div class="bg" id="bgB"></div>
+  <div class="shade"></div><div class="rays"></div><div class="grain"></div>
+  <div class="hud tl"></div><div class="hud tr"></div><div class="hud bl"></div><div class="hud br"></div>
+  <div id="topbar"></div>
+  <div id="slide"></div>
+  <div class="credit" id="credit"></div>
+  <div id="nav"><button id="prev" aria-label="이전">◀</button><span id="counter" title="클릭하거나 G 키로 페이지 이동"></span><button id="next" aria-label="다음">▶</button></div>
+  <div id="jump-toast">Go to <b id="jump-num"></b></div>
+  <div id="jump-modal"><form><label for="jump-input">페이지 바로 이동</label><input id="jump-input" type="number" min="1"><button>이동</button></form></div>
+</div>
+
+<script>
+/* ===================== 덱 데이터 ===================== */
+const DECK = {
+  brand: { name: 'QUANTUM RACE · MOTION', icon: 'solar:atom-bold' },
+  accent: '#00d2ff',
+  reveal: 'auto',
+  chapters: [
+    '왜 2026년이 분기점인가',
+    '돌파구와 로드맵 레이스',
+    '국가 경쟁과 한국의 좌표',
+    '리스크와 R&D 정책 과제'
+  ],
+  slides: [
+    // 01. Cover (ch 0)
+    {
+      layout: 'cover', chapter: 0,
+      bg: 'photo-1639322537228-f710d846310a', photo: 'Shubham Dhage',
+      eyebrow: '60FPS 8-SCENE MOTION ENGINE · QUANTUM COMPUTING RACE 2026',
+      title: '양자 고지전<br><em>누가 먼저 쓸만한 양자컴퓨터를 만드나</em>',
+      sub: '구글 Willow의 오류정정 임계값 돌파부터 DARPA 2033 벤치마크, 한국의 3조 원 전략까지 — R&D 기획·정책 담당자를 위한 12장 브리핑',
+      meta: '양자 진공 오로라 · 논리 큐비트 호라이즌 · 오류정정 콘딧 등 8종 60fps 모션 캔버스'
+    },
+    // 02. Stats (ch 0)
+    {
+      layout: 'stats', chapter: 0,
+      bg: 'photo-1518770660439-4636190af475', photo: 'Alexandre Debiève',
+      eyebrow: 'CHAPTER 01 · 2025년, 양자가 "개념"에서 "자본"으로 넘어온 해',
+      title: '유엔이 정한 양자의 해, <em>돈과 검증이 동시에 몰렸다</em>',
+      items: [
+        { value: '126', unit: '억 달러', label: '2025년 양자 스타트업 투자액<br>전년 대비 6.3배 급증' },
+        { value: '970', unit: '억 달러', label: '2035년 양자기술 시장 규모 상한<br>이 중 컴퓨팅이 280~720억 달러' },
+        { value: '11', unit: '개 팀', label: 'DARPA 벤치마킹 Stage B 진출 기업<br>2033년 "유용성" 검증 레이스 착수' }
+      ],
+      note: '출처 · McKinsey 「Quantum Technology Monitor」 2025·2026, DARPA Quantum Benchmarking Initiative 발표(2025.11)'
+    },
+    // 03. Bullets (ch 0)
+    {
+      layout: 'bullets', chapter: 0,
+      bg: 'photo-1592659762303-90081d34b277', photo: 'Vishnu Mohanan',
+      eyebrow: 'FIVE MODALITIES, ONE FINISH LINE',
+      title: '한 가지 방식이 아니다, <em>큐비트 진영별 승부수</em>',
+      items: [
+        { icon: 'solar:cpu-bolt-bold', text: '초전도(IBM·구글·중국 USTC): 게이트 속도가 가장 빠르지만 15mK 극저온과 짧은 결맞음 시간이 약점' },
+        { icon: 'solar:magnet-bold', text: '이온트랩(Quantinuum·IonQ): 2큐비트 충실도 99.9%대 최고 정밀도, 대신 연산 속도와 확장성이 과제' },
+        { icon: 'solar:atom-bold', text: '중성원자(QuEra·Atom Computing·Pasqal): 레이저 핀셋으로 수천 개 원자 배열, 오류정정 실험의 다크호스' },
+        { icon: 'solar:lightbulb-bolt-bold', text: '광자·실리콘 스핀(PsiQuantum·Xanadu·Diraq): 상온 동작과 반도체 공정 재활용으로 대량 제조에 승부' }
+      ],
+      note: 'DARPA QBI Stage B 11개 팀에는 다섯 방식이 모두 포함돼 있어, 아직 어느 방식도 승자로 확정되지 않았습니다'
+    },
+    // 04. Timeline (ch 1)
+    {
+      layout: 'timeline', chapter: 1,
+      bg: 'photo-1550751827-4bd374c3f58b', photo: 'Adi Goldstein',
+      eyebrow: 'CHAPTER 02 · 12개월 사이 바뀐 게임의 규칙 (2024.12 ~ 2025.11)',
+      title: '"큐비트 몇 개"에서 <em>"오류율 얼마"로 기준이 바뀐 1년</em>',
+      items: [
+        { time: '2024.12 · 구글', label: 'Willow 105큐비트', desc: '코드 거리 3→5→7로 키울수록<br>오류가 절반씩 줄어듦을 첫 입증' },
+        { time: '2025.02 · MS · 아마존', label: 'Majorana 1 · Ocelot', desc: '토폴로지 큐비트 · 캣 큐비트로<br>하드웨어 단에서 오류 억제' },
+        { time: '2025.11 · Quantinuum', label: 'Helios 98큐비트', desc: '2큐비트 게이트 충실도 99.92%<br>상용 이온트랩 시스템 최고 성능' },
+        { time: '2025.11 · DARPA', label: 'QBI Stage B 11개 팀', desc: '2033년 산업적 유용성 기준으로<br>정부가 직접 검증하는 레이스 개막', em: true }
+      ],
+      note: '출처 · Google Quantum AI(Nature 2024.12), Microsoft·AWS 발표(2025.2), Quantinuum(2025.11), DARPA(2025.11)'
+    },
+    // 05. SVG Cards (ch 1)
+    {
+      layout: 'svg_cards', chapter: 1,
+      bg: 'photo-1644329770639-1a20809b82a3', photo: 'Conny Schneider',
+      eyebrow: 'HUD DATA VISUALIZATION · ROADMAP RACE & ERROR-CORRECTION OVERHEAD',
+      title: '2033년 유용성 기준점을 향한 로드맵 레이스와 오류정정 오버헤드',
+      cards: [
+        {
+          icon: 'solar:ranking-bold',
+          title: '내결함성 양자컴 목표 연도 레이스',
+          badge: '2029 → 2033',
+          chart: 'c_roadmap',
+          foot: '빅3는 2029년, IonQ는 2030년을 내걸었고 DARPA는 2033년을 검증선으로 설정'
+        },
+        {
+          icon: 'solar:layers-minimalistic-bold',
+          title: '논리 큐비트 1개당 물리 큐비트 수',
+          badge: '1,000:1 → 6:1',
+          chart: 'c_overhead',
+          foot: '서피스 코드 대비 qLDPC·중성원자 실험은 오버헤드를 10배 이상 줄이는 중'
+        }
+      ],
+      note: '출처 · IBM Quantum Roadmap(2025.6), Google Quantum AI, Quantinuum·IonQ 공식 로드맵, Bravyi et al.(Nature 2024), Bluvstein et al.(Nature 2023)'
+    },
+    // 06. Flow (ch 1)
+    {
+      layout: 'flow', chapter: 1,
+      bg: 'photo-1635070041078-e363dbe005cb', photo: 'Shubham Dhage',
+      eyebrow: 'WHY ERROR CORRECTION DECIDES THE RACE',
+      title: '큐비트 수보다 오류율, 내결함성에 이르는 3단계 관문',
+      steps: [
+        { label: '물리 큐비트', desc: '게이트 1회당 0.1~1% 오류<br>수십 μs~수 초 만에 결맞음 붕괴' },
+        { label: '오류정정 코드', desc: '서피스·qLDPC 코드로 물리 큐비트<br>수십~수천 개를 논리 큐비트 1개로 묶음' },
+        { label: '내결함성 알고리즘', desc: '논리 오류율 10⁻¹⁰ 이하에서<br>소재·화학·암호 계산을 끝까지 수행' }
+      ],
+      note: '물리 오류율이 임계값(약 1%) 아래여야만 코드를 키울수록 논리 오류가 줄어듭니다. 구글 Willow가 이 조건을 처음 실험으로 보였습니다'
+    },
+    // 07. SVG Cards (ch 2)
+    {
+      layout: 'svg_cards', chapter: 2,
+      bg: 'photo-1451187580459-43490279c0fa', photo: 'NASA',
+      eyebrow: 'CHAPTER 03 · PUBLIC MONEY VS PRIVATE CAPITAL',
+      title: '국가 공적 투자 누계와 2025년 민간 자본 폭발',
+      cards: [
+        {
+          icon: 'solar:global-bold',
+          title: '국가별 공적 투자 발표 누계',
+          badge: '중국 153억$',
+          chart: 'c_funding',
+          foot: '중국이 압도적 1위, 일본은 2025년 신규 발표만 74억$, 한국은 23억$ 수준'
+        },
+        {
+          icon: 'solar:graph-new-up-bold',
+          title: '양자 스타트업 연간 투자액',
+          badge: '1년 새 6.3배',
+          chart: 'c_startups',
+          foot: 'PsiQuantum 10억$·IonQ 20억$ 증자 등 메가 라운드가 2025년에 집중'
+        }
+      ],
+      note: '출처 · McKinsey Quantum Technology Monitor 2025·2026, QURECA 「Quantum Initiatives Worldwide 2024」 · 각국 발표 기준 추정치'
+    },
+    // 08. Compare (ch 2)
+    {
+      layout: 'compare', chapter: 2,
+      bg: 'photo-1526374965328-7f61d4dc18c5', photo: 'Markus Spiske',
+      eyebrow: 'TWO BLOCS, TWO PLAYBOOKS',
+      title: '미국의 민간 주도·정부 검증 vs 중국의 국가 주도 집중 투자',
+      left: {
+        title: '미국 · 민간 경쟁 + 정부 벤치마크',
+        icon: 'solar:flag-bold',
+        items: [
+          'IBM·구글·MS·아마존 빅테크와 IonQ·PsiQuantum 등 스타트업이 5개 방식으로 동시 경쟁',
+          'DARPA QBI가 2033년 유용성 기준으로 독립 검증, 국가양자이니셔티브(NQI) 재승인 추진',
+          'NIST 양자내성암호 표준(FIPS 203·204·205)을 2024년 확정해 방어 전환까지 선도'
+        ]
+      },
+      right: {
+        title: '중국 · 국가 실험실 집중 투자',
+        icon: 'solar:buildings-2-bold',
+        items: [
+          '쭈충즈 3.0(105큐비트 초전도)·주장 3.0(광자)으로 구글 우위 실험을 1년 안에 추격',
+          '중앙·지방정부 150억 달러 이상 투자, 허페이·베이징 국가 실험실에 역량 집중',
+          '본원양자 우쿵 등 국산 초전도 양자컴을 클라우드로 공개, 양자 특허 출원 세계 1위'
+        ]
+      },
+      note: '2024년 9월 미국 상무부의 양자 수출통제 이후 두 진영의 부품·인재 공급망이 분리되고 있어, 제3국의 선택이 중요해졌습니다'
+    },
+    // 09. Stats (ch 2)
+    {
+      layout: 'stats', chapter: 2,
+      bg: 'photo-1519501025264-65ba15a82390', photo: 'Aleksandar Pasaric',
+      eyebrow: 'KOREA ON THE MAP · 양자과학기술 전략과 플래그십 사업',
+      title: '2035년 양자경제 선도국을 내건 <em>한국의 현재 좌표</em>',
+      items: [
+        { value: '3', unit: '조 원', label: '2035년까지 민관 합동 투자 목표<br>핵심 인력 2,500명 양성' },
+        { value: '6,454', unit: '억 원', label: '2032년까지 양자 플래그십 사업<br>1,000큐비트 중성원자 · 300큐비트 오류정정 초전도' },
+        { value: '50', unit: '큐비트', label: '2026년 KRISS 초전도 양자컴 목표<br>현재 20큐비트 시스템 운영 중' }
+      ],
+      note: '출처 · 과기정통부 「양자과학기술 전략」(2023.6), 양자 플래그십 사업 발표(2025.8), 양자과학기술 및 양자산업 육성법 시행(2025.1)'
+    },
+    // 10. Bullets (ch 3)
+    {
+      layout: 'bullets', chapter: 3,
+      bg: 'photo-1614064641938-3bbee52942c7', photo: 'FlyD',
+      eyebrow: 'CHAPTER 04 · RISK REGISTER',
+      title: '레이스 밖에서 다가오는 <em>4가지 리스크</em>',
+      items: [
+        { icon: 'solar:lock-keyhole-minimalistic-bold', text: 'Q-Day: 2025년 구글 연구는 RSA-2048 해독에 100만 개 미만의 잡음 큐비트와 1주일이면 충분하다고 추정' },
+        { icon: 'solar:chart-2-bold', text: '하이프 사이클: 2025년 1월 젠슨 황의 "유용한 양자컴은 20년 뒤" 발언 하루에 양자 주식 40% 급락' },
+        { icon: 'solar:box-minimalistic-bold', text: '공급망: 희석냉동기용 헬륨-3, 극저온 제어 전자부품, 정밀 레이저 등 핵심 장비의 해외 의존' },
+        { icon: 'solar:users-group-rounded-bold', text: '인재: 양자 일자리 3개 중 1개가 미충원, 박사급 연구자의 미국·유럽 유출이 계속되는 구조' }
+      ],
+      note: '출처 · Gidney(arXiv 2025.5), 2025.1.8 미국 증시 데이터, McKinsey Quantum Technology Monitor 2025 인재 갭 분석'
+    },
+    // 11. Bullets (ch 3)
+    {
+      layout: 'bullets', chapter: 3,
+      bg: 'photo-1581091226825-a6a2a5aee158', photo: 'ThisisEngineering',
+      eyebrow: 'POLICY IMPLICATIONS FOR R&D PLANNERS',
+      title: '정책 담당자를 위한 <em>4가지 실행 과제</em>',
+      items: [
+        { icon: 'solar:target-bold', text: 'DARPA식 단계 투자: 큐비트 수가 아닌 "유용성 벤치마크"로 Stage A→B→C 검증을 통과할 때만 증액' },
+        { icon: 'solar:refresh-circle-bold', text: '실패허용 R&D: 2025년 도입된 혁신도전형 R&D를 양자 플래그십에 적용해 방식 전환과 중단을 제도화' },
+        { icon: 'solar:server-square-cloud-bold', text: '개방형 테스트베드: 국산 20큐비트급 장비와 해외 클라우드 양자컴을 산학연이 함께 쓰는 공용 인프라' },
+        { icon: 'solar:shield-check-bold', text: 'PQC 전환 로드맵: 공공·금융 시스템의 양자내성암호 전환 시한을 2030년대 초로 명시해 Q-Day 대비' }
+      ],
+      note: '핵심은 "어느 방식이 이길지"를 정부가 고르지 않고, 검증 가능한 중간 목표로 포트폴리오를 관리하는 것입니다'
+    },
+    // 12. Closing (ch 3)
+    {
+      layout: 'closing', chapter: 3,
+      bg: 'photo-1484589065579-248aad0d8b13', photo: 'Luca Bravo',
+      eyebrow: 'THE RACE TO 2033',
+      title: '승자는 큐비트 수가 아니라<br><em>오류율로 결정된다</em>',
+      sub: 'Willow의 임계값 돌파에서 DARPA 2033 검증까지, 앞으로 7년이 양자컴퓨터가 산업 도구가 될지를 판가름합니다',
+      chips: [
+        'Willow 임계값 돌파',
+        'DARPA 2033 벤치마크',
+        '2025 투자 126억 달러',
+        '한국 2035 · 3조 원'
+      ]
+    }
+  ]
+};
+
+/* ===================== 시네마틱 인터랙티브 렌더링 엔진 ===================== */
+const S = DECK.slides;
+let cur = 0, step = 0, maxStep = 0, bgFlip = false;
+const $ = id => document.getElementById(id);
+
+const head = (s, n) => (s.eyebrow ? `<div class="eyebrow" ${n(0)}>${s.eyebrow}</div>` : '') +
+  `<h2 class="title" ${n(0)}>${s.title}</h2>` +
+  (s.sub ? `<p class="sub" ${n(0)}>${s.sub}</p>` : '');
+
+const note = (s, n, idx) => s.note ? `<div class="note" ${n(idx)}>${s.note}</div>` : '';
+
+const CHARTS = {
+  // 1) 슬라이드 5 좌측: 내결함성 양자컴 목표 연도 레이스 (가로 탄성 막대 + DARPA 2033 기준선)
+  c_roadmap: `<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gRoadBar" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      </linearGradient>
+      <linearGradient id="gRoadGold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fde047" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#fde047" stop-opacity="1"/>
+      </linearGradient>
+      <filter id="glowRoad" x="-20%" y="-50%" width="140%" height="200%">
+        <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#fde047" flood-opacity="0.8"/>
+      </filter>
+    </defs>
+    <line x1="150" y1="22" x2="150" y2="212" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <line x1="290" y1="22" x2="290" y2="212" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+    <line x1="430" y1="22" x2="430" y2="212" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+    <!-- DARPA QBI 2033 유용성 기준선 -->
+    <line class="mg-draw" x1="570" y1="18" x2="570" y2="212" stroke="#f87171" stroke-width="2.5" stroke-dasharray="8 5"/>
+    <text x="570" y="12" fill="#f87171" font-size="13" font-weight="800" text-anchor="middle">DARPA 2033</text>
+
+    <text x="140" y="46" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">IBM Starling</text>
+    <rect class="mg-bar-h" x="150" y="30" width="180" height="22" rx="4" fill="url(#gRoadBar)"/>
+    <text x="338" y="47" fill="#e0f2fe" font-size="14" font-weight="900">2029 · 논리 200개</text>
+
+    <text x="140" y="84" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">Google</text>
+    <rect class="mg-bar-h" x="150" y="68" width="180" height="22" rx="4" fill="url(#gRoadBar)"/>
+    <text x="338" y="85" fill="#e0f2fe" font-size="14" font-weight="900">2029 · 유용한 오류정정 양자컴</text>
+
+    <text x="140" y="122" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">Quantinuum Apollo</text>
+    <rect class="mg-bar-h" x="150" y="106" width="180" height="22" rx="4" fill="url(#gRoadBar)"/>
+    <text x="338" y="123" fill="#e0f2fe" font-size="14" font-weight="900">2029 · 범용 내결함성</text>
+
+    <text x="140" y="160" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">IonQ</text>
+    <rect class="mg-bar-h" x="150" y="144" width="240" height="22" rx="4" fill="url(#gRoadBar)"/>
+    <text x="398" y="161" fill="#e0f2fe" font-size="14" font-weight="900">2030 · 물리 200만 개</text>
+
+    <text x="140" y="198" fill="#fde047" font-size="15" font-weight="800" text-anchor="end">IBM Blue Jay</text>
+    <rect class="mg-bar-h" x="150" y="182" width="420" height="22" rx="4" fill="url(#gRoadGold)" filter="url(#glowRoad)"/>
+    <circle class="mg-pulse" cx="570" cy="193" r="11" fill="rgba(253,224,71,0.35)"/>
+    <text x="162" y="199" fill="#0b1220" font-size="14" font-weight="900">2033 · 논리 큐비트 2,000개 · 10억 게이트</text>
+
+    <text x="150" y="232" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle">2026</text>
+    <text x="290" y="232" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle">2028</text>
+    <text x="430" y="232" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle">2030</text>
+    <text x="570" y="232" fill="#f87171" font-size="13" font-weight="800" text-anchor="middle">2033</text>
+  </svg>`,
+
+  // 2) 슬라이드 5 우측: 논리 큐비트 1개당 물리 큐비트 수 (로그 스케일 가로 막대)
+  c_overhead: `<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gOvRed" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#f87171" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#f87171" stop-opacity="0.95"/>
+      </linearGradient>
+      <linearGradient id="gOvBlue" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      </linearGradient>
+      <linearGradient id="gOvGold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fde047" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#fde047" stop-opacity="1"/>
+      </linearGradient>
+      <filter id="glowOv" x="-20%" y="-50%" width="140%" height="200%">
+        <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#fde047" flood-opacity="0.8"/>
+      </filter>
+    </defs>
+    <line x1="190" y1="22" x2="190" y2="212" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <line x1="350" y1="22" x2="350" y2="212" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+    <line x1="510" y1="22" x2="510" y2="212" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+
+    <text x="180" y="50" fill="#f87171" font-size="15" font-weight="800" text-anchor="end">서피스 코드 (이론)</text>
+    <rect class="mg-bar-h" x="190" y="34" width="400" height="24" rx="4" fill="url(#gOvRed)"/>
+    <text x="520" y="30" fill="#f87171" font-size="15" font-weight="900">≈ 1,000 : 1</text>
+
+    <text x="180" y="98" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">구글 Willow d=7</text>
+    <rect class="mg-bar-h" x="190" y="82" width="320" height="24" rx="4" fill="url(#gOvBlue)"/>
+    <text x="520" y="100" fill="#e0f2fe" font-size="15" font-weight="900">101 : 1</text>
+
+    <text x="180" y="146" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">IBM qLDPC Gross</text>
+    <rect class="mg-bar-h" x="190" y="130" width="173" height="24" rx="4" fill="url(#gOvBlue)"/>
+    <text x="373" y="148" fill="#e0f2fe" font-size="15" font-weight="900">144 : 12 = 12 : 1</text>
+
+    <text x="180" y="194" fill="#fde047" font-size="15" font-weight="800" text-anchor="end">QuEra 중성원자</text>
+    <rect class="mg-bar-h" x="190" y="178" width="125" height="24" rx="4" fill="url(#gOvGold)" filter="url(#glowOv)"/>
+    <circle class="mg-pulse" cx="315" cy="190" r="11" fill="rgba(253,224,71,0.35)"/>
+    <text x="330" y="196" fill="#fde047" font-size="15" font-weight="900">280 : 48 ≈ 6 : 1</text>
+
+    <text x="190" y="232" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle">1</text>
+    <text x="350" y="232" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle">10</text>
+    <text x="510" y="232" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle">100</text>
+    <text x="600" y="232" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">로그 스케일</text>
+  </svg>`,
+
+  // 3) 슬라이드 7 좌측: 국가별 공적 투자 발표 누계 (가로 탄성 막대, 억 달러)
+  c_funding: `<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gFundBar" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      </linearGradient>
+      <linearGradient id="gFundRed" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#f87171" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#f87171" stop-opacity="1"/>
+      </linearGradient>
+      <linearGradient id="gFundKr" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#fde047" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#fde047" stop-opacity="1"/>
+      </linearGradient>
+      <filter id="glowFund" x="-20%" y="-50%" width="140%" height="200%">
+        <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#f87171" flood-opacity="0.8"/>
+      </filter>
+    </defs>
+    <line x1="120" y1="18" x2="120" y2="222" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+
+    <text x="110" y="40" fill="#f87171" font-size="15" font-weight="800" text-anchor="end">중국</text>
+    <rect class="mg-bar-h" x="120" y="24" width="450" height="22" rx="4" fill="url(#gFundRed)" filter="url(#glowFund)"/>
+    <circle class="mg-pulse" cx="570" cy="35" r="10" fill="rgba(248,113,113,0.35)"/>
+    <text x="500" y="20" fill="#f87171" font-size="15" font-weight="900">153억$</text>
+
+    <text x="110" y="74" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">일본</text>
+    <rect class="mg-bar-h" x="120" y="58" width="218" height="22" rx="4" fill="url(#gFundBar)"/>
+    <text x="346" y="75" fill="#e0f2fe" font-size="15" font-weight="900">74억$ (2025 신규)</text>
+
+    <text x="110" y="108" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">독일</text>
+    <rect class="mg-bar-h" x="120" y="92" width="153" height="22" rx="4" fill="url(#gFundBar)"/>
+    <text x="281" y="109" fill="#e0f2fe" font-size="15" font-weight="900">52억$</text>
+
+    <text x="110" y="142" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">영국</text>
+    <rect class="mg-bar-h" x="120" y="126" width="126" height="22" rx="4" fill="url(#gFundBar)"/>
+    <text x="254" y="143" fill="#e0f2fe" font-size="15" font-weight="900">43억$</text>
+
+    <text x="110" y="176" fill="#cbd5e1" font-size="15" font-weight="800" text-anchor="end">미국(연방)</text>
+    <rect class="mg-bar-h" x="120" y="160" width="112" height="22" rx="4" fill="url(#gFundBar)"/>
+    <text x="240" y="177" fill="#e0f2fe" font-size="15" font-weight="900">38억$ · 민간 투자는 별도</text>
+
+    <text x="110" y="210" fill="#fde047" font-size="15" font-weight="800" text-anchor="end">한국</text>
+    <rect class="mg-bar-h" x="120" y="194" width="68" height="22" rx="4" fill="url(#gFundKr)"/>
+    <text x="196" y="211" fill="#fde047" font-size="15" font-weight="900">23억$ (≈3조 원 · 2035 목표)</text>
+  </svg>`,
+
+  // 4) 슬라이드 7 우측: 양자 스타트업 연간 투자액 (세로 탄성 막대, 억 달러)
+  c_startups: `<svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gStBar" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#00d2ff" stop-opacity="0.25"/>
+        <stop offset="100%" stop-color="#00d2ff" stop-opacity="0.95"/>
+      </linearGradient>
+      <linearGradient id="gStTop" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#fde047" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#fde047" stop-opacity="1"/>
+      </linearGradient>
+      <filter id="glowSt" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#fde047" flood-opacity="0.75"/>
+      </filter>
+    </defs>
+    <line x1="70" y1="47" x2="590" y2="47" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+    <line x1="70" y1="125" x2="590" y2="125" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 4"/>
+    <line x1="70" y1="202" x2="590" y2="202" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+
+    <rect class="mg-bar-v" x="110" y="173" width="76" height="29" rx="6" fill="url(#gStBar)"/>
+    <rect class="mg-bar-v" x="230" y="186" width="76" height="16" rx="6" fill="url(#gStBar)"/>
+    <rect class="mg-bar-v" x="350" y="177" width="76" height="25" rx="6" fill="url(#gStBar)"/>
+    <rect class="mg-bar-v" x="470" y="47" width="76" height="155" rx="6" fill="url(#gStTop)" filter="url(#glowSt)"/>
+
+    <text x="148" y="162" fill="#e0f2fe" font-size="17" font-weight="900" text-anchor="middle">23.5억$</text>
+    <text x="268" y="175" fill="#e0f2fe" font-size="17" font-weight="900" text-anchor="middle">13억$</text>
+    <text x="388" y="166" fill="#e0f2fe" font-size="17" font-weight="900" text-anchor="middle">20억$</text>
+    <circle class="mg-pulse" cx="508" cy="47" r="12" fill="rgba(253,224,71,0.3)"/>
+    <text x="508" y="34" fill="#fde047" font-size="19" font-weight="900" text-anchor="middle">126억$ · 6.3배</text>
+
+    <text x="148" y="228" fill="#94a3b8" font-size="14" font-weight="700" text-anchor="middle">2022</text>
+    <text x="268" y="228" fill="#94a3b8" font-size="14" font-weight="700" text-anchor="middle">2023</text>
+    <text x="388" y="228" fill="#cbd5e1" font-size="14" font-weight="700" text-anchor="middle">2024</text>
+    <text x="508" y="228" fill="#fde047" font-size="15" font-weight="800" text-anchor="middle">2025 메가 라운드</text>
+  </svg>`
+};
+
+
+const LAYOUTS = {
+  cover: (s, n) => `<div class="cover">
+      ${s.eyebrow ? `<div class="chip" ${n(0)}>${s.eyebrow}</div>` : ''}
+      <h1 class="title" ${n(1)}>${s.title}</h1>
+      ${s.sub ? `<p class="sub" ${n(2)}>${s.sub}</p>` : ''}
+      ${s.meta ? `<div class="meta" ${n(3)}>${s.meta}</div>` : ''}</div>`,
+  bullets: (s, n) => head(s, n) + `<div class="bullets">${s.items.map((it, i) =>
+      `<div class="bullet${it.em ? ' em' : ''}" ${n(i + 1)}><span class="ico"><iconify-icon icon="${it.icon}"></iconify-icon></span>${it.text}</div>`).join('')}</div>` + note(s, n, s.items.length + 1),
+  svg_cards: (s, n) => head(s, n) + `<div class="svg-grid">${s.cards.map((c, i) =>
+      `<div class="svg-card hi" ${n(i + 1)}><div class="svg-head"><h3><iconify-icon icon="${c.icon}"></iconify-icon>${c.title}</h3><span class="svg-badge">${c.badge}</span></div><div class="svg-wrap">${CHARTS[c.chart] || ''}</div><div class="svg-foot">${c.foot}</div></div>`).join('')}</div>` + note(s, n, s.cards.length + 1),
+  stats: (s, n) => head(s, n) + `<div class="stats">${s.items.map((it, i) =>
+      `<div class="stat" ${n(i + 1)}><div class="v">${it.value}<small>${it.unit || ''}</small></div><div class="l">${it.label}</div></div>`).join('')}</div>` + note(s, n, s.items.length + 1),
+  flow: (s, n) => head(s, n) + `<div class="flow">${s.steps.map((it, i) =>
+      (i ? `<div class="arrow" ${n(i * 2)}></div>` : '') +
+      `<div class="step" ${n(i * 2 + 1)}><div class="dia"><span>${String(i + 1).padStart(2, '0')}</span></div><div class="lb">${it.label}</div>${it.desc ? `<div class="ds">${it.desc}</div>` : ''}</div>`).join('')}</div>` + note(s, n, s.steps.length * 2),
+  compare: (s, n) => head(s, n) + `<div class="compare">${[s.left, s.right].map((p, i) =>
+      `<div class="panel hi" ${n(i + 1)}><h3><iconify-icon icon="${p.icon}"></iconify-icon>${p.title}</h3><ul>${p.items.map(t => `<li>${t}</li>`).join('')}</ul></div>`).join('')}</div>` + note(s, n, 3),
+  quote: (s, n) => (s.eyebrow ? `<div class="eyebrow" ${n(0)}>${s.eyebrow}</div>` : '') +
+      `<blockquote class="quote" ${n(1)}>${s.quote}</blockquote>${s.by ? `<div class="by" ${n(2)}>${s.by}</div>` : ''}`,
+  timeline: (s, n) => head(s, n) + `<div class="timeline">${s.items.map((it, i) =>
+      `<div class="tl-item${it.em ? ' em' : ''}" ${n(i + 1)}><div class="dot"></div><div class="t">${it.time}</div><div class="lb">${it.label}</div>${it.desc ? `<div class="ds">${it.desc}</div>` : ''}</div>`).join('')}</div>` + note(s, n, s.items.length + 1),
+  closing: (s, n) => `<div class="closing">${head(s, n)}
+      ${s.chips ? `<div class="chips" ${n(1)}>${s.chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}</div>`
+};
+
+const bgUrl = id => /^(https?:|data:|\.|\/)/.test(id) ? id : `https://images.unsplash.com/${id}?w=2560&q=88&auto=format&fit=crop`;
+const fallback = `radial-gradient(ellipse 60% 50% at 30% 30%,rgba(var(--ac-rgb),.5),transparent 70%),radial-gradient(ellipse 50% 60% at 75% 70%,rgba(110,80,255,.35),transparent 70%),linear-gradient(160deg,#0c1426,#05070c)`;
+
+function setBg(s) {
+  const show = bgFlip ? $('bgB') : $('bgA'), hide = bgFlip ? $('bgA') : $('bgB');
+  bgFlip = !bgFlip;
+  show.style.backgroundImage = (s.bg ? `url("${bgUrl(s.bg)}"),` : '') + fallback;
+  show.style.backgroundPosition = s.focus || 'center';
+  show.classList.remove('show'); void show.offsetWidth; show.classList.add('show');
+  hide.classList.remove('show');
+  $('credit').textContent = '';
+  if (s.bg && s.photo) {
+    const img = new Image();
+    img.onload = () => { if (S[cur] === s) $('credit').textContent = `Photo · ${s.photo} / Unsplash`; };
+    img.src = bgUrl(s.bg);
+  }
+}
+
+function renderTopbar() {
+  const s = S[cur], ch = s.chapter ?? 0;
+  const inCh = S.map((x, i) => [x, i]).filter(([x]) => (x.chapter ?? 0) === ch);
+  const pos = inCh.findIndex(([, i]) => i === cur) + 1;
+  $('topbar').innerHTML = `<div class="brand" data-slide="0" title="첫 페이지로 이동"><iconify-icon icon="${DECK.brand.icon}"></iconify-icon>${DECK.brand.name}</div>` +
+    DECK.chapters.map((c, i) => {
+      const firstSlideIdx = S.findIndex(x => (x.chapter ?? 0) === i);
+      const slideNum = firstSlideIdx >= 0 ? firstSlideIdx : 0;
+      return `<div class="tab${i === ch ? ' on' : i < ch ? ' done' : ''}" data-slide="${slideNum}" title="${c} (슬라이드 ${slideNum + 1} 이동)"><b>${String(i + 1).padStart(2, '0')}</b>${c}<span class="gauge"><i></i></span></div>`;
+    }).join('');
+  const g = $('topbar').querySelector('.tab.on .gauge i');
+  if (g) requestAnimationFrame(() => requestAnimationFrame(() => g.style.width = (pos / inCh.length * 100) + '%'));
+}
+
+function go(i, full) {
+  cur = Math.max(0, Math.min(S.length - 1, i));
+  const s = S[cur];
+  $('slide').innerHTML = LAYOUTS[s.layout](s, k => `data-s="${k}"`);
+  setBg(s); renderTopbar();
+  $('counter').textContent = `${cur + 1} / ${S.length}`;
+  if (typeof animateNumbers === "function") animateNumbers();
+  try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) { }
+  const els = [...$('slide').querySelectorAll('[data-s]')];
+  maxStep = Math.max(0, ...els.map(e => +e.dataset.s));
+  const mode = s.reveal || DECK.reveal;
+  step = (full || mode === 'auto') ? maxStep : 0;
+  els.forEach(e => e.style.setProperty('--d', mode === 'auto' && !full ? (0.15 + e.dataset.s * 0.32) + 's' : '0s'));
+  requestAnimationFrame(() => requestAnimationFrame(showSteps));
+  [S[cur + 1], S[cur - 1]].forEach(n => { if (n && n.bg) new Image().src = bgUrl(n.bg); });
+}
+function showSteps() { $('slide').querySelectorAll('[data-s]').forEach(e => e.classList.toggle('on', +e.dataset.s <= step)); }
+function next() { if (step < maxStep) { step++; showSteps(); } else if (cur < S.length - 1) go(cur + 1); }
+function prev() { if (cur > 0) go(cur - 1, true); }
+
+function scale() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  $('stage').style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+}
+
+let buf = '', bufT;
+function jumpTo(v) { const n = parseInt(v, 10); if (n >= 1 && n <= S.length) go(n - 1, true); }
+function openModal() { $('jump-modal').classList.add('open'); const inp = $('jump-input'); inp.max = S.length; inp.value = ''; inp.focus(); }
+function closeModal() { $('jump-modal').classList.remove('open'); }
+$('jump-modal').querySelector('form').addEventListener('submit', e => { e.preventDefault(); jumpTo($('jump-input').value); closeModal(); });
+$('jump-modal').addEventListener('click', e => { if (e.target.id === 'jump-modal') closeModal(); });
+$('counter').addEventListener('click', openModal);
+$('prev').addEventListener('click', e => { e.stopPropagation(); prev(); });
+$('next').addEventListener('click', e => { e.stopPropagation(); next(); });
+
+// 상단 탑바 챕터 탭 및 브랜드 클릭 시 해당 슬라이드로 즉시 이동
+$('topbar').addEventListener('click', e => {
+  e.stopPropagation();
+  const target = e.target.closest('[data-slide]');
+  if (target && target.dataset.slide !== undefined) {
+    const idx = parseInt(target.dataset.slide, 10);
+    if (!isNaN(idx)) go(idx, true);
+  }
+});
+
+window.addEventListener('keydown', e => {
+  if ($('jump-modal').classList.contains('open')) { if (e.key === 'Escape') closeModal(); return; }
+  if (/^[0-9]$/.test(e.key)) {
+    buf += e.key; $('jump-num').textContent = buf; $('jump-toast').style.display = 'block';
+    clearTimeout(bufT); bufT = setTimeout(() => { jumpTo(buf); buf = ''; $('jump-toast').style.display = 'none'; }, 1200);
+    return;
+  }
+  if (e.key === 'Enter' && buf) { clearTimeout(bufT); jumpTo(buf); buf = ''; $('jump-toast').style.display = 'none'; return; }
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(S.length - 1, true);
+  else if (e.key === 'g' || e.key === 'G') { e.preventDefault(); openModal(); }
+  else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+});
+$('stage').addEventListener('click', e => { if (!e.target.closest('#nav,#jump-modal,#topbar')) next(); });
+let tx0 = null;
+addEventListener('touchstart', e => tx0 = e.touches[0].clientX, { passive: true });
+addEventListener('touchend', e => { if (tx0 === null) return; const dx = e.changedTouches[0].clientX - tx0; if (Math.abs(dx) > 50) dx < 0 ? next() : prev(); tx0 = null; });
+
+const hex = DECK.accent.replace('#', '');
+document.documentElement.style.setProperty('--ac', DECK.accent);
+document.documentElement.style.setProperty('--ac-rgb', [0, 2, 4].map(i => parseInt(hex.substr(i, 2), 16)).join(','));
+addEventListener('resize', scale); scale();
+window.addEventListener('hashchange', () => go((parseInt(location.hash.slice(1), 10) || 1) - 1));
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+
+/* ===================== 60FPS ARCHITECTURAL VOLUMETRIC MOTION ENGINE v3 (ZERO STARFIELD) ===================== */
+(function initMotionGraphicsEngine() {
+  const stage = document.getElementById('stage');
+  const slideEl = document.getElementById('slide');
+  if (!stage || !slideEl) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'motion-canvas';
+  canvas.width = 1920;
+  canvas.height = 1080;
+  stage.insertBefore(canvas, slideEl);
+  const ctx = canvas.getContext('2d');
+
+  // Corner Telemetry Readouts (Steady architectural labels)
+  const hudTL = document.createElement('div');
+  hudTL.className = 'hud-telemetry tl';
+  hudTL.id = 'hud-tl';
+  stage.appendChild(hudTL);
+
+  const hudTR = document.createElement('div');
+  hudTR.className = 'hud-telemetry tr';
+  hudTR.id = 'hud-tr';
+  stage.appendChild(hudTR);
+
+  const hudBL = document.createElement('div');
+  hudBL.className = 'hud-telemetry bl';
+  hudBL.id = 'hud-bl';
+  stage.appendChild(hudBL);
+
+  // 8 Distinct Architectural & Volumetric Scenes (Zero random twinkling stars/dots)
+  const SLIDE_SCENE = [
+    0, // 01 Cover · 양자 진공 오로라
+    1, // 02 Stats · 논리 큐비트 호라이즌 그리드
+    2, // 03 Bullets · 모달리티 레인지파인더
+    6, // 04 Timeline · 결정 격자 아카이브
+    1, // 05 SVG Cards
+    3, // 06 Flow · 오류정정 콘딧
+    1, // 07 SVG Cards
+    5, // 08 Compare · 듀얼 블록 스펙트럼
+    4, // 09 Stats · 결맞음 하모닉 파형
+    7, // 10 Bullets · PQC 실드
+    2, // 11 Bullets
+    0  // 12 Closing
+  ];
+
+  const SCENE_META = [
+    { name: 'SCENE A · QUANTUM VACUUM AURORA', mode: 'DILUTION FRIDGE 15 mK · STABLE' },
+    { name: 'SCENE B · LOGICAL QUBIT HORIZON GRID', mode: 'ERROR RATE BELOW THRESHOLD · d=7' },
+    { name: 'SCENE C · MODALITY RANGEFINDER', mode: 'SC · ION · ATOM · PHOTON · SPIN' },
+    { name: 'SCENE D · PHYSICAL → CODE → LOGICAL CONDUIT', mode: 'SURFACE / qLDPC ENCODING' },
+    { name: 'SCENE E · COHERENCE HARMONIC WAVE', mode: 'KOREA 50-QUBIT WATCH · 2026' },
+    { name: 'SCENE F · DUAL BLOC SPECTRUM', mode: 'US PRIVATE RACE VS CN STATE-LED' },
+    { name: 'SCENE G · CRYSTAL LATTICE ARCHIVE', mode: 'WILLOW → HELIOS → QBI STAGE B' },
+    { name: 'SCENE H · PQC OPTICAL SHIELD', mode: 'Q-DAY WATCH · RSA-2048 < 1M QUBITS' }
+  ];
+
+  let t = 0;
+  let activeScene = SLIDE_SCENE[0];
+  let prevScene = SLIDE_SCENE[0];
+  let transitionProg = 1;
+  let lastSlideIdx = -1;
+
+  function drawPeripheralFrame() {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.10)';
+    ctx.lineWidth = 1;
+    for (let y = 200; y <= 880; y += 34) {
+      const len = (y % 136 === 64) ? 12 : 5;
+      ctx.beginPath();
+      ctx.moveTo(56, y); ctx.lineTo(56 + len, y);
+      ctx.moveTo(1864, y); ctx.lineTo(1864 - len, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawVolumetricRibbon(yBase, amp1, amp2, speed, freq, colorTop, colorBot, thickness) {
+    ctx.save();
+    const grad = ctx.createLinearGradient(0, yBase - amp1 - thickness, 0, yBase + amp1 + thickness);
+    grad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    grad.addColorStop(0.35, colorTop);
+    grad.addColorStop(0.65, colorBot);
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+
+    ctx.beginPath();
+    for (let x = 0; x <= 1920; x += 24) {
+      const nx = x / 1920;
+      const env = Math.sin(nx * Math.PI);
+      const y = yBase +
+        Math.sin(nx * freq + t * speed) * amp1 * env +
+        Math.cos(nx * (freq * 1.6) - t * (speed * 0.7)) * amp2 * env;
+      if (x === 0) ctx.moveTo(x, y - thickness * env);
+      else ctx.lineTo(x, y - thickness * env);
+    }
+    for (let x = 1920; x >= 0; x -= 24) {
+      const nx = x / 1920;
+      const env = Math.sin(nx * Math.PI);
+      const y = yBase +
+        Math.sin(nx * freq + t * speed) * amp1 * env +
+        Math.cos(nx * (freq * 1.6) - t * (speed * 0.7)) * amp2 * env;
+      ctx.lineTo(x, y + thickness * env);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    const lineGrad = ctx.createLinearGradient(160, yBase, 1760, yBase);
+    lineGrad.addColorStop(0, 'rgba(0, 210, 255, 0)');
+    lineGrad.addColorStop(0.5, colorTop);
+    lineGrad.addColorStop(1, 'rgba(0, 210, 255, 0)');
+    ctx.strokeStyle = lineGrad;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let x = 0; x <= 1920; x += 24) {
+      const nx = x / 1920;
+      const env = Math.sin(nx * Math.PI);
+      const y = yBase +
+        Math.sin(nx * freq + t * speed) * amp1 * env +
+        Math.cos(nx * (freq * 1.6) - t * (speed * 0.7)) * amp2 * env;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSceneBionicAurora() {
+    ctx.save();
+    const topGlow = ctx.createRadialGradient(960, -180, 80, 960, -180, 980);
+    topGlow.addColorStop(0, 'rgba(0, 210, 255, 0.22)');
+    topGlow.addColorStop(0.55, 'rgba(14, 116, 144, 0.07)');
+    topGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = topGlow;
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    const shift = Math.sin(t * 0.35) * 28;
+    [340, 1580].forEach((cx, idx) => {
+      const dir = idx === 0 ? 1 : -1;
+      const lensGrad = ctx.createRadialGradient(cx + shift * dir, 540, 40, cx, 540, 460);
+      lensGrad.addColorStop(0, 'rgba(0, 210, 255, 0.11)');
+      lensGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.04)');
+      lensGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = lensGrad;
+      ctx.beginPath();
+      ctx.ellipse(cx, 540, 420, 310, dir * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(103, 232, 249, 0.18)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      if (idx === 0) ctx.arc(cx + 120, 540, 390, Math.PI * 0.68, Math.PI * 1.32);
+      else ctx.arc(cx - 120, 540, 390, -Math.PI * 0.32, Math.PI * 0.32);
+      ctx.stroke();
+    });
+
+    drawVolumetricRibbon(915, 26, 12, 0.55, Math.PI * 2, 'rgba(0, 210, 255, 0.20)', 'rgba(253, 224, 71, 0.08)', 48);
+    ctx.restore();
+  }
+
+  function drawSceneWaveguideRibbon() {
+    const horizonY = 770;
+    const vanishX = 960;
+    ctx.save();
+    const hGrad = ctx.createLinearGradient(0, horizonY - 60, 0, 1080);
+    hGrad.addColorStop(0, 'rgba(0, 210, 255, 0)');
+    hGrad.addColorStop(0.35, 'rgba(0, 210, 255, 0.12)');
+    hGrad.addColorStop(1, 'rgba(6, 18, 38, 0.55)');
+    ctx.fillStyle = hGrad;
+    ctx.fillRect(0, horizonY - 60, 1920, 370);
+
+    for (let i = -9; i <= 9; i++) {
+      const lineGrad = ctx.createLinearGradient(vanishX + i * 45, horizonY, vanishX + i * 210, 1080);
+      lineGrad.addColorStop(0, 'rgba(0, 210, 255, 0)');
+      lineGrad.addColorStop(0.4, 'rgba(0, 210, 255, 0.16)');
+      lineGrad.addColorStop(1, 'rgba(56, 189, 248, 0.24)');
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(vanishX + i * 45, horizonY);
+      ctx.lineTo(vanishX + i * 210, 1080);
+      ctx.stroke();
+    }
+
+    const offset = (t * 0.28) % 1;
+    for (let r = 0; r < 6; r++) {
+      const p = (r + offset) / 6;
+      const y = horizonY + Math.pow(p, 1.8) * 310;
+      const alpha = (Math.sin(p * Math.PI) * 0.22).toFixed(3);
+      ctx.strokeStyle = `rgba(103, 232, 249, ${alpha})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(120, y);
+      ctx.lineTo(1800, y);
+      ctx.stroke();
+    }
+
+    drawVolumetricRibbon(165, 16, 8, 0.45, Math.PI * 2, 'rgba(0, 210, 255, 0.15)', 'rgba(56, 189, 248, 0.04)', 32);
+    drawVolumetricRibbon(775, 22, 10, 0.6, Math.PI * 3, 'rgba(253, 224, 71, 0.14)', 'rgba(0, 210, 255, 0.10)', 40);
+    ctx.restore();
+  }
+
+  function drawSceneSpatialScanner() {
+    ctx.save();
+    const scanX = 960 + Math.sin(t * 0.38) * 680;
+    const curtain = ctx.createLinearGradient(scanX - 260, 0, scanX + 260, 0);
+    curtain.addColorStop(0, 'rgba(0, 210, 255, 0)');
+    curtain.addColorStop(0.5, 'rgba(0, 210, 255, 0.085)');
+    curtain.addColorStop(1, 'rgba(0, 210, 255, 0)');
+    ctx.fillStyle = curtain;
+    ctx.fillRect(scanX - 260, 120, 520, 880);
+
+    [
+      { cx: -220, cy: 540, r1: 340, r2: 380, a1: -0.42, a2: 0.42 },
+      { cx: 2140, cy: 540, r1: 340, r2: 380, a1: Math.PI - 0.42, a2: Math.PI + 0.42 }
+    ].forEach(arc => {
+      ctx.strokeStyle = 'rgba(0, 210, 255, 0.22)';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(arc.cx, arc.cy, arc.r1, arc.a1, arc.a2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.14)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(arc.cx, arc.cy, arc.r2, arc.a1 * 0.8, arc.a2 * 0.8);
+      ctx.stroke();
+    });
+
+    drawVolumetricRibbon(930, 18, 8, 0.4, Math.PI * 2, 'rgba(0, 210, 255, 0.16)', 'rgba(0, 210, 255, 0.03)', 36);
+    ctx.restore();
+  }
+
+  function drawScenePhotonConduit() {
+    ctx.save();
+    drawVolumetricRibbon(880, 32, 14, 0.65, Math.PI * 2.2, 'rgba(0, 210, 255, 0.24)', 'rgba(56, 189, 248, 0.06)', 52);
+    drawVolumetricRibbon(905, 24, 12, -0.5, Math.PI * 1.8, 'rgba(253, 224, 71, 0.18)', 'rgba(0, 210, 255, 0.05)', 38);
+    drawVolumetricRibbon(170, 18, 8, 0.45, Math.PI * 2.0, 'rgba(125, 211, 252, 0.15)', 'rgba(0, 210, 255, 0.03)', 30);
+
+    const pulseX = 240 + ((t * 0.22) % 1) * 1440;
+    const pulseGlow = ctx.createRadialGradient(pulseX, 620, 10, pulseX, 620, 280);
+    pulseGlow.addColorStop(0, 'rgba(0, 210, 255, 0.12)');
+    pulseGlow.addColorStop(0.5, 'rgba(253, 224, 71, 0.04)');
+    pulseGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = pulseGlow;
+    ctx.fillRect(pulseX - 280, 340, 560, 560);
+    ctx.restore();
+  }
+
+  function drawSceneNeuralWave() {
+    ctx.save();
+    drawVolumetricRibbon(900, 36, 16, 0.75, Math.PI * 2.5, 'rgba(0, 210, 255, 0.25)', 'rgba(56, 189, 248, 0.05)', 46);
+    drawVolumetricRibbon(912, 28, 18, -0.62, Math.PI * 3.0, 'rgba(167, 139, 250, 0.18)', 'rgba(0, 210, 255, 0.04)', 38);
+    drawVolumetricRibbon(892, 20, 10, 0.90, Math.PI * 2.0, 'rgba(253, 224, 71, 0.15)', 'rgba(0, 210, 255, 0.03)', 28);
+
+    [
+      { x: 1800, y: 210, r: 120 },
+      { x: 120, y: 870, r: 120 }
+    ].forEach((c, idx) => {
+      const breathe = 1 + Math.sin(t * 0.8 + idx) * 0.05;
+      ctx.strokeStyle = 'rgba(0, 210, 255, 0.16)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r * breathe, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r * 0.68 / breathe, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function drawSceneDualSpectrum() {
+    ctx.save();
+    const divGlow = ctx.createLinearGradient(960, 160, 960, 940);
+    divGlow.addColorStop(0, 'rgba(0, 210, 255, 0)');
+    divGlow.addColorStop(0.5, 'rgba(0, 210, 255, 0.32)');
+    divGlow.addColorStop(1, 'rgba(0, 210, 255, 0)');
+    ctx.strokeStyle = divGlow;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(960, 160);
+    ctx.lineTo(960, 940);
+    ctx.stroke();
+
+    for (let r = 0; r < 4; r++) {
+      const p = (t * 0.25 + r / 4) % 1;
+      const alpha = Math.sin(p * Math.PI) * 0.20;
+      ctx.strokeStyle = `rgba(0, 210, 255, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(-80, 560, 180 + p * 420, -Math.PI * 0.28, Math.PI * 0.28);
+      ctx.stroke();
+    }
+
+    const rightFan = ctx.createRadialGradient(2040, 560, 60, 2040, 560, 760);
+    rightFan.addColorStop(0, 'rgba(253, 224, 71, 0.16)');
+    rightFan.addColorStop(0.5, 'rgba(0, 210, 255, 0.06)');
+    rightFan.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = rightFan;
+    ctx.fillRect(1160, 140, 760, 840);
+
+    drawVolumetricRibbon(925, 20, 8, 0.5, Math.PI * 2, 'rgba(0, 210, 255, 0.16)', 'rgba(253, 224, 71, 0.08)', 36);
+    ctx.restore();
+  }
+
+  function drawSceneSicCaustics() {
+    ctx.save();
+    const cx = 150, cy = 220;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(t * 0.15);
+    for (let layer = 1; layer <= 2; layer++) {
+      const rad = layer * 95;
+      ctx.strokeStyle = layer === 2 ? 'rgba(253, 224, 71, 0.18)' : 'rgba(0, 210, 255, 0.20)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let v = 0; v < 6; v++) {
+        const a = (v * Math.PI) / 3;
+        const vx = Math.cos(a) * rad;
+        const vy = Math.sin(a) * rad;
+        if (v === 0) ctx.moveTo(vx, vy);
+        else ctx.lineTo(vx, vy);
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    const rayShift = Math.sin(t * 0.3) * 60;
+    const beamGrad = ctx.createLinearGradient(150, 220, 1650, 920 + rayShift);
+    beamGrad.addColorStop(0, 'rgba(0, 210, 255, 0.14)');
+    beamGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.05)');
+    beamGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+    ctx.fillStyle = beamGrad;
+    ctx.beginPath();
+    ctx.moveTo(150, 180);
+    ctx.lineTo(1780, 820 + rayShift);
+    ctx.lineTo(1620, 980 + rayShift);
+    ctx.lineTo(110, 260);
+    ctx.closePath();
+    ctx.fill();
+
+    drawVolumetricRibbon(920, 24, 10, 0.45, Math.PI * 2, 'rgba(253, 224, 71, 0.15)', 'rgba(0, 210, 255, 0.08)', 42);
+    ctx.restore();
+  }
+
+  function drawScenePrivacyShield() {
+    ctx.save();
+    const camX = 960, camY = 125;
+    const coneGrad = ctx.createRadialGradient(camX, camY, 10, camX, camY + 320, 680);
+    coneGrad.addColorStop(0, 'rgba(244, 63, 94, 0.18)');
+    coneGrad.addColorStop(0.45, 'rgba(168, 85, 247, 0.07)');
+    coneGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = coneGrad;
+    ctx.fillRect(160, 100, 1600, 880);
+
+    const breathe = 0.5 + 0.5 * Math.sin(t * 1.1);
+    ctx.strokeStyle = `rgba(0, 210, 255, ${(0.12 + breathe * 0.12).toFixed(3)})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(960, 935, 420 + breathe * 40, 34, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    drawVolumetricRibbon(925, 20, 10, 0.5, Math.PI * 2, 'rgba(244, 63, 94, 0.16)', 'rgba(0, 210, 255, 0.12)', 38);
+    ctx.restore();
+  }
+
+  function drawSceneById(id) {
+    switch (id) {
+      case 0: drawSceneBionicAurora(); break;
+      case 1: drawSceneWaveguideRibbon(); break;
+      case 2: drawSceneSpatialScanner(); break;
+      case 3: drawScenePhotonConduit(); break;
+      case 4: drawSceneNeuralWave(); break;
+      case 5: drawSceneDualSpectrum(); break;
+      case 6: drawSceneSicCaustics(); break;
+      case 7: drawScenePrivacyShield(); break;
+    }
+  }
+
+  function renderFrame() {
+    t += 0.016;
+    ctx.clearRect(0, 0, 1920, 1080);
+
+    const slideIdx = typeof cur === 'number' ? cur : 0;
+    const targetScene = SLIDE_SCENE[slideIdx] ?? 0;
+
+    if (slideIdx !== lastSlideIdx) {
+      if (lastSlideIdx !== -1 && targetScene !== activeScene) {
+        prevScene = activeScene;
+        activeScene = targetScene;
+        transitionProg = 0;
+      } else {
+        activeScene = targetScene;
+        prevScene = targetScene;
+        transitionProg = 1;
+      }
+      lastSlideIdx = slideIdx;
+
+      const meta = SCENE_META[activeScene] || SCENE_META[0];
+      hudTL.textContent = meta.name;
+      hudTR.textContent = meta.mode;
+      hudBL.textContent = `SLIDE ${String(slideIdx + 1).padStart(2, '0')} / ${S.length} · VOLUMETRIC MOTION ENGINE`;
+    }
+
+    drawPeripheralFrame();
+
+    if (transitionProg < 1) {
+      transitionProg = Math.min(1, transitionProg + 0.045);
+      ctx.save();
+      ctx.globalAlpha = 1 - transitionProg;
+      drawSceneById(prevScene);
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = transitionProg;
+      drawSceneById(activeScene);
+      ctx.restore();
+    } else {
+      drawSceneById(activeScene);
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  requestAnimationFrame(renderFrame);
+})();
+
+/* ===================== 숫자 오도미터 카운트업 엔진 ===================== */
+function animateNumbers() {
+  const slideEl = document.getElementById('slide');
+  if (!slideEl) return;
+  const statVals = slideEl.querySelectorAll('.stat .v');
+  statVals.forEach(vEl => {
+    const smallEl = vEl.querySelector('small');
+    const unitHTML = smallEl ? smallEl.outerHTML : '';
+    const rawText = vEl.childNodes[0] ? vEl.childNodes[0].textContent.trim() : '';
+    if (!/^[0-9,]+$/.test(rawText)) return;
+    const target = parseInt(rawText.replace(/,/g, ''), 10);
+    if (isNaN(target)) return;
+    const hasComma = rawText.includes(',');
+    const dur = 1100;
+    const t0 = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 4);
+      const val = Math.round(target * ease);
+      const formatted = hasComma ? val.toLocaleString('en-US') : String(val);
+      vEl.innerHTML = `${formatted}${unitHTML}`;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+</script>
+</body>
+</html>
