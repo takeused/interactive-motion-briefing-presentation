@@ -1433,7 +1433,7 @@ function go(i,push=true){
   $('#progress').style.width=((cur+1)/slides.length*100)+'%';
   $('#prev').disabled=cur===0;$('#next').disabled=cur===slides.length-1;
   const ch=+s.dataset.chapter;$$('.chapters button').forEach((b,k)=>b.setAttribute('aria-current',k===ch));
-  if(renderers[cur])requestAnimationFrame(()=>renderers[cur]());
+  if(renderers[cur])requestAnimationFrame(()=>renderers[cur]?.());
   if(!document.body.classList.contains('editing'))countUp(s);
   if(push)history.replaceState(null,'','#'+(cur+1));
 }

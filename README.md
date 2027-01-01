@@ -48,3 +48,4 @@
 - 경로: [`skill/policy-briefing-presentation/`](./skill/policy-briefing-presentation/) — **정책 브리핑형 스킬**
   - [`SKILL.md`](./skill/policy-briefing-presentation/SKILL.md): 내용 유형 → 레이아웃 매핑표, 15쪽 장 구조, 정책 팔레트, 인터랙션·데이터 원칙, 체크리스트
   - [`template.html`](./skill/policy-briefing-presentation/template.html): 국가 R&D × AI 정책 브리핑 완성본 템플릿
+  - [`template-infographic.html`](./skill/policy-briefing-presentation/template-infographic.html): 연구직 공무원 × AI 정책 브리핑 완성본, 인포그래픽 예시 모음
