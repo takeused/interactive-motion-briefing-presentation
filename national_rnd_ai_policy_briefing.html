@@ -84,7 +84,7 @@ b,strong{font-weight:800}
 .chip{align-self:flex-start;justify-self:start;width:max-content;display:inline-block;font-size:17px;font-weight:800;border-radius:5px;padding:5px 12px;margin-bottom:6px}
 .chip.asis{background:var(--amber-tint);color:var(--amber)}
 .chip.tobe{background:var(--teal-tint);color:var(--teal)}
-.chip.goal{background:var(--tint);color:var(--blue)}
+.chip.info{background:var(--tint);color:var(--blue)}
 
 /* 진입 애니메이션 */
 .slide .rise{opacity:0;transform:translateY(16px)}
@@ -146,7 +146,9 @@ svg text{font-family:NanumSquare,sans-serif}
 .keymsg .label{color:#8fb3e6;white-space:nowrap}
 .keymsg mark{background:none;color:#6ee0d6}
 .sum-col{padding:34px 32px 30px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
-.sum-col:last-child{border-right:0;background:var(--tint)}
+.sum-col{transition:background-color .2s}
+.sum-col:last-child{border-right:0}
+@media (hover:hover){.sum-col:hover,.sum-col.arrow-col:hover:after{background:var(--tint)}}
 .sum-col .step{font-size:15px;font-weight:800;color:var(--blue);letter-spacing:1px}
 .sum-col h3{font-size:31px;font-weight:800;color:var(--navy);line-height:1.35;letter-spacing:-.6px}
 .sum-col li{font-size:20px;line-height:1.55;color:#3d4556;padding-left:18px;position:relative;margin-bottom:12px}
@@ -405,6 +407,11 @@ body.editing .toast{display:block}
   .slide .rise,.grow,.growx{opacity:1!important;transform:none!important;animation:none!important}
   .draw{stroke-dashoffset:0!important;animation:none!important}
   [data-panel]{display:none}[data-panel].on{display:block}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .slide *{animation:none!important;transition:none!important}
+  .slide:not(.cover){padding-bottom:70px}
+  .slide.cover{padding:0}
+  .slide:not(.cover):after{content:attr(data-source);position:absolute;left:96px;right:96px;bottom:24px;font-size:15px;color:#667085}
 }
 </style>
 </head>
@@ -469,7 +476,7 @@ body.editing .toast{display:block}
       <span class="step">02 문제</span>
       <h3 data-edit>기획은 느리고, 검증은 키워드 수준</h3>
       <ul data-edit><li>신규 사업 기획에 평균 180일</li><li>키워드 기반 유사·중복 검증 정확도 58.5%</li><li>선진국 로드맵을 뒤따르는 추격형 기획</li></ul>
-      <div class="big"><strong class="num" style="color:var(--amber)">180일</strong><span>기존 평균 기획 소요일</span></div>
+      <div class="big"><strong class="num">180일</strong><span>기존 평균 기획 소요일</span></div>
     </div>
     <div class="sum-col arrow-col rise">
       <span class="step">03 전략</span>
@@ -481,7 +488,7 @@ body.editing .toast{display:block}
       <span class="step">04 기대효과</span>
       <h3 data-edit>빠르고 공정한 선도형 R&D</h3>
       <ul data-edit><li>기획 기간 −78.9% (180→38일)</li><li>유사·중복 검증 정확도 94.2%</li><li>후보물질·소재 탐색 속도 12배</li></ul>
-      <div class="big"><strong class="num" style="color:var(--teal)">65%</strong><span>IRIS AI 기획·평가 적용률 목표</span></div>
+      <div class="big"><strong class="num">65%</strong><span>IRIS AI 기획·평가 적용률 목표</span></div>
     </div>
   </div>
   <div class="keymsg rise"><span class="label">KEY MESSAGE</span><span data-edit>AI는 <mark>근거를 제시</mark>하고, 사람은 <mark>결정하고 책임</mark>진다 — 전주기 지능화로 선도형 국가 R&D 체계를 만든다</span></div>
@@ -712,10 +719,10 @@ body.editing .toast{display:block}
       <button class="stair" data-tab="2" role="tab"><span class="lv">LEVEL 3</span><h3>Agentic Architect</h3><p>자율 가설 생성<br>자율실험실 실시간 연동</p><span class="when">차세대 목표 단계</span></button>
     </div>
     <div class="lv-detail rise">
-      <div class="card" data-panel="0"><span class="chip goal">Lv.1 · 즉시 도입 · RAG 기반</span><h3 data-edit>수백만 건의 논문·특허·과제 즉시 요약과 중복성 검증</h3><p data-edit>국내외 R&D 데이터베이스를 시맨틱 검색(RAG)으로 연결해 선행기술 조사 시간을 90% 줄이고, 기존 과제와의 유사·중복 여부를 10분 안에 판별합니다.</p><p class="note" data-edit>미공개 국가전략기술 기획서는 폐쇄망 온프레미스 LLM 환경에서 처리해야 합니다.</p></div>
-      <div class="card" data-panel="1"><span class="chip goal">Lv.2 · 핵심 확산 · 지식그래프 & 시뮬레이션</span><h3 data-edit>공백기술 발굴과 RFP·예타 다중 시나리오 설계</h3><p data-edit>글로벌 기술 지식그래프에서 미개척 융합 영역을 도출하고, 기술성·경제성·정책 부합성을 사전 시뮬레이션해 기획 기간을 78% 단축합니다.</p>
+      <div class="card" data-panel="0"><span class="chip info">Lv.1 · 즉시 도입 · RAG 기반</span><h3 data-edit>수백만 건의 논문·특허·과제 즉시 요약과 중복성 검증</h3><p data-edit>국내외 R&D 데이터베이스를 시맨틱 검색(RAG)으로 연결해 선행기술 조사 시간을 90% 줄이고, 기존 과제와의 유사·중복 여부를 10분 안에 판별합니다.</p><p class="note" data-edit>미공개 국가전략기술 기획서는 폐쇄망 온프레미스 LLM 환경에서 처리해야 합니다.</p></div>
+      <div class="card" data-panel="1"><span class="chip info">Lv.2 · 핵심 확산 · 지식그래프 & 시뮬레이션</span><h3 data-edit>공백기술 발굴과 RFP·예타 다중 시나리오 설계</h3><p data-edit>글로벌 기술 지식그래프에서 미개척 융합 영역을 도출하고, 기술성·경제성·정책 부합성을 사전 시뮬레이션해 기획 기간을 78% 단축합니다.</p>
         <div class="range"><span class="label">평균 기획 소요일</span><div class="track" style="margin-top:8px"><div class="fill growx" style="width:21.1%">38일</div></div><div class="scale"><span>0</span><span>45</span><span>90</span><span>135</span><span>180일 (기존)</span></div></div></div>
-      <div class="card" data-panel="2"><span class="chip goal">Lv.3 · 차세대 목표 · 자율 가설 & SDL</span><h3 data-edit>AI 에이전트와 자율실험실(SDL)의 실시간 결합</h3><p data-edit>AI 에이전트가 과학적 가설과 실험 계획을 스스로 수립하고, 자율실험실의 실증 결과를 실시간 반영해 과제를 동적으로 진화시킵니다.</p><p class="note" data-edit>차세대 AI for Science 파운데이션 모델과 국가 연구데이터 표준 파이프라인 구축이 전제 조건입니다.</p></div>
+      <div class="card" data-panel="2"><span class="chip info">Lv.3 · 차세대 목표 · 자율 가설 & SDL</span><h3 data-edit>AI 에이전트와 자율실험실(SDL)의 실시간 결합</h3><p data-edit>AI 에이전트가 과학적 가설과 실험 계획을 스스로 수립하고, 자율실험실의 실증 결과를 실시간 반영해 과제를 동적으로 진화시킵니다.</p><p class="note" data-edit>차세대 AI for Science 파운데이션 모델과 국가 연구데이터 표준 파이프라인 구축이 전제 조건입니다.</p></div>
     </div>
   </div>
 </section>
@@ -756,7 +763,7 @@ body.editing .toast{display:block}
     </div>
     <div class="insight rise">
       <div class="card"><span class="chip tobe">전략 전환</span><h3 data-edit style="margin-top:12px">추격형(Fast-Follower) → 선도형(First-Mover)</h3><p data-edit>선진국 로드맵을 뒤따르던 기획에서 벗어나, AI가 아직 논문으로 출판되지 않은 구조적 공백 영역을 먼저 찾아 선점 투자를 가능하게 합니다.</p></div>
-      <div class="card"><span class="chip goal">운영 원칙</span><h3 data-edit style="margin-top:12px">실패 용인 + 데이터 자산화</h3><p data-edit>도전적 R&D의 실패 실험도 AI 학습용 실패 데이터(Negative Data)로 국가 DB에 축적하면 다음 과제의 성공률을 높이는 자산이 됩니다.</p></div>
+      <div class="card"><span class="chip info">운영 원칙</span><h3 data-edit style="margin-top:12px">실패 용인 + 데이터 자산화</h3><p data-edit>도전적 R&D의 실패 실험도 AI 학습용 실패 데이터(Negative Data)로 국가 DB에 축적하면 다음 과제의 성공률을 높이는 자산이 됩니다.</p></div>
     </div>
   </div>
 </section>
@@ -907,7 +914,7 @@ function svgFor(host){const r=host.getBoundingClientRect();const scale=stage.get
 /* 세로 막대 (그룹) */
 function columns(host,{labels,series,max,fmt=v=>v,tick=v=>Math.round(v),sel=-1,unit=''}){
   const [s,w,h]=svgFor(host);const pl=56,pr=10,pt=34,pb=48,cw=w-pl-pr,ch=h-pt-pb;
-  for(let i=0;i<=4;i++){const y=pt+ch-ch*i/4;el('line',{x1:pl,x2:w-pr,y1:y,y2:y,stroke:C.line},s);txt(s,pl-10,y+5,tick(max*i/4),{'text-anchor':'end','font-size':14,fill:C.muted})}
+  for(let i=0;i<=4;i++){const y=pt+ch-ch*i/4;el('line',{x1:pl,x2:w-pr,y1:y,y2:y,stroke:C.line},s);txt(s,pl-10,y+5,tick(max*i/4),{'text-anchor':'end','font-size':17,fill:C.muted})}
   const gw=cw/labels.length,bw=Math.min(70,gw*0.7/series.length);
   labels.forEach((lb,i)=>{const gx=pl+gw*i+gw/2-bw*series.length/2;
     series.forEach((se,j)=>{const v=se.values[i],bh=ch*v/max,x=gx+j*bw+2,y=pt+ch-bh,dim=sel>=0&&i!==sel;
@@ -918,7 +925,7 @@ function columns(host,{labels,series,max,fmt=v=>v,tick=v=>Math.round(v),sel=-1,u
 /* 꺾은선 */
 function line(host,{labels,values,max,color,unit='',hi=-1}){
   const [s,w,h]=svgFor(host);const pl=50,pr=30,pt=30,pb=48,cw=w-pl-pr,ch=h-pt-pb;
-  for(let i=0;i<=4;i++){const y=pt+ch-ch*i/4;el('line',{x1:pl,x2:w-pr,y1:y,y2:y,stroke:C.line},s);txt(s,pl-10,y+5,Math.round(max*i/4),{'text-anchor':'end','font-size':14,fill:C.muted})}
+  for(let i=0;i<=4;i++){const y=pt+ch-ch*i/4;el('line',{x1:pl,x2:w-pr,y1:y,y2:y,stroke:C.line},s);txt(s,pl-10,y+5,Math.round(max*i/4),{'text-anchor':'end','font-size':17,fill:C.muted})}
   const pts=values.map((v,i)=>[pl+cw*(i+.5)/values.length,pt+ch-ch*v/max]);
   const d=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
   el('path',{d:d+` L${pts.at(-1)[0]} ${pt+ch} L${pts[0][0]} ${pt+ch}Z`,fill:color,opacity:.08},s);
@@ -926,7 +933,7 @@ function line(host,{labels,values,max,color,unit='',hi=-1}){
   path.style.setProperty('--len',Math.ceil(path.getTotalLength?.()||2000));
   pts.forEach((p,i)=>{const on=i===hi;el('circle',{cx:p[0],cy:p[1],r:on?9:6,fill:on?color:'#fff',stroke:color,'stroke-width':3},s);
     txt(s,p[0],p[1]-18,values[i]+unit,{'text-anchor':'middle','font-size':on?22:16,'font-weight':800,fill:on?color:C.ink});
-    txt(s,p[0],h-16,labels[i],{'text-anchor':'middle','font-size':15,fill:C.muted})});
+    txt(s,p[0],h-16,labels[i],{'text-anchor':'middle','font-size':18,fill:C.muted})});
 }
 /* 가로 막대 */
 function hbars(host,{labels,values,max,colors,unit=''}){
@@ -942,7 +949,7 @@ function waterfall(host,steps){
   const [s,w,h]=svgFor(host);const pl=20,pr=20,pt=40,pb=56,cw=w-pl-pr,ch=h-pt-pb,lo=24,hi=30.5;
   const Y=v=>pt+ch-ch*(v-lo)/(hi-lo);const gw=cw/steps.length,bw=gw*.56;let run=0;
   el('line',{x1:pl,x2:w-pr,y1:pt+ch,y2:pt+ch,stroke:C.line},s);
-  txt(s,pl,pt+ch+44,'※ 세로축 24조 원부터 표시',{'font-size':13,fill:C.muted});
+  txt(s,pl,pt+ch+44,'※ 세로축 24조 원부터 표시',{'font-size':16,fill:C.muted});
   steps.forEach((st,i)=>{const x=pl+gw*i+(gw-bw)/2;let y0,y1,col,lab;
     if(st.type==='total'){y0=lo;y1=st.v;run=st.v;col=i?C.navy:C.pale;lab=st.v.toFixed(1)}
     else{const nv=run+st.v;y0=Math.min(run,nv);y1=Math.max(run,nv);col=st.v<0?C.red:C.teal;lab=(st.v>0?'+':'−')+Math.abs(st.v).toFixed(1);run=nv}
@@ -998,7 +1005,7 @@ $$('[data-tabgroup]').forEach(g=>{
 /* ── 카운트업 ── */
 function countUp(scope){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   $$('[data-count]',scope).forEach(n=>{const to=+n.dataset.count,dec=+(n.dataset.dec||0),t0=performance.now();
-    const f=t=>{const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);n.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+    const f=t=>{if(printing)return;const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);n.textContent=(to*e).toFixed(dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
 /* ── 내비게이션 ── */
 const slides=$$('.slide');let cur=0;
@@ -1013,7 +1020,7 @@ function go(i,push=true){
   $('#progress').style.width=((cur+1)/slides.length*100)+'%';
   $('#prev').disabled=cur===0;$('#next').disabled=cur===slides.length-1;
   const ch=+s.dataset.chapter;$$('.chapters button').forEach((b,k)=>b.setAttribute('aria-current',k===ch));
-  if(renderers[cur])requestAnimationFrame(()=>renderers[cur]());
+  if(renderers[cur])requestAnimationFrame(()=>renderers[cur]?.());
   if(!document.body.classList.contains('editing'))countUp(s);
   if(push)history.replaceState(null,'','#'+(cur+1));
 }
@@ -1026,18 +1033,24 @@ addEventListener('keydown',e=>{if(document.body.classList.contains('editing'))re
 addEventListener('resize',()=>renderers[cur]&&renderers[cur]());
 
 /* ── 도구: 편집 · 저장 · 인쇄 · 전체화면 ── */
+/* 새 덱마다 이름을 바꾸고, data-edit 요소의 수·순서가 바뀌면 -v2처럼 올린다 */
 const KEY='rnd-policy-briefing-edits';const edits=$$('[data-edit]');
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');edits.forEach((n,i)=>{if(saved[i]!=null)n.innerHTML=saved[i]})}catch(e){}
 function persist(){try{const o={};edits.forEach((n,i)=>o[i]=n.innerHTML);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 $('#editBtn').onclick=()=>{const on=!document.body.classList.contains('editing');document.body.classList.toggle('editing',on);$('#editBtn').setAttribute('aria-pressed',on);
   edits.forEach(n=>{n.contentEditable=on?'true':'false'});if(!on)persist()};
 edits.forEach(n=>n.addEventListener('input',persist));
-$('#saveBtn').onclick=()=>{const clone=document.documentElement.cloneNode(true);
+$('#saveBtn').onclick=()=>{settle();printing=false;const clone=document.documentElement.cloneNode(true);
   clone.querySelector('body').classList.remove('editing');clone.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable'));
   clone.querySelectorAll('.slide').forEach(n=>n.classList.remove('active'));clone.querySelector('#stage').removeAttribute('style');
   const blob=new Blob(['<!doctype html>\n'+clone.outerHTML],{type:'text/html'});const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download='national_rnd_ai_policy_briefing_edited.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('#printBtn').onclick=()=>{slides.forEach((s,i)=>renderers[i]&&renderers[i]());print()};
+let printing=false; /* 숫자가 올라가는 도중에 인쇄·저장되어 틀린 값이 남는 것을 막는다 */
+const settle=()=>{printing=true;$$('[data-count]').forEach(n=>n.textContent=(+n.dataset.count).toFixed(+(n.dataset.dec||0)))};
+const renderAll=()=>slides.forEach((s,i)=>renderers[i]&&renderers[i]());
+addEventListener('beforeprint',()=>{settle();renderAll()});
+addEventListener('afterprint',()=>printing=false);
+$('#printBtn').onclick=()=>print();
 $('#fsBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 
 stage.classList.add('init');
