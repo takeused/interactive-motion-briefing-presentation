@@ -16,6 +16,7 @@
   --navy:#0e2747;      /* 구조·제목·체계도 */
   --blue:#1d5fbf;      /* 주 데이터·현재 선택 */
   --teal:#0a8f88;      /* To-Be·AI 적용 후 */
+  --before:#3b567c;    /* 당초(기존) 시간·값 막대 */
   --amber:#c9741c;     /* As-Is·문제·주의 */
   --red:#c2413b;       /* 감액·리스크 */
   --ink:#1d2433;
@@ -146,7 +147,9 @@ svg text{font-family:NanumSquare,sans-serif}
 .keymsg .label{color:#8fb3e6;white-space:nowrap}
 .keymsg mark{background:none;color:#6ee0d6}
 .sum-col{padding:34px 32px 30px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
-.sum-col:last-child{border-right:0;background:var(--tint)}
+.sum-col{transition:background-color .2s}
+.sum-col:last-child{border-right:0}
+@media (hover:hover){.sum-col:hover,.sum-col.arrow-col:hover:after{background:var(--tint)}}
 .sum-col .step{font-size:15px;font-weight:800;color:var(--blue);letter-spacing:1px}
 .sum-col h3{font-size:31px;font-weight:800;color:var(--navy);line-height:1.35;letter-spacing:-.6px}
 .sum-col li{font-size:20px;line-height:1.55;color:#3d4556;padding-left:18px;position:relative;margin-bottom:12px}
@@ -487,7 +490,7 @@ body.editing .toast{display:block}
 .kpi-big{position:relative;z-index:1}
 .kpi-big p{font-size:20px;margin-top:8px}
 .ba{margin-top:14px;display:flex;flex-direction:column;gap:6px}
-.ba i{display:flex;align-items:center;justify-content:flex-end;height:26px;border-radius:4px;background:#3b567c;font-style:normal;padding-right:10px;min-width:54px}
+.ba i{display:flex;align-items:center;justify-content:flex-end;height:26px;border-radius:4px;background:var(--before);font-style:normal;padding-right:10px;min-width:54px}
 .ba i.on{background:#35b8ad}
 .ba em{font-style:normal;font-size:17px;font-weight:800;color:#fff}.ba .on em{color:#06201e}
 /* 02 */
@@ -502,10 +505,12 @@ body.editing .toast{display:block}
 .comp4 div{background:var(--tint);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:19px;color:#3d4556;gap:4px}
 .comp4 .ic{font-size:44px;color:var(--blue)}.comp4 b{color:var(--navy);font-size:20px}
 .viz.ba3{grid-template-rows:repeat(3,1fr);place-items:stretch;gap:10px}
-.ba3 div{background:#fff;border-radius:10px;padding:0 22px;display:flex;flex-direction:column;justify-content:center}
+.ba3 div{background:var(--tint);border-radius:10px;padding:0 22px;display:flex;flex-direction:column;justify-content:center}
 .ba3 span{font-size:18px;color:var(--muted)}
-.ba3 b{font-size:38px;color:var(--teal);letter-spacing:-1px;line-height:1.15}
+.ba3 b{font-size:38px;color:var(--navy);letter-spacing:-1px;line-height:1.15}
 .ba3 s{text-decoration:none;font-size:24px;color:var(--muted);font-weight:700}.ba3 s:after{content:' →'}
+.comp4 div,.ba3 div{transition:background-color .2s}
+@media (hover:hover){.sum-col:hover .comp4 div,.sum-col:hover .ba3 div{background:#fff}}
 /* 03 */
 .field{grid-template-columns:1fr 1.15fr;grid-template-rows:1fr auto;gap:22px 28px}
 .use83{display:flex;flex-direction:column;gap:12px;padding:22px 28px}
@@ -540,7 +545,7 @@ body.editing .toast{display:block}
 .mbar{padding-left:10px}
 .mbar small{font-size:17px;color:var(--muted);display:block;margin-bottom:6px}
 .mbar div{display:flex;align-items:center;gap:10px;margin-bottom:5px;padding-right:96px;position:relative}
-.mbar i{height:20px;background:#dba76d;border-radius:3px;display:block;flex:none}
+.mbar i{height:20px;background:var(--before);border-radius:3px;display:block;flex:none}
 .mbar b{font-size:20px;color:var(--muted);white-space:nowrap}
 .mbar .on i{height:28px;background:var(--teal)}.mbar .on b{font-size:32px;color:var(--teal);letter-spacing:-1px;line-height:1}
 /* 06 */
@@ -633,7 +638,7 @@ body.editing .toast{display:block}
 .fx-list button[aria-selected=true]{border-color:var(--blue);background:var(--tint)}
 .fx-list .ic{font-size:44px;color:var(--blue)}
 .nm{font-size:23px;font-weight:800;color:var(--navy);line-height:1.3}.nm small{display:block;font-size:17px;font-weight:400;color:var(--muted)}
-.bars{display:flex;flex-direction:column;gap:6px}.bars i{height:18px;border-radius:3px;background:#dba76d;display:block}.bars i.on{height:24px;background:var(--teal)}
+.bars{display:flex;flex-direction:column;gap:6px}.bars i{height:18px;border-radius:3px;background:var(--before);display:block}.bars i.on{height:24px;background:var(--teal)}
 .fx-list .v{text-align:right;font-size:22px;color:var(--muted);font-weight:700;white-space:nowrap}.fx-list .v b{font-size:34px;color:var(--teal);letter-spacing:-1px}
 .fx-head{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:end;margin-bottom:10px}
 .fx-head strong{display:block;font-size:72px;letter-spacing:-3px;color:var(--teal);line-height:1.1}
@@ -700,6 +705,7 @@ body.editing .toast{display:block}
 .sh .tag em{font-size:16px}.basis{font-size:16px!important}
 .slide p,.slide li,.rgrid>div{text-wrap:pretty}
 .slide h3{font-weight:800;line-height:1.35}
+.summary{grid-template-rows:minmax(0,1fr)}
 .sum-col .viz{grid-template-rows:minmax(0,1fr)}
 .sum-col .viz.comp4{grid-template-rows:1fr 1fr}.sum-col .viz.ba3{grid-template-rows:repeat(3,1fr)}
 .sum-col .viz>svg{min-height:0}
@@ -1269,7 +1275,7 @@ body.editing .toast{display:block}
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const NS='http://www.w3.org/2000/svg';
-const C={navy:'#0e2747',blue:'#1d5fbf',teal:'#0a8f88',amber:'#c9741c',red:'#c2413b',pale:'#c6d3e6',line:'#dde2ea',muted:'#667085',ink:'#1d2433'};
+const C={navy:'#0e2747',blue:'#1d5fbf',teal:'#0a8f88',before:'#3b567c',amber:'#c9741c',red:'#c2413b',pale:'#c6d3e6',line:'#dde2ea',muted:'#667085',ink:'#1d2433'};
 
 /* ── 스테이지 비율 맞춤 ── */
 const stage=$('#stage');
@@ -1359,16 +1365,16 @@ function clockPair(host,a,b,la,lb){const s=el('svg',{viewBox:'0 0 480 230'});hos
   const clk=(cx,r,hrs,c,lab)=>{el('circle',{cx,cy:100,r,fill:'#fff',stroke:'#c9d3e2','stroke-width':3},s);const t=hrs/12*2*Math.PI;el('path',{d:`M${cx} 100V${100-r+6}A${r-6} ${r-6} 0 0 1 ${cx+(r-6)*Math.sin(t)} ${100-(r-6)*Math.cos(t)}Z`,fill:c},s);
     for(let i=0;i<12;i++){const q=i*Math.PI/6;el('line',{x1:cx+(r-3)*Math.sin(q),y1:100-(r-3)*Math.cos(q),x2:cx+(r-12)*Math.sin(q),y2:100-(r-12)*Math.cos(q),stroke:'#8796ad','stroke-width':2},s)}
     txt(s,cx,218,lab,{'text-anchor':'middle','font-size':34,'font-weight':800,fill:c===C.teal?C.teal:C.muted})};
-  clk(120,82,a,'#dba76d',la);clk(360,82,b,C.teal,lb);txt(s,240,112,'→',{'text-anchor':'middle','font-size':40,'font-weight':800,fill:C.teal})}
+  clk(120,82,a,C.before,la);clk(360,82,b,C.teal,lb);txt(s,240,112,'→',{'text-anchor':'middle','font-size':40,'font-weight':800,fill:C.teal})}
 function cutBar(host){const s=el('svg',{viewBox:'0 0 480 230'});host.replaceChildren(s);
   txt(s,0,24,'물질 1종 평가 시간',{'font-size':19,fill:C.muted});
-  el('rect',{x:0,y:44,width:480,height:42,rx:4,fill:'#dba76d'},s);txt(s,14,72,'기존 100',{'font-size':21,'font-weight':800,fill:'#4d2c0a'});
+  el('rect',{x:0,y:44,width:480,height:42,rx:4,fill:C.before},s);txt(s,14,72,'기존 100',{'font-size':21,'font-weight':800,fill:'#fff'});
   el('rect',{x:0,y:98,width:144,height:42,rx:4,fill:C.teal},s);txt(s,14,126,'30 이하',{'font-size':21,'font-weight':800,fill:'#fff'});
   el('rect',{x:147,y:99.5,width:331,height:39,rx:4,fill:'none',stroke:C.teal,'stroke-dasharray':'6 5','stroke-width':2},s);txt(s,312,126,'70% 이상 단축 목표',{'text-anchor':'middle','font-size':21,'font-weight':800,fill:C.teal});
   txt(s,0,218,'70% 이상 단축',{'font-size':38,'font-weight':800,fill:C.teal})}
 function dayGrid(host){const s=el('svg',{viewBox:'0 0 480 230'});host.replaceChildren(s);
   txt(s,0,24,'하루에서 일주일 이상',{'font-size':19,fill:C.muted});
-  for(let i=0;i<7;i++){el('rect',{x:i*46,y:44,width:40,height:96,rx:4,fill:i?'#f3dcc0':'#dba76d'},s);txt(s,i*46+20,98,(i+1)+'일',{'text-anchor':'middle','font-size':17,'font-weight':700,fill:'#4d2c0a'})}
+  for(let i=0;i<7;i++){el('rect',{x:i*46,y:44,width:40,height:96,rx:4,fill:i?'#c3cfe0':C.before},s);txt(s,i*46+20,98,(i+1)+'일',{'text-anchor':'middle','font-size':17,'font-weight':700,fill:i?C.navy:'#fff'})}
   txt(s,344,104,'→',{'text-anchor':'middle','font-size':36,'font-weight':800,fill:C.teal});
   el('circle',{cx:424,cy:92,r:46,fill:'#fff',stroke:'#c9d3e2','stroke-width':3},s);el('path',{d:'M424 92V50A42 42 0 0 1 424 134Z',fill:C.teal},s);
   txt(s,0,218,'평균 30분 이내',{'font-size':38,'font-weight':800,fill:C.teal})}
@@ -1394,7 +1400,7 @@ const renderers={
   7:()=>sankey($('#chartSankey')),
   9:()=>{clockPair($('#case1'),4,1,'4시간','약 1시간');cutBar($('#case2'));dayGrid($('#case3'))},
   10:()=>{const m=fx[+($('[data-tabgroup=fx]').dataset.sel??0)];$('#fxTitle').textContent=m.t;$('#fxBig').textContent=m.big;$('#fxNote').textContent=m.n;
-    hbars($('#chartFx'),{labels:m.labels,values:m.values,max:Math.max(...m.values),unit:m.u,colors:[C.amber,'#c98a4a','#3f9d96',C.teal]})},
+    hbars($('#chartFx'),{labels:m.labels,values:m.values,max:Math.max(...m.values),unit:m.u,colors:[C.before,'#6f87a8','#3f9d96',C.teal]})},
   12:()=>line($('#chartCert'),{labels:['2024','2025','2026 목표','2027 목표','2028 목표'],values:[18,52,85,90,92],max:100,color:C.teal,unit:'%',hi:4})
 };
 
