@@ -16,6 +16,7 @@
   --navy:#0e2747;      /* 구조·제목·체계도 */
   --blue:#1d5fbf;      /* 주 데이터·현재 선택 */
   --teal:#0a8f88;      /* To-Be·AI 적용 후 */
+  --before:#3b567c;    /* 당초(기존) 시간·값 막대 */
   --amber:#c9741c;     /* As-Is·문제·주의 */
   --red:#c2413b;       /* 감액·리스크 */
   --ink:#1d2433;
@@ -899,7 +900,7 @@ body.editing .toast{display:block}
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const NS='http://www.w3.org/2000/svg';
-const C={navy:'#0e2747',blue:'#1d5fbf',teal:'#0a8f88',amber:'#c9741c',red:'#c2413b',pale:'#c6d3e6',line:'#dde2ea',muted:'#667085',ink:'#1d2433'};
+const C={navy:'#0e2747',blue:'#1d5fbf',teal:'#0a8f88',before:'#3b567c',amber:'#c9741c',red:'#c2413b',pale:'#c6d3e6',line:'#dde2ea',muted:'#667085',ink:'#1d2433'};
 
 /* ── 스테이지 비율 맞춤 ── */
 const stage=$('#stage');
@@ -980,7 +981,7 @@ const renderers={
   9:()=>{line($('#chartDays'),{labels:['전통 수작업','DB 검색 보조','AI 코파일럿(Lv.2)','에이전틱(Lv.3)'],values:[180,120,65,38],max:200,color:C.teal,unit:'일',hi:3});
     columns($('#chartAcc'),{labels:['단순 키워드','분류코드 매칭','초기 텍스트마이닝','GraphRAG + LLM'],series:[{values:[58.5,68.0,75.8,94.2],color:C.blue}],max:100,fmt:v=>(+v).toFixed(v%1?1:0),unit:'',sel:3})},
   10:()=>{const i=+($('[data-tabgroup=mult]').dataset.sel??0),m=mult[i];
-    hbars($('#chartMult'),{labels:m.labels,values:m.values,max:m.max,unit:m.unit,colors:i===2?[C.amber,'#d99a57','#5bb3ad',C.teal]:[C.pale,'#8fb0dc',C.blue,C.teal]})},
+    hbars($('#chartMult'),{labels:m.labels,values:m.values,max:m.max,unit:m.unit,colors:i===2?[C.before,'#6f87a8','#5bb3ad',C.teal]:[C.pale,'#8fb0dc',C.blue,C.teal]})},
   11:()=>waterfall($('#chartBridge'),[{type:'total',v:27.9,label:'2025 기저'},{v:-1.2,label:'유사·중복 정비'},{v:2.9,label:'전략 분야 증액'},{type:'total',v:29.6,label:'2026 예산'}]),
   12:()=>columns($('#chartSdl'),{labels:['2022','2023','2024','2025','2026'],series:[{values:[4,9,18,31,45],color:C.teal}],max:50,sel:4})
 };
