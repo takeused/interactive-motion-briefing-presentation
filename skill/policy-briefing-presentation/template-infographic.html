@@ -16,7 +16,7 @@
   --navy:#0e2747;      /* 구조·제목·체계도 */
   --blue:#1d5fbf;      /* 주 데이터·현재 선택 */
   --teal:#0a8f88;      /* To-Be·AI 적용 후 */
-  --before:#3b567c;    /* 당초(기존) 시간·값 막대 */
+  --before:#3b567c;    /* 당초(기존) 시간·값 막대, 행정·문서(반복 업무) */
   --amber:#c9741c;     /* As-Is·문제·주의 */
   --red:#c2413b;       /* 감액·리스크 */
   --ink:#1d2433;
@@ -540,7 +540,7 @@ body.editing .toast{display:block}
 /* 05 */
 .diag.v2 .diag-row{grid-template-columns:96px 220px 1fr 64px 1.1fr 330px}
 .diag.v2 .diag-row.head span:last-child{padding-left:10px}
-.dic{width:68px;height:68px;border-radius:50%;background:var(--amber-tint);color:var(--amber);display:grid;place-items:center;font-size:36px}
+.dic{width:68px;height:68px;border-radius:50%;background:var(--tint);color:var(--before);display:grid;place-items:center;font-size:36px}
 .diag.v2 p{font-size:21px}
 .mbar{padding-left:10px}
 .mbar small{font-size:17px;color:var(--muted);display:block;margin-bottom:6px}
@@ -574,7 +574,7 @@ body.editing .toast{display:block}
 .wedge{grid-column:1/-1;position:relative;height:120px;border-radius:10px;overflow:hidden}
 .wedge svg{width:100%;height:100%;display:block}
 .wedge span{position:absolute;font-size:20px;font-weight:800}
-.wedge .w1{left:24px;top:14px;color:#7a4712}.wedge .w2{right:24px;top:38px;color:#07605b}.wedge .w3{left:0;right:0;text-align:center;bottom:5px;color:#fff}
+.wedge .w1{left:24px;top:14px;color:var(--navy)}.wedge .w2{right:24px;top:38px;color:#07605b}.wedge .w3{left:0;right:0;text-align:center;bottom:5px;color:#fff}
 .cycle.v2 .stage-detail .card{padding:24px 28px;gap:14px}
 .cycle.v2 .asis-tobe .chip{margin:0 0 6px;padding:0;background:none}
 .cycle.v2 .asis-tobe div{padding:16px 20px;display:flex;flex-direction:column;justify-content:center}
@@ -587,10 +587,10 @@ body.editing .toast{display:block}
 .re-side{display:flex;flex-direction:column;gap:20px;min-height:0}
 .re-side h4{display:flex;align-items:center;gap:10px;font-size:23px;margin-bottom:14px}
 .re-side h4 b{margin-left:auto;font-size:30px;letter-spacing:-1px}
-.dot{width:14px;height:14px;border-radius:3px;background:var(--teal)}.dot.am{background:var(--amber)}
+.dot{width:14px;height:14px;border-radius:3px;background:var(--teal)}.dot.am{background:var(--before)}
 .rows div{display:grid;grid-template-columns:190px 1fr 60px;align-items:center;font-size:20px;color:#3d4556;height:42px}
-.rows i{height:22px;background:#dba76d;border-radius:3px;display:block;transform-origin:left}
-.rows b{text-align:right;color:var(--amber);font-size:22px}
+.rows i{height:22px;background:var(--before);border-radius:3px;display:block;transform-origin:left}
+.rows b{text-align:right;color:var(--before);font-size:22px}
 .grow-card{flex:1;display:flex;flex-direction:column}
 .adds{flex:1;display:grid;grid-template-rows:repeat(3,1fr)}
 .adds>div{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--line)}
@@ -787,8 +787,8 @@ body.editing .toast{display:block}
     <p class="cover-sub rise" data-edit>보건·환경·농업·공업·기상·학예 연구직 공무원의 주 40시간을 다시 짜고, 그 시간을 채울 4대 핵심역량과 인사 지원 과제를 제안합니다.</p>
     <div class="cover-week rise">
       <span class="label">주 40시간의 변화</span>
-      <div class="wk"><b>2024</b><div class="mix"><span style="width:32%;background:var(--teal)">연구·정책 12.8h</span><span style="width:42%;background:var(--amber)">행정·문서 16.8h</span><span style="width:26%;background:#75869f">전처리 10.4h</span></div></div>
-      <div class="wk"><b>2026 목표</b><div class="mix"><span style="width:62%;background:var(--teal)">연구·정책 24.8h</span><span style="width:16%;background:var(--amber)">6.4h</span><span style="width:22%;background:#75869f">8.8h</span></div></div>
+      <div class="wk"><b>2024</b><div class="mix"><span style="width:32%;background:var(--teal)">연구·정책 12.8h</span><span style="width:42%;background:var(--before)">행정·문서 16.8h</span><span style="width:26%;background:#9fb0c8;color:var(--navy)">전처리 10.4h</span></div></div>
+      <div class="wk"><b>2026 목표</b><div class="mix"><span style="width:62%;background:var(--teal)">연구·정책 24.8h</span><span style="width:16%;background:var(--before)">6.4h</span><span style="width:22%;background:#9fb0c8;color:var(--navy)">8.8h</span></div></div>
     </div>
     <div class="cover-meta rise">
       <div>구분<b data-edit>정책 브리핑</b></div>
@@ -896,7 +896,7 @@ body.editing .toast{display:block}
         <div class="seg" role="tablist">
           <button data-tab="0" role="tab">2024</button><button data-tab="1" role="tab">2025</button><button data-tab="2" role="tab">2026 목표</button>
         </div>
-        <div class="legend"><span><i style="background:var(--teal)"></i>고부가 연구·정책</span><span><i style="background:var(--amber)"></i>반복 행정·문서</span><span><i style="background:#9fb0c8"></i>단순 전처리</span></div>
+        <div class="legend"><span><i style="background:var(--teal)"></i>고부가 연구·정책</span><span><i style="background:var(--before)"></i>반복 행정·문서</span><span><i style="background:#9fb0c8"></i>단순 전처리</span></div>
       </div>
       <div class="chart-host" id="chartHours"></div>
       <p class="note" id="yNote"></p>
@@ -991,7 +991,7 @@ body.editing .toast{display:block}
       <button class="stage-btn" data-tab="1" role="tab"><svg class="ic"><use href="#i-search"/></svg><span><span class="s">2단계 · Basic</span><h3>AI 보조 활용</h3><p>문헌·보고서 초안</p></span></button>
       <button class="stage-btn" data-tab="2" role="tab"><svg class="ic"><use href="#i-flask"/></svg><span><span class="s">3단계 · Advanced</span><h3>자율실험 지휘</h3><p>실험 설계·이상 탐지</p></span></button>
       <button class="stage-btn" data-tab="3" role="tab"><svg class="ic"><use href="#i-scale"/></svg><span><span class="s">4단계 · Master</span><h3>정책 설계</h3><p>위기 예측·기준 설정</p></span></button>
-      <div class="wedge"><svg viewBox="0 0 1728 120" preserveAspectRatio="none"><path d="M0 0H1728V14L0 72Z" fill="#f3dcc0"/><path d="M0 72L1728 14V84H0Z" fill="#bfe3e0"/><rect y="84" width="1728" height="36" fill="#0e2747"/></svg><span class="w1">사람이 직접 하는 반복 작업</span><span class="w2">AI가 맡는 작업</span><span class="w3">최종 판단과 책임은 모든 단계에서 사람</span></div>
+      <div class="wedge"><svg viewBox="0 0 1728 120" preserveAspectRatio="none"><path d="M0 0H1728V14L0 72Z" fill="#c3cfe0"/><path d="M0 72L1728 14V84H0Z" fill="#bfe3e0"/><rect y="84" width="1728" height="36" fill="#0e2747"/></svg><span class="w1">사람이 직접 하는 반복 작업</span><span class="w2">AI가 맡는 작업</span><span class="w3">최종 판단과 책임은 모든 단계에서 사람</span></div>
     </div>
     <div class="rise">
       <div data-panel="0"><div class="stage-detail">
@@ -1333,7 +1333,7 @@ function barrier(host){const [s,w,h]=svgFor(host);const D=[['활용할 업무가
   D.forEach((d,i)=>{const y=rh*i+rh/2;txt(s,pl-18,y+7,d[0],{'text-anchor':'end','font-size':20,'font-weight':800,fill:C.navy});
     [[d[1],C.navy,-bh-1],[d[2],'#7fa6dc',2]].forEach(([v,c,dy],k)=>{const bw=(w-pl-pr)*v/40;el('rect',{x:pl,y:y+dy,width:bw,height:bh,rx:3,fill:c,class:'growx',style:`animation-delay:${i*90+k*50}ms`},s);txt(s,pl+bw+10,y+dy+bh/2+7,v.toFixed(1),{'font-size':19,'font-weight':800,fill:k?'#4a74b0':C.navy})})})}
 /* 40시간 누적 기둥 + 연결 띠 */
-function weekColumns(host,sel){const [s,w,h]=svgFor(host);const K=[['high',C.teal,'#fff'],['admin',C.amber,'#fff'],['prep','#9fb0c8',C.navy]],lab=['2024','2025','2026 목표'];
+function weekColumns(host,sel){const [s,w,h]=svgFor(host);const K=[['high',C.teal,'#fff'],['admin',C.before,'#fff'],['prep','#9fb0c8',C.navy]],lab=['2024','2025','2026 목표'];
   const pt=10,pb=46,ch=h-pt-pb,bw=Math.min(190,w*.2),gap=(w-bw*3-40)/2,X=i=>20+i*(bw+gap);const pos=[0,1,2].map(i=>{let y=pt+ch;return K.map(([k])=>{const hh=ch*yr[k][i]/40;y-=hh;return [y,hh]})});
   for(let i=0;i<2;i++)K.forEach(([k,c],j)=>{const [a,ah]=pos[i][j],[b,bh]=pos[i+1][j];el('path',{d:`M${X(i)+bw} ${a}L${X(i+1)} ${b}V${b+bh}L${X(i)+bw} ${a+ah}Z`,fill:c,opacity:.16},s)});
   for(let i=0;i<3;i++){const on=i===sel;K.forEach(([k,c,tc],j)=>{const [y,hh]=pos[i][j];el('rect',{x:X(i),y,width:bw,height:hh-2,fill:c,opacity:on?1:.55,class:'bar'},s);
@@ -1348,12 +1348,12 @@ function trends(i){const box=$('#trends');box.replaceChildren();trendDef.forEach
   const df=v[i]-v[0];$('em',row).textContent=i?`2024 대비 ${df>0?'+':'−'}${Math.abs(df).toFixed(d)}${u==='%'?'%p':u}`:'기준 연도'})}
 /* 흐름도: 띠 두께 = 시간 */
 function sankey(host){const [s,w,h]=svgFor(host);const pt=50,g=34,un=(h-pt-12-g*2)/40,bw=30,xl=190,xr=w-230;
-  const col={h:C.teal,a:C.amber,p:'#8c9db6'};const L={},R={};let y=pt;
+  const col={h:C.teal,a:C.before,p:'#9fb0c8'};const L={},R={};let y=pt;
   [['h',12.8],['a',16.8],['p',10.4]].forEach(([k,v])=>{L[k]={y,v,o:y};y+=v*un+g});y=pt;[['h',24.8],['a',6.4],['p',8.8]].forEach(([k,v])=>{R[k]={y,v,o:y};y+=v*un+g});
   txt(s,xl+bw/2,24,'2024',{'text-anchor':'middle','font-size':22,'font-weight':800,fill:C.navy});txt(s,xr+bw/2,24,'2026 목표',{'text-anchor':'middle','font-size':22,'font-weight':800,fill:C.navy});
   const link=(a,b,v,lab)=>{const t=v*un,y0=L[a].o,y1=R[b].o;L[a].o+=t;R[b].o+=t;const x0=xl+bw,x1=xr,m=(x0+x1)/2,mv=a!==b;
     el('path',{d:`M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}V${y1+t}C${m} ${y1+t} ${m} ${y0+t} ${x0} ${y0+t}Z`,fill:col[a],opacity:mv?.5:.18},s);
-    if(lab)txt(s,m,(y0+y1+t)/2+8,lab,{'text-anchor':'middle','font-size':mv?25:20,'font-weight':800,fill:mv?'#6d3f10':C.muted})};
+    if(lab)txt(s,m,(y0+y1+t)/2+8,lab,{'text-anchor':'middle','font-size':mv?25:20,'font-weight':800,fill:mv?C.navy:C.muted})};
   link('h','h',12.8,'12.8h 유지');link('a','h',10.4,'10.4h 이동');link('p','h',1.6,'');link('a','a',6.4,'');link('p','p',8.8,'8.8h');
   const nm={h:['고부가','연구·정책'],a:['반복','행정·문서'],p:['단순','전처리']};
   [[L,xl,-16,'end'],[R,xr,bw+16,'start']].forEach(([N,x,dx,an],side)=>['h','a','p'].forEach(k=>{const n=N[k];el('rect',{x,y:n.y,width:bw,height:n.v*un,rx:3,fill:col[k]},s);const cy=n.y+n.v*un/2;
@@ -1393,7 +1393,7 @@ const fx=[
 
 /* ── 슬라이드별 렌더러 ── */
 const renderers={
-  1:()=>{waffle($('#sumWaffle'),83.3,C.blue);donut($('#sumDonut'),[{v:42,c:C.amber,l:'행정·문서'},{v:26,c:'#9fb0c8',l:'전처리',t:C.muted},{v:32,c:C.teal,l:'연구·정책'}],'68%','반복 업무')},
+  1:()=>{waffle($('#sumWaffle'),83.3,C.blue);donut($('#sumDonut'),[{v:42,c:C.before,l:'행정·문서'},{v:26,c:'#9fb0c8',l:'전처리',t:C.muted},{v:32,c:C.teal,l:'연구·정책'}],'68%','반복 업무')},
   2:()=>{waffle($('#waffle'),83.3,C.blue);barrier($('#chartBarrier'))},
   3:()=>{const i=+($('[data-tabgroup=year]').dataset.sel??2);weekColumns($('#chartHours'),i);trends(i);$('#yNote').textContent=yNotes[i]},
   5:()=>$$('.ring').forEach(ring),
